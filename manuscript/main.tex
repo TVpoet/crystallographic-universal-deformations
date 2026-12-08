@@ -1,0 +1,962 @@
+\RequirePackage{fix-cm}
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+\pdfoutput=1
+\newif\ifarxiv
+\ifdefined\JMPSBUILD\arxivfalse\else\arxivtrue\fi
+
+\usepackage[a4paper,margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\let\Bbbk\relax
+\let\openbox\relax
+\usepackage{newtxtext,newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{microtype}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\ifarxiv\else
+\usepackage{lineno}
+\renewcommand{\linenumberfont}{\normalfont\tiny\color{black!45}}
+\fi
+\biboptions{round,sort&compress}
+\bibpunct{(}{)}{;}{a}{,}{,}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black,pdfauthor={Jinchang Liu}]{hyperref}
+\makeatletter
+\pdfstringdefDisableCommands{\def\bm#1{#1}\def\texttt#1{#1}\def\corref#1{}\def\cnotenum#1{}\def\@corref#1{}}
+\makeatother
+
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\ifarxiv
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape Preprint\hfill\today}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\else
+\journal{Journal of the Mechanics and Physics of Solids}
+\fi
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom operators and macros
+\newcommand{\Sym}{\mathrm{Sym}_3}
+\newcommand{\Symp}{\mathrm{Sym}_3^+}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\OO}{\mathrm{O}(3)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\Divg}{\operatorname{Div}}
+\newcommand{\curlg}{\operatorname{curl}}
+\newcommand{\RePt}{\operatorname{Re}}
+\newcommand{\ImPt}{\operatorname{Im}}
+\newcommand{\Ctilde}{\tilde{\mathbf{C}}}
+\newcommand{\Gtilde}{\tilde{\mathbf{G}}}
+\newcommand{\Stilde}{\tilde{\mathbf{S}}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Universal Deformations and Inhomogeneous Microstructures Across the 32 Crystallographic Point Groups Within Ericksen's Families}
+
+\author[inst1]{Jinchang Liu\corref{cor1}}
+\ead{1658378516@qq.com}
+\cortext[cor1]{Corresponding author.}
+
+\address[inst1]{Institute of Solid Mechanics, School of Aeronautic Science and Engineering, Beihang University, Beijing 100191, PR China}
+
+\begin{abstract}
+Universal deformations---deformations maintainable in static equilibrium without body forces for every constitutive law within a given symmetry class---provide the primary analytical benchmarks and experimental characterization protocols of finite elasticity. Recent extensions of Ericksen's program (2020--2026) have classified nonlinear universal deformations for isotropic, transversely isotropic, orthotropic, and monoclinic solids, covering 6 of the 32 crystallographic point groups under Lie-symmetric fiber framings and centrosymmetric grade-1 continua. Within Ericksen's Families~0--5, we establish necessary and sufficient admissibility criteria across all 32 crystallographic point groups in grade-1 hyperelasticity, grade-1 Cauchy elasticity, and Toupin--Mindlin grade-2 strain-gradient hyperelasticity. Across $\mathcal{P}_{32}$, elastic constitutive symmetry follows a $7 \to 11 \to 32$ resolution hierarchy: degree-3 strain invariants split the 7 linear crystal classes into 11 nonlinear Laue classes (detaching hexagonal $C_{6h}, D_{6h}$ from transverse isotropy and pyrite-type $T_h$ from $O_h$), whereas odd-parity strain gradients separate all 32 point groups. For compressible polycrystals with arbitrary three-dimensional orientation fields, equitriaxial dilation is grade-1 universal exclusively in the five cubic groups and narrows at grade~2 to the three non-piezoelectric cubic groups $\{T_h, O, O_h\}$. For incompressible curvilinear and Bouligand microstructures, grade-1 admissibility in cylindrical/planar Families~1--3 and~5 is in bijection with two-fold Laue axes, whereas spherical Family~4 selects higher-order axes and admits arbitrary three-dimensional tangent gauges; Gaussian and octupolar curvature obstructions prevent local orientation gauges from rescuing inadmissible axes, and monolithic single crystals lose all of Families~2--5. At grade~2, admissibility contracts to proper two-fold axes in Families~1--3 and proper four-/six-fold axes in Family~4, while chiral groups exhibit odd-in-twist radial pressure and Poynting stretch/force asymmetries. Two-scale Saint-Venant boundary-layer analysis and volume-preserving numerical benchmarks demonstrate how bulk universal responses are recovered using standard grips without hypertraction control.
+\end{abstract}
+
+\ifarxiv\else
+\begin{highlights}
+\item Elastic crystal symmetry splits as $7 \to 11 \to 32$ from linear to grade-2 theories.
+\item Curvilinear Families 1--3, 5 select two-fold axes; spherical shells select $C_{\ge 3}$.
+\item Curvature obstructions rule out local 3D orientation gauges on spherical shells.
+\item Strain gradients lift Laue degeneracy and induce chiral Poynting rectification.
+\item Two-scale Saint-Venant layers govern bulk recovery without hypertraction grips.
+\end{highlights}
+\fi
+
+\begin{keyword}
+Nonlinear elasticity \sep Universal deformations \sep Crystallographic point groups \sep Inhomogeneous microstructures \sep Strain-gradient chirality \sep Cauchy elasticity
+\end{keyword}
+
+\end{frontmatter}
+
+\ifarxiv\else
+\linenumbers
+\fi
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Background on universal deformations}
+
+In finite elasticity, closed-form three-dimensional solutions to the static equilibrium equations $\divg\boldsymbol{\sigma} = \mathbf{0}$ without body forces become scarce as soon as constitutive relations depart from idealized algebraic forms. Following \citet{Rivlin1948} and \citet{Ericksen1954,Ericksen1955}, a deformation $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X})$ is termed \emph{universal} for a material symmetry class if it can be maintained in equilibrium by boundary tractions alone for every constitutive law within that class. Universal deformations serve two foundational roles in solid mechanics: experimentally, they underpin homogeneous tension, simple shear, circular-tube extension--inflation--torsion, block bending, and spherical-shell inflation protocols used to extract constitutive response functions directly from boundary measurements \citep{Beatty1987,Ogden1997,Saccomandi2001,TruesdellNoll2004}; computationally, they provide exact finite-strain benchmark solutions free of constitutive truncation \citep{Carroll1988,DestradeGilchristMurphy2010}.
+
+For homogeneous, compressible, isotropic elastic solids, \citet{Ericksen1955} proved that every universal deformation is necessarily homogeneous. For homogeneous, incompressible, isotropic elastic solids, \citet{Ericksen1954}, together with the subsequent discoveries of \citet{SinghPipkin1965} and \citet{KlingbeilShield1966} (see also \citealt{MarrisShiau1970,Marris1982}), showed that all known universal deformations belong either to homogeneous deformations (\emph{Family~0}) or to five inhomogeneous closed-form kinematics: bending, stretching, and shearing of a rectangular block into a cylindrical sector (\emph{Family~1}); straightening, stretching, and shearing of a cylindrical sector into a rectangular block (\emph{Family~2}); inflation, bending, torsion, extension, and shearing of an annular wedge or circular tube (\emph{Family~3}); inflation or eversion of a spherical shell (\emph{Family~4}); and inflation, bending, and azimuthal shearing of an annular wedge at spatially constant principal strain invariants $I_1, I_2 = \text{const}$ (\emph{Family~5}). Whether any additional inhomogeneous universal deformations with constant principal invariants exist beyond Family~5 remains a long-standing open problem in rational mechanics \citep{Ericksen1954,Marris1982,Saccomandi2001}. Because isotropic strain energies $\hat{W}(I_1,I_2)$ form a subring of the invariant ring of every subgroup $G \subset \OO$ and $I_1(\Ctilde) = I_1(\mathbf{C})$, $I_2(\Ctilde) = I_2(\mathbf{C})$ are independent of the local crystal orientation $\mathbf{Q}(\mathbf{X}) \in \SO$, any candidate universal pair $(\boldsymbol{\chi},\mathbf{Q})$ of a materially uniform crystal must first be universal for isotropic solids; testing admissibility across Families~0--5 therefore exhausts all known candidate kinematics.
+
+Over the past decade, Yavari, Goriely, and co-workers have systematically extended Ericksen's program to linear elasticity \citep{YavariGoodbrakeGoriely2020}, inhomogeneous isotropic finite hyperelasticity \citep{Yavari2021Iso}, anisotropic finite hyperelasticity \citep{YavariGoriely2021Aniso,YavariGoriely2023}, anelasticity \citep{YavariGoriely2016,GoodbrakeYavariGoriely2020,Goriely2017}, isotropic incompressible universal kinematics \citep{Motaghian2025}, linear and nonlinear non-conservative Cauchy elasticity \citep{Yavari2024,YavariGoriely2025ARMA,YavariSfyris2025,MotaghianYavari2025}, and linear strain-gradient elasticity \citep{SfyrisYavari2026}, generalizing earlier analyses of fiber-reinforced tubes and blocks \citep{Spencer1984,HolzapfelGasserOgden2000,MerodioOgden2005}. While the linear-elastic classifications \citep{YavariGoodbrakeGoriely2020,YavariSfyris2025} covered all eight symmetry classes of the fourth-order stiffness tensor \citep{ForteVianello1996,ChadwickVianelloCowin2001,OliveKolevAuffray2017}, the finite-strain anisotropic classifications \citep{YavariGoriely2021Aniso,MotaghianYavari2025} addressed only four symmetry classes: isotropic, transversely isotropic, orthotropic ($D_{2h}$), and monoclinic ($C_{2h}$).
+
+\subsection{Open questions in crystallographic and chiral finite elasticity}
+
+Examining classical polynomial invariant theory for crystals \citep{SmithRivlin1958,Spencer1971,Boehler1987,Zheng1994} alongside recent nonlinear universality results exposes three fundamental mechanics questions:
+
+First, \emph{what are the finite-strain admissibility laws across the remaining 26 crystallographic point groups?} Three-dimensional crystals partition into 7 crystal systems and 32 crystallographic point groups $\mathcal{P}_{32} \subset \OO$. Because linear elasticity probes only quadratic strain invariants, six-fold crystal axes coalesce with continuous $\mathrm{SO}(2)$ transverse isotropy, the two cubic sub-families $\{T, T_h\}$ and $\{T_d, O, O_h\}$ merge into a single three-constant cubic class, and low-tetragonal $\{C_4, S_4, C_{4h}\}$ merges with high-tetragonal $D_{4h}$ up to a basal rotation \citep{ForteVianello1996,ChadwickVianelloCowin2001,AuffrayKolevPetitot2014}. None of these degeneracies survive at finite strain \citep{SmithRivlin1958}. Monoclinic ($C_2, C_s, C_{2h}$) and orthorhombic ($D_2, C_{2v}, D_{2h}$) groups account for only 6 of the 32 point groups, leaving triclinic, tetragonal, trigonal, hexagonal, and cubic solids---spanning silicon, single-crystal superalloys, $\alpha$-quartz, calcite, sapphire, pyrite, hcp metals, and architected lattices---unclassified. In particular, \citet{YavariGoriely2021Aniso} showed that spherical shell inflation (Family~4) fails in orthotropic solids, leaving open whether spherical universality re-emerges in cubic or trigonal crystals and along which lattice axes.
+
+Second, \emph{how do monolithic single crystals differ from curvilinear textures and symmetry-breaking orientation gauges?} In anisotropic media, equilibrium depends sharply on whether the reference crystal triad $\mathbf{Q}(\mathbf{X}) \in \SO$ is spatially uniform in Cartesian coordinates (a monolithic specimen cut from a single-crystal boule) or curvilinearly adapted with helicoidal/Bouligand twist \citep{Bouligand1972}. Prior analyses of curvilinear fiber fields \citep[Section~7]{YavariGoriely2021Aniso,MotaghianYavari2025} assumed \emph{a priori} that material directors inherit the continuous Lie symmetry of the deformation. Removing this assumption requires determining when unconstrained three-dimensional orientation fields $\mathbf{Q}(\mathbf{X})$ (under equitriaxial dilation), non-symmetric three-dimensional tangent gauges $\psi(R,\Theta,\Phi)$ (on spherical shells), radial or through-thickness Bouligand twists $\psi(R),\psi(X)$ (in tubes and blocks), or monolithic crystal orientations $\mathbf{Q}_0 \in \SO$ preserve universal equilibrium---and whether a cunningly chosen local gauge $\psi(R,\Theta,\Phi)$ can ever rescue an otherwise inadmissible spherical axis.
+
+Third, \emph{how do crystal chirality and non-centrosymmetry modify finite-strain universality?} In grade-1 hyperelasticity $W = \hat{W}(\Ctilde)$ and Cauchy elasticity $\Stilde = \hat{\mathbf{S}}(\Ctilde)$, the lattice strain $\Ctilde = \mathbf{Q}^T\mathbf{F}^T\mathbf{F}\mathbf{Q}$ is even under spatial inversion $-\mathbf{I}$. Grade-1 continua therefore assign identical constitutive equations to enantiomorphic chiral solids---such as cubic gyroid lattices ($O$), chiral mechanical metamaterials \citep{Frenzel2017}, and $\alpha$-quartz ($D_3$)---and to centrosymmetric ($O_h, D_{3d}$) or polar piezoelectric ($T_d$) crystals. Resolving chirality and polarity requires generalized continua such as micropolar \citep{Lakes1982} or Toupin--Mindlin strain-gradient elasticity \citep{Toupin1962,Toupin1964,Mindlin1965,MindlinEshel1968,FriedGurtin2006,DellIsolaSciarraVidoli2009}. While linear strain-gradient tensor classes \citep{Papanicolopulos2011,Auffray2015,AuffrayHeLeQuang2019} and linear strain-gradient universal displacements \citep{SfyrisYavari2026} have recently been analyzed, the impact of finite-strain grade-2 chirality and polarity on Ericksen's universal families remains unknown.
+
+\subsection{Outline of the paper}
+
+We resolve these three questions across all 32 crystallographic point groups within a unified analytical and computational framework. Section~\ref{sec:rep} distinguishes monolithic-crystal, deformation--microstructure pair, and polycrystal universality, and establishes Proposition~\ref{prop:laue_coalescence} on the $32 \to 11$ Laue partition and degree-3 splittings on $\Sym$ (Table~\ref{tab:molien}). Section~\ref{sec:compressible} characterizes compressible polycrystalline equitriaxial dilation (Theorem~\ref{thm:compressible_poly}) and inhomogeneous orientation gauges under Family~0 stretches (Propositions~\ref{prop:fam0_axisym} and~\ref{prop:fam0_laminate}). Section~\ref{sec:incompressible} establishes the $C_2$-axis and $C_{\ge 3}$-axis selection laws across incompressible Families~1--5 for curvilinear and Bouligand microstructures (Theorem~\ref{thm:incomp_grand}, Table~\ref{tab:grand_matrix}), contrasts them against monolithic single crystals (Corollary~\ref{cor:monolithic}), and examines their physical manifestations across cubic, trigonal, and hexagonal systems (Figs.~\ref{fig:cubic_sphere}--\ref{fig:grand_taxonomy}).
+
+Section~\ref{sec:chiral} formulates incompressible Toupin--Mindlin grade-2 hyperelasticity, proves the complete $32 \to 32$ separation of grade-2 invariant rings (Proposition~\ref{prop:grade2_32}) and piezoelectric dilation splitting (Proposition~\ref{prop:grade2_comp_dilation}), establishes the 32-group grade-2 classification across Families~1--5 (Theorem~\ref{thm:grade2_32_complete}, Table~\ref{tab:grade2_32}, Corollary~\ref{cor:monolithic_grade2}) together with closed-form chiral Poynting rectification laws (Theorem~\ref{thm:grade2_chiral}, Fig.~\ref{fig:chiral_rect}), and develops a two-scale Saint-Venant boundary-layer theory for hypertraction-uncontrolled grips (Section~\ref{sec:hypertraction_physics}). Section~\ref{sec:benchmarks} presents 29 exact non-admissibility vectors cross-checked by 114 multiprecision tests (Table~\ref{tab:counterexamples}), alongside volume-preserving finite-strain BVP benchmarks for anisotropic spherical shell zones (Fig.~\ref{fig:3d_bvp}) and fourth-order chiral hollow tubes (Fig.~\ref{fig:grade2_bvp}). Section~\ref{sec:conclusion} summarizes the main conclusions. To keep the physical narrative transparent, technical necessity and local-gauge curvature-obstruction proofs, the Fried--Gurtin variational boundary derivation, and standalone reproduction parameters for Table~\ref{tab:counterexamples} are collected in~\ref{app:groebner} through~\ref{app:table4_params}.
+
+% ============================================================================
+\section{Definitions of Universality and the \texorpdfstring{$32 \to 11$}{32 to 11} Laue Partition}
+\label{sec:rep}
+% ============================================================================
+
+\subsection{Kinematics and three levels of universality in anisotropic solids}
+
+In isotropic finite elasticity, material frame indifference and material symmetry act from opposite sides with full orthogonal freedom, rendering local reference orientations invisible. In a crystalline or architected solid, by contrast, testing a specimen milled at fixed lattice orientation from a single-crystal boule differs fundamentally from testing a tube grown with radially aligned crystal axes or a polycrystalline aggregate with spatially varying grain orientations. Formulating anisotropic universality cleanly therefore requires tracking the reference orientation field explicitly.
+
+Let $\mathcal{B}_0 \subset \mathbb{R}^3$ be a simply connected stress-free reference body parameterized by Cartesian coordinates $\mathbf{X}$, and let $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}) \in \mathbb{R}^3$ be a smooth deformation with deformation gradient $\mathbf{F} = \nabla_{\mathbf{X}}\boldsymbol{\chi}$ ($\det\mathbf{F} > 0$) and right Cauchy--Green tensor $\mathbf{C} = \mathbf{F}^T\mathbf{F} \in \Symp$. At each point $\mathbf{X} \in \mathcal{B}_0$, the local crystallographic triad is specified by a smooth proper orthogonal field
+\begin{equation}
+  \mathbf{Q}(\mathbf{X}) = \big[\,\mathbf{N}_1(\mathbf{X}) \;\; \mathbf{N}_2(\mathbf{X}) \;\; \mathbf{N}_3(\mathbf{X})\,\big] \in \SO,
+  \label{eq:crystal_frame}
+\end{equation}
+mapping an orthonormal crystal reference basis $\{\mathbf{e}_a\}_{a=1}^3$ into $\mathcal{B}_0$, so that a fixed lattice vector $\mathbf{d} = d_a\mathbf{e}_a \in S^2$ aligns in $\mathcal{B}_0$ with $\mathbf{Q}(\mathbf{X})\mathbf{d}$. Pulling $\mathbf{C}$ back to the lattice basis defines the lattice strain tensor
+\begin{equation}
+  \Ctilde(\mathbf{X}) = \mathbf{Q}(\mathbf{X})^T \mathbf{C}(\mathbf{X}) \mathbf{Q}(\mathbf{X}) \in \Symp.
+  \label{eq:C_tilde}
+\end{equation}
+
+Let $G \subset \OO$ be any of the 32 crystallographic point groups $\mathcal{P}_{32}$. In \emph{grade-1 hyperelasticity}, the stored-energy density $W = \hat{W}(\Ctilde)$ ranges over the class $\mathcal{W}_G$ of smooth potentials satisfying $\hat{W}(\mathbf{H}\Ctilde\mathbf{H}^T) = \hat{W}(\Ctilde)$ for all $\mathbf{H} \in G$, generating the second Piola--Kirchhoff and Cauchy stresses
+\begin{equation}
+  \mathbf{S} = \mathbf{Q}\,\Stilde\,\mathbf{Q}^T - p\,\mathbf{C}^{-1}, \qquad
+  \boldsymbol{\sigma} = (\det\mathbf{F})^{-1}\mathbf{F}\mathbf{Q}\,\Stilde\,\mathbf{Q}^T\mathbf{F}^T - p\,\mathbf{I}, \qquad
+  \Stilde = 2\frac{\partial \hat{W}}{\partial \Ctilde},
+  \label{eq:hyper_stress}
+\end{equation}
+where $p \equiv 0$ for compressible solids and $p(\mathbf{x})$ is the Lagrange multiplier enforcing $\det\mathbf{F} \equiv 1$ for incompressible solids. More generally, in non-conservative \emph{grade-1 Cauchy elasticity} \citep{TruesdellNoll2004,YavariGoriely2025ARMA}, no stored energy is postulated and $\Stilde = \hat{\mathbf{S}}(\Ctilde) \in \Sym$ ranges over the space $\mathcal{S}_G$ of smooth $G$-equivariant symmetric tensor functions satisfying
+\begin{equation}
+  \hat{\mathbf{S}}(\mathbf{H}\Ctilde\mathbf{H}^T) = \mathbf{H}\,\hat{\mathbf{S}}(\Ctilde)\,\mathbf{H}^T \qquad \forall\,\mathbf{H} \in G,\;\; \forall\,\Ctilde \in \Symp.
+  \label{eq:G_equivariance}
+\end{equation}
+Static equilibrium without body forces requires $\divg\boldsymbol{\sigma} = \mathbf{0}$. For incompressible solids ($\det\mathbf{F}=1$), writing $\boldsymbol{\sigma} = \mathbf{T} - p\,\mathbf{I}$ with extra Cauchy stress $\mathbf{T} = \mathbf{F}\mathbf{Q}\Stilde\mathbf{Q}^T\mathbf{F}^T$, a smooth pressure field $p(\mathbf{x})$ exists on simply connected domains if and only if the compatibility residual vanishes identically:
+\begin{equation}
+  \mathcal{R}(\boldsymbol{\chi},\mathbf{Q};\hat{\mathbf{S}}) := \curlg_{\mathbf{x}}\!\big(\divg_{\mathbf{x}}\mathbf{T}\big) = \mathbf{0}.
+  \label{eq:curl_div_T}
+\end{equation}
+
+\begin{definition}[Three notions of universality in anisotropic elasticity]
+\label{def:universality_levels}
+Fix a point group $G \subset \OO$ and constitutive class $\mathcal{C}_G \in \{\mathcal{W}_G, \mathcal{S}_G\}$ (compressible or incompressible):
+\begin{enumerate}
+  \item \emph{Monolithic-crystal universal deformation}: A deformation $\boldsymbol{\chi}$ for which there exists a spatially constant Cartesian orientation $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0 \in \SO$ such that $\divg\boldsymbol{\sigma} = \mathbf{0}$ (or Eq.~\eqref{eq:curl_div_T}) holds for all constitutive laws in $\mathcal{C}_G$.
+  \item \emph{Universal deformation--microstructure pair}: A pair $(\boldsymbol{\chi}, \mathbf{Q})$ consisting of a deformation $\boldsymbol{\chi}$ and a prescribed smooth orientation field $\mathbf{Q}\colon \mathcal{B}_0 \to \SO$ (e.g., curvilinearly aligned or Bouligand-twisted) such that $\divg\boldsymbol{\sigma} = \mathbf{0}$ (or Eq.~\eqref{eq:curl_div_T}) holds for all constitutive laws in $\mathcal{C}_G$.
+  \item \emph{Polycrystal-universal deformation}: A deformation $\boldsymbol{\chi}$ such that $(\boldsymbol{\chi}, \mathbf{Q})$ is a universal pair for \emph{every} smooth orientation field $\mathbf{Q}\colon \mathcal{B}_0 \to \SO$ and all constitutive laws in $\mathcal{C}_G$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Laue coalescence and degree-3 polynomial splittings on \texorpdfstring{$\Sym$}{Sym3}}
+
+Each orthogonal transformation $\mathbf{H} \in \OO$ induces a linear representation $\rho_{\Sym}(\mathbf{H})\colon \Sym \to \Sym$ via $\Ctilde \mapsto \mathbf{H}\Ctilde\mathbf{H}^T$. Because spatial inversion acts trivially ($\ker\rho_{\Sym} = \{\pm\mathbf{I}\}$), $\rho_{\Sym}(G)$ depends solely on the centrosymmetric \emph{Laue closure} $G_{\mathrm{Laue}} := \langle G, -\mathbf{I}\rangle$. The dimension of the space $\mathbb{R}[\Sym]_d^G$ of $G$-invariant homogeneous polynomials of degree $d$ in $\Ctilde$ is given by Molien's theorem \citep{SmithRivlin1958,Benson1993}:
+\begin{equation}
+  M_{\mathcal{L}}(t) = \sum_{d=0}^{\infty} \dim\!\big(\mathbb{R}[\Sym]_d^G\big)\, t^d = \frac{1}{|\rho_{\Sym}(G)|} \sum_{\mathbf{M} \in \rho_{\Sym}(G)} \frac{1}{\det(\mathbf{I}_6 - t\,\mathbf{M})},
+  \label{eq:molien_def}
+\end{equation}
+where $d=1$ counts linear pre-stress invariants, $d=2$ counts quadratic linear-elastic invariants prior to $\SO$ basis alignment, and $d \ge 3$ governs finite-strain anharmonicity.
+
+\begin{proposition}[$32 \to 11$ Laue partition and nonlinear splittings]
+\label{prop:laue_coalescence}
+In grade-1 hyperelasticity and grade-1 Cauchy elasticity:
+\begin{enumerate}
+  \item Two crystallographic point groups $G_1, G_2 \in \mathcal{P}_{32}$ generate $\SO$-conjugate constitutive spaces if and only if their Laue closures are $\SO$-conjugate ($\langle G_1, -\mathbf{I}\rangle \sim \langle G_2, -\mathbf{I}\rangle$). Consequently, $\mathcal{P}_{32}$ partitions into 11 non-equivalent grade-1 symmetry classes $\mathcal{L}_1,\dots,\mathcal{L}_{11}$, whose induced orders $|\rho_{\Sym}|$, Molien dimensions for $d=1,\dots,6$, and rotation-axis counts are listed in Table~\ref{tab:molien}.
+  \item Relative to the 7 crystallographic symmetry classes of linear elasticity (8 classes once continuous isotropy $\OO$ is included; \citealt{ChadwickVianelloCowin2001}), four splittings emerge at finite strain across $\mathcal{P}_{32}$ (yielding 11 crystallographic Laue classes, or 14 classes when $C_{\infty h}, D_{\infty h}, \OO$ are appended):
+  \begin{enumerate}
+    \item \emph{Hexagonal detachment from transverse isotropy ($d=3$):} $\mathcal{L}_8 (C_{6h})$, $\mathcal{L}_9 (D_{6h})$, and $D_{\infty h}$ share $(2, 5)$ invariants at $d=1, 2$, but split at $d=3$ with dimensions $12$, $10$, and $9$, respectively.
+    \item \emph{Low- versus high-cubic splitting ($d=3$):} $\mathcal{L}_{10} = \{T, T_h\}$ and $\mathcal{L}_{11} = \{T_d, O, O_h\}$ share $(1, 3)$ invariants at $d=1, 2$, but separate at $d=3$ ($8$ vs.\ $6$), with rational Molien series
+    \begin{align}
+      M_{\mathcal{L}_{11}}(t) &= \frac{t^8 - t^7 + t^6 + t^4 + t^2 - t + 1}{t^{14} - 2t^{13} + 2t^{10} + 2t^9 - 3t^8 - 3t^6 + 2t^5 + 2t^4 - 2t + 1} \nonumber\\
+      &= 1 + t + 3t^2 + 6t^3 + 11t^4 + 18t^5 + 32t^6 + \mathcal{O}(t^7), \label{eq:molien_Oh}\\[0.25em]
+      M_{\mathcal{L}_{10}}(t) &= \frac{t^6 - t^5 + 3t^3 - t + 1}{t^{12} - 2t^{11} - t^{10} + 2t^9 + 3t^8 - 6t^6 + 3t^4 + 2t^3 - t^2 - 2t + 1} \nonumber\\
+      &= 1 + t + 3t^2 + 8t^3 + 14t^4 + 26t^5 + 48t^6 + \mathcal{O}(t^7). \label{eq:molien_Th}
+    \end{align}
+    \item \emph{Tetragonal phase locking:} At $d=2$, although $\dim(\mathbb{R}[\Sym]_2^G)$ is $7$ for $\mathcal{L}_4 (C_{4h})$ versus $6$ for $\mathcal{L}_5 (D_{4h})$ in a fixed frame, a basal rotation $\mathbf{R}_{\mathbf{e}_3}(\alpha)$ eliminates $\ImPt(\eta_2^2)$ to merge any individual quadratic potential of $\mathcal{L}_4$ into $\mathcal{L}_5$; at $d \ge 3$, coexistence of $\ImPt(\eta_2^2)$ and $\ImPt(\eta_1^2\bar{\eta}_2)$ locks the basal phase ($16$ vs.\ $12$ invariants at $d=3$).
+    \item \emph{Trigonal phase locking and $C_2$ loss:} Analogously, any single quadratic potential of $\mathcal{L}_6 = \{C_3, C_{3i}\}$ ($|\rho|=3$, no $C_2$ axes; $7$ invariants at $d=2$) merges into $\mathcal{L}_7 = \{D_3, C_{3v}, D_{3d}\}$ ($|\rho|=6$, three basal $C_2$ axes; $6$ invariants at $d=2$) under $\mathbf{R}_{\mathbf{e}_3}(\alpha)$ via $\eta_1\eta_2 \mapsto e^{3i\alpha}\eta_1\eta_2$ \citep{ForteVianello1996}, whereas independent degree-3 phases ($\eta_1^3, \eta_2^3$; $20$ vs.\ $14$ at $d=3$)---and simultaneous quantification over $\mathcal{W}_{C_{3i}}$ in a fixed lattice frame---separate $\mathcal{L}_6$ from $\mathcal{L}_7$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $-\mathbf{I}$ acts trivially on $\Sym$, $\rho_{\Sym}(G) = \rho_{\Sym}(G_{\mathrm{Laue}})$ with $|\rho_{\Sym}(G)| = |G_{\mathrm{Laue}}|/2$. Evaluating Eq.~\eqref{eq:molien_def} symbolically across the 11 Laue representations---alongside $M_{D_{\infty h}}(t) = (1-t)^{-2}(1-t^2)^{-2}(1-t^3)^{-1}$ for transverse isotropy, generated by $C_{33}$, $C_{11}+C_{22}$, $|\eta_1|^2$, $|\eta_2|^2$, and $\RePt(\eta_1^2\bar{\eta}_2)$---yields Table~\ref{tab:molien}. The axial splittings are governed by the complex harmonic strain coordinates around $\mathbf{e}_3$,
+\begin{equation}
+  \eta_1 := \tilde{C}_{13} + i\,\tilde{C}_{23}, \qquad \eta_2 := (\tilde{C}_{11} - \tilde{C}_{22}) + 2i\,\tilde{C}_{12},
+  \label{eq:harmonic_eta}
+\end{equation}
+which transform under $\mathbf{R}_{\mathbf{e}_3}(\alpha)$ as $(\eta_1, \eta_2) \mapsto (e^{i\alpha}\eta_1, e^{2i\alpha}\eta_2)$ and under $\mathbf{M}_1 = \operatorname{diag}(-1,1,1)$ as $(\eta_1, \eta_2) \mapsto (-\bar{\eta}_1, \bar{\eta}_2)$. Under six-fold $D_{6h}$ ($\alpha = \pi/3$), $\eta_2^3$ becomes invariant, introducing $\RePt(\eta_2^3) = (\tilde{C}_{11}-\tilde{C}_{22})^3 - 12(\tilde{C}_{11}-\tilde{C}_{22})\tilde{C}_{12}^2$ ($d=3$ rises from $9$ to $10$); dropping the basal mirror $\mathbf{M}_1$ to $C_{6h}$ further admits $\ImPt(\eta_2^3)$ and $\ImPt(\eta_1^2\bar{\eta}_2)$ ($d=3$ rises to $12$). Similarly, in $\mathcal{L}_4 (C_{4h})$, $\mathbf{R}_{\mathbf{e}_3}(\alpha)$ rotates $\eta_2^2$ by $e^{4i\alpha}$ while fixing $\eta_1^2\bar{\eta}_2$, preventing simultaneous elimination of $\ImPt(\eta_2^2)$ and $\ImPt(\eta_1^2\bar{\eta}_2)$ in any rotated frame.
+
+In the cubic system, writing $(a_1,a_2,a_3) = (\tilde{C}_{11},\tilde{C}_{22},\tilde{C}_{33})$ and $(b_1,b_2,b_3) = (\tilde{C}_{23}^2,\tilde{C}_{31}^2,\tilde{C}_{12}^2)$, high-cubic $\mathcal{L}_{11} (O_h)$ enforces full $S_3$ permutation symmetry across the crystal axes (9 generators $J_1,\dots,J_9$; \citealt{SmithRivlin1958}). Low-cubic $\mathcal{L}_{10} (T_h)$, by contrast, enforces only cyclic $A_3$ permutations and admits two degree-3 alternating invariants:
+\begin{equation}
+  K_1(\Ctilde) = (a_1 - a_2)(a_2 - a_3)(a_3 - a_1), \qquad
+  K_2(\Ctilde) = a_1(b_2 - b_3) + a_2(b_3 - b_1) + a_3(b_1 - b_2).
+  \label{eq:K1_K2}
+\end{equation}
+Because all 11 Molien--Hilbert series in Table~\ref{tab:molien} are pairwise distinct already at $d=3$, no $\SO$ conjugation can equate $\mathcal{W}_{G_1}$ and $\mathcal{W}_{G_2}$ for distinct Laue classes.
+
+Finally, for grade-1 Cauchy elasticity, $(-\mathbf{I})\mathbf{A}(-\mathbf{I})^T = \mathbf{A}$ ensures that equivariance in Eq.~\eqref{eq:G_equivariance} depends solely on $\rho_{\Sym}(G_{\mathrm{Laue}})$. Conversely, the hyperelastic gradient subspace $\mathcal{S}_G^{\mathrm{grad}} := \{2\,\partial\hat{W}/\partial\Ctilde : \hat{W} \in \mathcal{W}_G\} \subset \mathcal{S}_G$ is intrinsically singled out inside $\mathcal{S}_G$ by the $\SO$-equivariant Maxwell integrability symmetry of $\partial\hat{\mathbf{S}}/\partial\Ctilde$; any $\SO$-conjugation equating $\mathcal{S}_{G_1}$ and $\mathcal{S}_{G_2}$ therefore restricts to a conjugation of $\mathcal{S}_{G_1}^{\mathrm{grad}}$ and $\mathcal{S}_{G_2}^{\mathrm{grad}}$ (and, via radial ray integration from $\mathbf{I}$, of $\mathcal{W}_{G_1}$ and $\mathcal{W}_{G_2}$), extending the 11-class partition to Cauchy elasticity.
+\end{proof}
+
+\input{table1_molien.tex}
+
+% ============================================================================
+\section{Compressible Polycrystals and Family 0 Cholesteric Microstructures}
+\label{sec:compressible}
+% ============================================================================
+
+\subsection{Equitriaxial dilation of compressible polycrystals}
+
+For a homogeneous monolithic crystal ($\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0$), \citeauthor{Ericksen1955}'s (\citeyear{Ericksen1955}) theorem restricts compressible universal deformations to homogeneous affine mappings $\mathbf{x} = \mathbf{F}_0\mathbf{X} + \mathbf{c}$. In a polycrystalline or architected solid whose lattice orientation $\mathbf{Q}(\mathbf{X})$ varies spatially, even uniform equitriaxial dilation $\mathbf{x} = \lambda\mathbf{R}_0\mathbf{X} + \mathbf{c}$ ($\lambda > 0, \lambda \neq 1$) becomes non-trivial: although every grain experiences the same isotropic lattice stretch $\Ctilde(\mathbf{X}) \equiv \lambda^2\mathbf{I}$, grain-to-grain rotation of an anisotropic local stress tensor generates internal body-force residuals unless the local stress is purely hydrostatic or the director field satisfies strict geometric divergence constraints \citep{MotaghianYavari2025}.
+
+\begin{theorem}[Compressible polycrystalline equitriaxial dilation]
+\label{thm:compressible_poly}
+Let $\boldsymbol{\chi}(\mathbf{X}) = \lambda\mathbf{R}_0\mathbf{X} + \mathbf{c}$ ($\lambda > 0$, $\lambda \neq 1$, $\mathbf{R}_0 \in \SO$) act on a compressible grade-1 hyperelastic or Cauchy elastic body with orientation field $\mathbf{Q}(\mathbf{X}) = [\mathbf{N}_1(\mathbf{X})\;\mathbf{N}_2(\mathbf{X})\;\mathbf{N}_3(\mathbf{X})] \in \SO$:
+\begin{enumerate}
+  \item $\boldsymbol{\chi}$ is polycrystal-universal (Definition~\ref{def:universality_levels}(3)) if and only if $G$ belongs to the five cubic point groups $\mathcal{L}_{10}\cup\mathcal{L}_{11} = \{T, T_h, T_d, O, O_h\}$ (or is isotropic).
+  \item Across all 19 point groups in the six axial Laue classes $\mathcal{L}_4$--$\mathcal{L}_9$ ($C_{4h}, D_{4h}, C_{3i}, D_{3d}, C_{6h}, D_{6h}$), $(\boldsymbol{\chi}, \mathbf{Q})$ is a universal pair if and only if the optic-axis director $\mathbf{N}_3(\mathbf{X})$ is simultaneously splay-free and bend-free,
+  \begin{equation}
+    \Divg_{\mathbf{X}}\mathbf{N}_3 = 0 \qquad\text{and}\qquad \big(\mathbf{N}_3\cdot\nabla_{\mathbf{X}}\big)\mathbf{N}_3 = \mathbf{0},
+    \label{eq:splay_bend_free}
+  \end{equation}
+  while the basal axes $(\mathbf{N}_1,\mathbf{N}_2)$ may rotate around $\mathbf{N}_3$ by an arbitrary smooth three-dimensional angle $\psi(X_1,X_2,X_3)$. In particular, a constant $\mathbf{N}_3$ with arbitrary 3D basal spin $\psi(\mathbf{X})$ and a 1D cholesteric twist $\mathbf{N}_3(X_1) = (0, \cos\theta(X_1), \sin\theta(X_1))^T$ satisfy Eq.~\eqref{eq:splay_bend_free}, whereas splayed or bent textures fail equilibrium.
+  \item In the three lower-symmetry Laue classes, all three principal stresses at $\Ctilde = \lambda^2\mathbf{I}$ are generically distinct: in orthorhombic $\mathcal{L}_3\,(D_{2h})$, $(\boldsymbol{\chi},\mathbf{Q})$ is universal if and only if all three directors $\mathbf{N}_1, \mathbf{N}_2, \mathbf{N}_3$ satisfy Eq.~\eqref{eq:splay_bend_free} (admitting 1D cholesteric twist about any principal axis); in monoclinic $\mathcal{L}_2\,(C_{2h})$, universal pairs must satisfy Eq.~\eqref{eq:splay_bend_free} for each $\mathbf{N}_a$ together with $\Divg_{\mathbf{X}}(\mathbf{N}_1\otimes\mathbf{N}_2 + \mathbf{N}_2\otimes\mathbf{N}_1) = \mathbf{0}$ (admitting 1D twist about the two-fold axis $\mathbf{N}_3$); and in triclinic $\mathcal{L}_1\,(C_i)$, only spatially uniform orientations $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0$ are universal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $\mathbf{F} = \lambda\mathbf{R}_0$, $\Ctilde(\mathbf{X}) = \mathbf{Q}(\mathbf{X})^T(\lambda^2\mathbf{I})\mathbf{Q}(\mathbf{X}) \equiv \lambda^2\mathbf{I}$, so Eq.~\eqref{eq:G_equivariance} requires $\hat{\mathbf{S}}(\lambda^2\mathbf{I})$ to commute with every $\mathbf{H} \in G$. By Schur's lemma, $\hat{\mathbf{S}}(\lambda^2\mathbf{I}) = s_0(\lambda)\mathbf{I}$ for every $\hat{\mathbf{S}} \in \mathcal{S}_G$ (and every $\hat{W} \in \mathcal{W}_G$) if and only if the defining representation of $G$ on $\mathbb{R}^3$ is irreducible, which within $\mathcal{P}_{32}$ holds exclusively for $\{T, T_h, T_d, O, O_h\}$. In those five groups, $\boldsymbol{\sigma} = \lambda^{-1}s_0(\lambda)\mathbf{I}$ is spatially constant and $\divg\boldsymbol{\sigma} \equiv \mathbf{0}$ for arbitrary smooth $\mathbf{Q}(\mathbf{X})$.
+
+In the axial classes $\mathcal{L}_4$--$\mathcal{L}_9$, $C_3$, $C_4$, or $C_6$ symmetry about $\mathbf{e}_3$ restricts $\hat{\mathbf{S}}(\lambda^2\mathbf{I})$ to the diagonal form $\operatorname{diag}(s_\perp(\lambda),\allowbreak s_\perp(\lambda),\allowbreak s_\parallel(\lambda))$, where $s_\parallel - s_\perp$ varies freely across $\mathcal{W}_G$ (the stress-free potential $\hat{W} = (\tilde{C}_{33} - 1)^2$ gives $s_\parallel - s_\perp = 4(\lambda^2 - 1) \neq 0$). Pushing forward yields $\boldsymbol{\sigma} = \lambda^{-1}s_\perp\mathbf{I} + \lambda^{-1}(s_\parallel - s_\perp)\mathbf{n}\otimes\mathbf{n}$ with $\mathbf{n} = \mathbf{R}_0\mathbf{N}_3$, independent of basal spin $\psi(\mathbf{X})$; orthogonal decomposition of $\divg(\mathbf{n}\otimes\mathbf{n}) = (\divg\mathbf{n})\mathbf{n} + (\mathbf{n}\cdot\nabla)\mathbf{n} = \mathbf{0}$ using $\mathbf{n}\cdot[(\mathbf{n}\cdot\nabla)\mathbf{n}] = 0$ directly gives Eq.~\eqref{eq:splay_bend_free}.
+
+In $\mathcal{L}_3\,(D_{2h})$, independent diagonal entries $\hat{\mathbf{S}}(\lambda^2\mathbf{I}) = \operatorname{diag}(s_1, s_2, s_3)$ (realized via $(\tilde{C}_{aa}-1)^2$) enforce $\Divg_{\mathbf{X}}(\mathbf{N}_a\otimes\mathbf{N}_a) = \mathbf{0}$ for $a=1,2,3$; in $\mathcal{L}_2\,(C_{2h})$, independence of $\hat{S}_{12}(\lambda^2\mathbf{I})$ (via $(\tilde{C}_{11}-1)\tilde{C}_{12}$) adds $\Divg_{\mathbf{X}}(\mathbf{N}_1\otimes\mathbf{N}_2 + \mathbf{N}_2\otimes\mathbf{N}_1) = \mathbf{0}$. In triclinic $\mathcal{L}_1\,(C_i)$, independence of all six components $\hat{S}_{ab}(\lambda^2\mathbf{I})$ forces $\Divg_{\mathbf{X}}(\mathbf{N}_a\otimes\mathbf{N}_b + \mathbf{N}_b\otimes\mathbf{N}_a) = \mathbf{0}$ for all $a,b \in \{1,2,3\}$. Introducing the Ricci rotation coefficients $\Gamma_{cab} := (\nabla_{\mathbf{N}_c}\mathbf{N}_a)\cdot\mathbf{N}_b = -\Gamma_{cba}$, the diagonal equations $\Divg_{\mathbf{X}}\mathbf{N}_a = 0$ and $\nabla_{\mathbf{N}_a}\mathbf{N}_a = \mathbf{0}$ give $\Gamma_{aab} = -\Gamma_{aba} = 0$ ($a \neq b$), while the off-diagonal equations $\nabla_{\mathbf{N}_a}\mathbf{N}_b + \nabla_{\mathbf{N}_b}\mathbf{N}_a = \mathbf{0}$ give $\Gamma_{abc} + \Gamma_{bac} = 0$ for distinct $(a,b,c)$. Hence $\Gamma_{cab} = \omega\,\epsilon_{cab}$ is totally skew-symmetric with $[\mathbf{N}_1,\mathbf{N}_2] = 2\omega\mathbf{N}_3$, and Euclidean flatness
+\[
+  R(\mathbf{N}_1,\mathbf{N}_2)\mathbf{N}_2 = \nabla_{\mathbf{N}_1}\nabla_{\mathbf{N}_2}\mathbf{N}_2 - \nabla_{\mathbf{N}_2}\nabla_{\mathbf{N}_1}\mathbf{N}_2 - \nabla_{[\mathbf{N}_1,\mathbf{N}_2]}\mathbf{N}_2 = -(\mathbf{N}_2\omega)\mathbf{N}_3 + \omega^2\mathbf{N}_1 = \mathbf{0}
+\]
+forces $\omega \equiv 0$ and $\nabla_{\mathbf{X}}\mathbf{Q} \equiv \mathbf{0}$.
+\end{proof}
+
+\subsection{Orientation gauges under Family 0 homogeneous deformations}
+
+Once homogeneous stretches depart from equitriaxiality (\emph{Family~0}), the degree-3 invariant $K_1$ in Eq.~\eqref{eq:K1_K2} breaks the linear-elastic degeneracy between pyrite-type $\mathcal{L}_{10} (T_h)$ and high-cubic $\mathcal{L}_{11} (O_h)$ even before macroscopic strain gradients are introduced.
+
+\begin{proposition}[Axisymmetric Family 0 gauge splitting between $O_h$ and $T_h$]
+\label{prop:fam0_axisym}
+Consider axisymmetric stretch $\mathbf{C}_0 = \operatorname{diag}(\lambda_1^2, \lambda_2^2, \lambda_2^2)$ ($\lambda_1 \neq \lambda_2$) with a lattice direction $\mathbf{d} \in S^2$ aligned along $\mathbf{e}_1$ and transverse crystal axes rotated by $\psi(X_1,X_2,X_3)$ around $\mathbf{e}_1$:
+\begin{enumerate}
+  \item If $\mathbf{d} \in \langle 111\rangle$, arbitrary smooth $\psi(X_1,X_2,X_3)$ is admissible in both $\mathcal{L}_{11} (O_h)$ and $\mathcal{L}_{10} (T_h)$ (compressible and incompressible).
+  \item If $\mathbf{d} \in \langle 100\rangle$, arbitrary smooth $\psi(X_1,X_2,X_3)$ is admissible in $\mathcal{L}_{11} (O_h)$, whereas in $\mathcal{L}_{10} (T_h)$ the invariant $K_1$ induces a transverse normal-stress difference at $\psi = 0$ (and identically in the rotated transverse frame $(\hat{\mathbf{e}}_2(\psi), \hat{\mathbf{e}}_3(\psi))$):
+  \begin{equation}
+    \big(\sigma_{22} - \sigma_{33}\big)\big|_{\psi = 0}
+    = -\frac{4\lambda_2^2}{\det\mathbf{F}}\big(\lambda_1^2 - \lambda_2^2\big)^2 \frac{\partial \hat{W}}{\partial K_1}
+    = -\frac{4}{\lambda_1}\big(\lambda_1^2 - \lambda_2^2\big)^2 \frac{\partial \hat{W}}{\partial K_1} \neq 0,
+    \label{eq:Th_axisym_split}
+  \end{equation}
+  precluding general 3D $\psi(\mathbf{X})$. Compressible $\mathcal{L}_{10}$ equilibrium restricts $\psi$ to 1D twist $\psi(X_1)$, whereas incompressible $\mathcal{L}_{10}$ compatibility requires $\partial_{X_1}(\divg\mathbf{T})_{2,3} = 0$ together with the planar PDE $(\partial_{X_2}^2 - \partial_{X_3}^2)\sin 2\psi - 2\partial_{X_2}\partial_{X_3}\cos 2\psi = 0$, which admits $\psi(X_1)$, planar disclinations $\psi = \Theta + \psi_0$, and non-trivial 2D solutions such as $\psi(X_2) = \frac{1}{2}\arcsin(c X_2)$ ($|c X_2| < 1$) while excluding generic 3D fields.
+  \item If $\mathbf{d} \in \langle 110\rangle$, general 3D $\psi(\mathbf{X})$ is inadmissible in both $\mathcal{L}_{11}$ and $\mathcal{L}_{10}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Triaxial Family 0 with 1D cholesteric laminates]
+\label{prop:fam0_laminate}
+Let $G \in \mathcal{P}_{32}$ be any crystallographic point group, and consider triaxial stretch $\mathbf{C}_0 = \operatorname{diag}(\lambda_1^2, \lambda_2^2, \lambda_3^2)$ ($\lambda_1 \neq \lambda_2 \neq \lambda_3$) with 1D laminated orientation $\mathbf{Q}(X_1) = \mathbf{R}_{\mathbf{e}_1}(\psi(X_1))\mathbf{Q}_{\mathbf{d}}$ ($\mathbf{Q}_{\mathbf{d}}\mathbf{d} = \mathbf{e}_1$):
+\begin{enumerate}
+  \item In incompressible elasticity ($\lambda_1\lambda_2\lambda_3 = 1$), $(\boldsymbol{\chi}, \mathbf{Q})$ is universal for every smooth twist profile $\psi(X_1)$ if and only if $\mathbf{R}_{\mathbf{d}}(\pi) \in G_{\mathrm{Laue}}$ (balanced by $p(x_1) = T_{11}(x_1) + p_0$).
+  \item In compressible elasticity, $(\boldsymbol{\chi}, \mathbf{Q})$ fails universality for every $G \in \mathcal{P}_{32}$ and every $\mathbf{d} \in S^2$ whenever $\psi'(X_1) \neq 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Propositions~\ref{prop:fam0_axisym} and~\ref{prop:fam0_laminate}]
+In Proposition~\ref{prop:fam0_axisym}, isotropy of $\mathbf{C}_0$ on $\mathbf{e}_1^\perp$ renders $\Ctilde = \mathbf{Q}_{\mathbf{d}}^T\mathbf{C}_0\mathbf{Q}_{\mathbf{d}}$ independent of $\psi$. Whenever $\mathbf{d}$ is a $C_3$ axis ($\langle 111\rangle$ in $T_h, O_h$) or a $C_4$ axis ($\langle 100\rangle$ in $O_h$), Schur's lemma forces the transverse block of $\mathbf{Q}_{\mathbf{d}}\Stilde\mathbf{Q}_{\mathbf{d}}^T$ to be isotropic, canceling $\mathbf{R}_{\mathbf{e}_1}(\psi)$ from $\boldsymbol{\sigma}$. For $\mathbf{d} = \mathbf{e}_1$ in $T_h$, differentiating $K_1$ in Eq.~\eqref{eq:K1_K2} at $(\lambda_1^2,\lambda_2^2,\lambda_2^2)$ gives $\partial K_1/\partial a_2 = -(\lambda_1^2-\lambda_2^2)^2 = -\partial K_1/\partial a_3$, yielding Eq.~\eqref{eq:Th_axisym_split}; rotating this transverse deviator by $\psi(\mathbf{X})$ produces a Cauchy stress proportional to $\cos 2\psi\,(\mathbf{e}_2\otimes\mathbf{e}_2 - \mathbf{e}_3\otimes\mathbf{e}_3) + \sin 2\psi\,(\mathbf{e}_2\otimes\mathbf{e}_3 + \mathbf{e}_3\otimes\mathbf{e}_2)$, whose vanishing divergence (compressible) and curl-of-divergence (incompressible) yield the stated PDEs. Along $\langle 110\rangle$, $J_2 = a_1 a_2 + a_2 a_3 + a_3 a_1$ already splits $\sigma_{22} \neq \sigma_{33}$ in both cubic classes.
+
+In Proposition~\ref{prop:fam0_laminate}(1), $\mathbf{R}_{\mathbf{d}}(\pi) \in G_{\mathrm{Laue}}$ enforces $T_{12}(x_1) = T_{13}(x_1) \equiv 0$ with $T_{ab} = T_{ab}(x_1)$, so $\divg\mathbf{T} = \nabla T_{11}(x_1)$ is balanced by $p(x_1)$, whereas necessity follows from the algebraic shear ideal in~\ref{app:groebner}. In Proposition~\ref{prop:fam0_laminate}(2), distinct transverse stretches $\lambda_2^2 \neq \lambda_3^2$ and finiteness of $G_{\mathrm{Laue}}$ imply that $\psi \mapsto \Ctilde(\psi)$ traverses infinitely many $G_{\mathrm{Laue}}$-orbits. Selecting a $G_{\mathrm{Laue}}$-invariant polynomial $\hat{W}_0(\Ctilde)$ with $\partial_\psi\hat{W}_0(\Ctilde(\psi)) \not\equiv 0$ (such as $J_4 = a_1 a_2 a_3$ in $O_h$ along $[100]$ or $\tilde{C}_{33}\RePt(\eta_2^3)$ in $D_{6h}$ along $[0001]$) and testing $\hat{W}(\Ctilde) := (I_1 - I_{1,0})\hat{W}_0(\Ctilde)$ with $I_{1,0} := \lambda_1^2 + \lambda_2^2 + \lambda_3^2$ yields $\tilde{S}_{dd}(\psi) = 2\hat{W}_0(\Ctilde(\psi))$ and $\partial_{x_1}\sigma_{11}(x_1) = 2(\lambda_2\lambda_3)^{-1}\partial_\psi\hat{W}_0\,\psi'(X_1) \not\equiv 0$, violating compressible equilibrium without pressure compensation whenever $\psi'(X_1) \neq 0$.
+\end{proof}
+
+% ============================================================================
+\section{Incompressible Families 1--5 Across All 32 Crystallographic Point Groups}
+\label{sec:incompressible}
+% ============================================================================
+
+\subsection{Symmetry axes, candidate kinematics, and grade-1 classification theorem}
+
+We now turn to Ericksen's five inhomogeneous incompressible families ($\det\mathbf{F} \equiv 1$):
+\begin{align}
+  \text{Family 1:}\quad & r = \sqrt{2AX + B},\quad \theta = CY + DZ,\quad z = EY + FZ,\quad A(CF - DE) = 1; \label{eq:fam1}\\
+  \text{Family 2:}\quad & x = \tfrac{1}{2}AR^2 + B,\quad y = C\Theta + DZ,\quad z = E\Theta + FZ,\quad A(CF - DE) = 1; \label{eq:fam2}\\
+  \text{Family 3:}\quad & r = \sqrt{AR^2 + B},\quad \theta = C\Theta + DZ,\quad z = E\Theta + FZ,\quad A(CF - DE) = 1; \label{eq:fam3}\\
+  \text{Family 4:}\quad & r = (\pm R^3 + A)^{1/3},\quad \vartheta = \Theta\;\text{(inflation) or}\;\pi - \Theta\;\text{(eversion)},\quad \phi = \Phi; \label{eq:fam4}\\
+  \text{Family 5:}\quad & r = kR,\quad \theta = A\ln R + B\Theta,\quad z = CZ,\quad k^2 B C = 1\;\;(A \neq 0). \label{eq:fam5}
+\end{align}
+Physically, maintaining any of Eqs.~\eqref{eq:fam1}--\eqref{eq:fam5} via a scalar hydrostatic pressure $p(\mathbf{x})$ imposes distinct tensorial symmetry requirements on cylindrical/planar versus spherical geometries. In cylindrical and planar deformations (Families~1--3), strain varies along a single thickness or radial coordinate while tangential shears $(D,E)$ mix the two orthogonal directions; universal equilibrium requires the normal--tangential shear stresses ($T_{r\theta}, T_{rz}$ or $T_{xy}, T_{xz}$) to vanish identically, a condition naturally enforced by a $180^\circ$ two-fold symmetry operation about the alignment director. In spherical inflation or eversion (Family~4), by contrast, radial equilibrium on the doubly curved sphere $S^2$ requires not only zero radial--tangential shears ($T_{r\vartheta} = T_{r\phi} = 0$) but also equal meridional and azimuthal hoop stresses ($\sigma_{\vartheta\vartheta} = \sigma_{\phi\phi}$), demanding a rotation axis of order $n \ge 3$ to annihilate spin-2 tangential stress deviators.
+
+To formalize this geometric dichotomy for any $G \in \mathcal{P}_{32}$ with Laue closure $G_{\mathrm{Laue}} = \langle G, -\mathbf{I}\rangle$, we define the undirected two-fold and higher-order Laue axis sets in $\mathbb{RP}^2$ ($\pm\mathbf{d} \in S^2/\{\pm 1\}$):
+\begin{align}
+  \mathcal{A}_2(G_{\mathrm{Laue}}) &:= \big\{\pm\mathbf{d} \in S^2 : \mathbf{R}_{\mathbf{d}}(\pi) \in G_{\mathrm{Laue}}\big\}, \label{eq:A2_def}\\
+  \mathcal{A}_{\ge 3}(G_{\mathrm{Laue}}) &:= \big\{\pm\mathbf{d} \in S^2 : \exists\, n \in \{3, 4, 6\}\;\text{such that}\; \mathbf{R}_{\mathbf{d}}(2\pi/n) \in G_{\mathrm{Laue}}\big\}. \label{eq:Age3_def}
+\end{align}
+Because $-\mathbf{I} \in G_{\mathrm{Laue}}$, a mirror reflection $\mathbf{M}_{\mathbf{d}} = -\mathbf{R}_{\mathbf{d}}(\pi) \in G$ places its normal $\pm\mathbf{d}$ in $\mathcal{A}_2(G_{\mathrm{Laue}})$, and an improper $S_4$ or $S_6$ axis lies in $\mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$. Every four- or six-fold Laue axis satisfies $\mathbf{R}_{\mathbf{d}}(\pi) \in G_{\mathrm{Laue}}$ and belongs to $\mathcal{A}_2 \cap \mathcal{A}_{\ge 3}$, whereas a pure three-fold axis lies in $\mathcal{A}_{\ge 3}\setminus\mathcal{A}_2$ and a pure two-fold axis lies in $\mathcal{A}_2\setminus\mathcal{A}_{\ge 3}$.
+
+\begin{theorem}[Admissibility within Families 1--5 across all 32 point groups]
+\label{thm:incomp_grand}
+Let $G \in \mathcal{P}_{32}$ be any crystallographic point group with Laue class $\mathcal{L}_k$, and consider both incompressible grade-1 hyperelasticity ($\mathcal{W}_G$) and Cauchy elasticity ($\mathcal{S}_G$):
+\begin{enumerate}
+  \item \emph{Families 1, 2, and 3 with cholesteric/Bouligand twist:} Align a unit lattice direction $\mathbf{d} \in S^2$ with $\hat{\mathbf{E}}_X$ in Family~1 or with $\hat{\mathbf{E}}_R(\Theta)$ in Families~2 and~3, accompanied by an arbitrary smooth 1D twist $\psi$:
+  \begin{equation}
+    \mathbf{Q}_{\mathrm{Fam\,1}}(X) = \mathbf{R}_{\hat{\mathbf{E}}_X}\!\big(\psi(X)\big)\mathbf{Q}_{\mathbf{d}}, \qquad
+    \mathbf{Q}_{\mathrm{Fam\,2,3}}(R,\Theta) = \big[\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_Z\big]\mathbf{R}_{\mathbf{e}_1}\!\big(\psi(R)\big)\mathbf{Q}_{\mathbf{d}}.
+    \label{eq:bouligand_frames}
+  \end{equation}
+  Then $(\boldsymbol{\chi}, \mathbf{Q})$ is universal across the full parameter space of Eq.~\eqref{eq:fam1}, \eqref{eq:fam2}, or~\eqref{eq:fam3} (for every smooth $\psi(X)$ or $\psi(R)$) if and only if $\pm\mathbf{d} \in \mathcal{A}_2(G_{\mathrm{Laue}})$.
+  \item \emph{Family 5:} Align $\mathbf{d} \in S^2$ with $\hat{\mathbf{E}}_Z$ via $\mathbf{Q}(R,\Theta,Z) = [\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_Z]\mathbf{R}_{\mathbf{e}_3}(\psi(R,\Theta,Z))\mathbf{Q}_{\mathbf{d}}^{(3)}$ for a smooth angle $\psi(R,\Theta,Z)$. Then $(\boldsymbol{\chi}, \mathbf{Q})$ is universal across Eq.~\eqref{eq:fam5} if and only if $\pm\mathbf{d} \in \mathcal{A}_2(G_{\mathrm{Laue}})$ and $\psi(R,\Theta,Z) \equiv \psi_0 \in [0,2\pi)$ is spatially constant.
+  \item \emph{Spherical Family 4:} Align $\mathbf{d} \in S^2$ with $\hat{\mathbf{E}}_R(\Theta,\Phi)$ via $\mathbf{Q}(R,\Theta,\Phi) = [\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_\Phi]\allowbreak\mathbf{R}_{\mathbf{e}_1}(\psi(R,\Theta,\Phi))\mathbf{Q}_{\mathbf{d}}$. Then $(\boldsymbol{\chi}, \mathbf{Q})$ is universal across Eq.~\eqref{eq:fam4} if and only if $\pm\mathbf{d} \in \mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$; whenever $\pm\mathbf{d} \in \mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$, universality holds for \emph{every} smooth three-dimensional tangent gauge $\psi(R,\Theta,\Phi)$.
+  \item Across the 11 Laue classes $(\mathcal{L}_1,\dots,\mathcal{L}_{11})$, the axis counts $|\mathcal{A}_2|$ and $|\mathcal{A}_{\ge 3}|$ are summarized in Table~\ref{tab:grand_matrix} as $(0, 1, 3, 1, 5,\allowbreak 0, 3, 1, 7, 3, 9)$ and $(0, 0, 0, 1, 1,\allowbreak 1, 1, 1, 1, 4, 7)$, respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To verify sufficiency (including non-conservative Cauchy elasticity $\mathcal{S}_G$), observe that in Family~1---and analogously in Families~2 and~3 upon interchanging $(X,Y,Z)$ with $(R,\Theta,Z)$---the deformation gradient and Cauchy--Green tensor take the block-decoupled form
+\begin{equation}
+  \mathbf{F}(r) = \begin{pmatrix} A/r & 0 & 0 \\ 0 & Cr & Dr \\ 0 & E & F \end{pmatrix}, \qquad \mathbf{C}(r) = \begin{pmatrix} A^2/r^2 & 0 & 0 \\ 0 & C^2 r^2 + E^2 & CDr^2 + EF \\ 0 & CDr^2 + EF & D^2 r^2 + F^2 \end{pmatrix}.
+  \label{eq:F_C_fam1}
+\end{equation}
+Under Eq.~\eqref{eq:bouligand_frames}, $\Ctilde(r)$ depends solely on $r$. Whenever $\pm\mathbf{d} \in \mathcal{A}_2(G_{\mathrm{Laue}})$, the two-fold operation $\mathbf{H}_\pi = \mathbf{Q}_{\mathbf{d}}^T\operatorname{diag}(1,-1,-1)\mathbf{Q}_{\mathbf{d}} \in G_{\mathrm{Laue}}$ commutes with both $\mathbf{C}(r)$ and the Bouligand twist $\mathbf{R}_{\mathbf{e}_1}(\psi(r))$, fixing $\Ctilde(r)$. Equivariance in Eq.~\eqref{eq:G_equivariance} forces $\mathbf{H}_\pi\hat{\mathbf{S}}(\Ctilde(r))\mathbf{H}_\pi^T = \hat{\mathbf{S}}(\Ctilde(r))$ and hence $S_{12}(r) = S_{13}(r) \equiv 0$ for arbitrary $\psi$, pushing forward to $T_{r\theta}(r) = T_{rz}(r) \equiv 0$ with $r$-dependent diagonal/tangential stresses. Consequently,
+\begin{equation}
+  \divg\mathbf{T} = \left(\frac{\mathrm{d}T_{rr}}{\mathrm{d}r} + \frac{T_{rr} - T_{\theta\theta}}{r}\right)\hat{\mathbf{e}}_r = \nabla_{\mathbf{x}}\!\left(T_{rr}(r) - \int_{r_0}^{r} \frac{T_{\theta\theta}(\xi) - T_{rr}(\xi)}{\xi}\,\mathrm{d}\xi\right),
+  \label{eq:radial_pressure_int}
+\end{equation}
+which is curl-free. In Family~5 with constant $\psi_0$ and $\pm\mathbf{d} \in \mathcal{A}_2(G_{\mathrm{Laue}})$ along $\hat{\mathbf{E}}_Z$, two-fold symmetry about $\hat{\mathbf{e}}_z$ enforces $T_{rz} = T_{\theta z} = 0$ with spatially constant $T_{rr}, T_{r\theta}, T_{\theta\theta}, T_{zz}$, balanced on any wedge by $p(r,\theta) = (T_{rr}-T_{\theta\theta})\ln r + 2T_{r\theta}\,\theta + p_0$. In spherical Family~4, $\mathbf{C}(r) = \operatorname{diag}(\lambda_r^2, \lambda_t^2, \lambda_t^2)$ commutes with $\mathbf{R}_{\mathbf{e}_1}(\psi(R,\Theta,\Phi))$, rendering $\Ctilde(r)$ independent of $\psi$; when $\pm\mathbf{d} \in \mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$, an $n$-fold rotation ($n \in \{3,4,6\}$) eliminates both spin-1 shears ($T_{r\vartheta} = T_{r\phi} = 0$) and spin-2 hoop-stress differences ($\tau_2(r) = \tau_3(r)$, $T_{\vartheta\phi} = 0$), so $\mathbf{T}(r)$ is unaffected by arbitrary 3D gauges $\psi(R,\Theta,\Phi)$ and $\divg\mathbf{T} = [\tau'_1 + 2(\tau_1-\tau_2)/r]\hat{\mathbf{e}}_r$ is curl-free.
+
+For necessity across the continuous sphere $S^2$ without symmetry assumptions on $\psi$, three analytical steps are established in detail in~\ref{app:groebner}. First, multiplying any potential $\hat{W}_0 \in \mathcal{W}_G$ by an arbitrary isotropic radial function $h(I_1)$ isolates the normal--tangential shear stresses pointwise via $f''(\xi)$ in Families~1--4 and isolates $\curlg(\divg\mathbf{T}) = (T_{rz}/r^2)\hat{\mathbf{e}}_\theta$ in Family~5 (Lemma~\ref{lem:multiplier_necessity}). Second, on spherical shells where $\tau_2(r) \neq \tau_3(r)$, tangential equilibrium forces any candidate local gauge $\psi(r,\vartheta,\phi)$ onto the overdetermined parallel-transport system $\partial_\vartheta\psi = 0$, $\partial_\phi\psi = -\cos\vartheta$, which is obstructed on every open patch of $S^2$ by positive Gaussian curvature $\psi_{\vartheta\phi} - \psi_{\phi\vartheta} = \sin\vartheta \neq 0$ (Lemma~\ref{lem:gaussian_obstruction}). Third, in Family~5, vanishing-$I_1$ test potentials and finite-group orbit separation on the open dense $\mathbf{d}$-preserving unimodular manifold force $\psi(R,\Theta,Z) \equiv \psi_0$ and $\mathbf{R}_{\mathbf{d}}(\pi) \in G_{\mathrm{Laue}}$ (Appendix~\ref{app:fam5_necessity}), while exact projective Gröbner elimination over $\mathbb{Q}(\sqrt{3})$ confirms across all 11 Laue classes that the real algebraic zero loci on $S^2$ coincide with $\mathcal{A}_2(G_{\mathrm{Laue}})$ and $\mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$ (Appendix~\ref{app:groebner_elim}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of grade-1 universal microstructures across the 11 crystallographic Laue classes $\mathcal{L}_1$--$\mathcal{L}_{11}$ (and continuous reference groups $D_{\infty h}, \OO$) within Ericksen's families: compressible equitriaxial dilation, curvilinear/Bouligand Families~1, 2, 3, 5 ($|\mathcal{A}_2|$), spherical Family~4 ($|\mathcal{A}_{\ge 3}|$), and monolithic single-crystal admissibility ($\mathbf{Q}(\mathbf{X})\equiv\mathbf{Q}_0$).}
+\label{tab:grand_matrix}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}llYYl@{}}
+\toprule
+Laue class & Comp.\ dilation $\mathbf{Q}(\mathbf{X})$ & Curvilinear Fam.\ 1--3, 5 ($|\mathcal{A}_2|$) & Spherical Fam.\ 4 ($|\mathcal{A}_{\ge 3}|$) & Monolithic $\mathbf{Q}_0$ \\
+\midrule
+$\mathcal{L}_1\,(C_i)$ Triclinic & Uniform $\mathbf{Q}_0$ only & $0$ (None) & $0$ (None) & None \\
+$\mathcal{L}_2\,(C_{2h})$ Monoclinic & 3 axes + $\operatorname{sym}(\mathbf{N}_1\otimes\mathbf{N}_2)$ div-free & $1$: $[001]$ ($+$1D $\psi$) & $0$ (None) & Fam.\ 1 ($1$ axis) \\
+$\mathcal{L}_3\,(D_{2h})$ Orthorhombic & All 3 axes splay/bend-free & $3$: $[100], [010], [001]$ ($+$1D $\psi$) & $0$ (None) & Fam.\ 1 ($3$ axes) \\
+$\mathcal{L}_4\,(C_{4h})$ Low-tetrag. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $1$: $[001]$ only & $1$: $[001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1 ($1$ axis) \\
+$\mathcal{L}_5\,(D_{4h})$ High-tetrag. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $5$: $[001] + 2\langle 100\rangle + 2\langle 110\rangle$ & $1$: $[001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1 ($5$ axes) \\
+$\mathcal{L}_6\,(C_{3i})$ Low-trig. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $0$ (None) & $1$: $[0001]$ ($+3\mathrm{D}\,\psi$) & None \\
+$\mathcal{L}_7\,(D_{3d})$ High-trig. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $3$: $3$ basal $C_2$ ($[0001]$ excl.) & $1$: $[0001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1 ($3$ axes) \\
+$\mathcal{L}_8\,(C_{6h})$ Low-hexag. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $1$: $[0001]$ only & $1$: $[0001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1 ($1$ axis) \\
+$\mathcal{L}_9\,(D_{6h})$ High-hexag. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $7$: $[0001] + 6$ basal $C_2$ ($30^\circ$ step) & $1$: $[0001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1 ($7$ axes) \\
+$\mathcal{L}_{10}\,(T_h)$ Low-cubic & Arbitrary $3\mathrm{D}\;\mathbf{Q}(\mathbf{X})$ & $3$: $3\langle 100\rangle$ ($\langle 110\rangle$ excl.) & $4$: $4\langle 111\rangle$ ($\langle 100\rangle$ excl.) & Fam.\ 1 ($3$ axes) \\
+$\mathcal{L}_{11}\,(O_h)$ High-cubic & Arbitrary $3\mathrm{D}\;\mathbf{Q}(\mathbf{X})$ & $9$: $3\langle 100\rangle + 6\langle 110\rangle$ & $7$: $3\langle 100\rangle + 4\langle 111\rangle$ & Fam.\ 1 ($9$ axes) \\
+\midrule
+$D_{\infty h}$ Trans.\ iso. & Splay/bend-free $c + 3\mathrm{D}\,\psi$ & $\infty$: $[0001] + \text{basal circle}$ & $1$: $[0001]$ ($+3\mathrm{D}\,\psi$) & Fam.\ 1; 2,3,5 ($c\parallel\hat{\mathbf{E}}_Z$) \\
+$\OO$ Isotropic & Arbitrary $3\mathrm{D}\;\mathbf{Q}(\mathbf{X})$ & $\infty$: All spatial axes & $\infty$: All spatial axes & All Fam.\ 1--5 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Crystallographic consequences, monolithic crystals, and physical strain regimes}
+
+Table~\ref{tab:grand_matrix} and Figs.~\ref{fig:cubic_sphere}--\ref{fig:grand_taxonomy} reveal four counter-intuitive physical consequences of finite crystallographic anisotropy before contrasting curvilinear textures against monolithic single crystals:
+
+\emph{Complementary cubic selection rules and Bouligand block bending.} In high-cubic $\mathcal{L}_{11} = \{T_d, O, O_h\}$, cylindrical/planar Families~1--3 and~5 admit $\langle 100\rangle$ and $\langle 110\rangle$ along the alignment axis $\mathbf{d}$ while excluding $\langle 111\rangle$; on the shear-free Family~3 inflation--extension branch $D=E=0$, placing $[111]$ axially along $\hat{\mathbf{E}}_Z$ succeeds only when $\hat{\mathbf{E}}_R$ coincides with one of the six orthogonal $\langle 110\rangle$ two-fold axes, which is already a special case of $\langle 110\rangle$-radial alignment. Conversely, spherical Family~4 excludes $\langle 110\rangle$ while admitting $\langle 100\rangle$ and $\langle 111\rangle$ (Fig.~\ref{fig:cubic_sphere}a). In pyrite-type $\mathcal{L}_{10} = \{T, T_h\}$, $K_1$ destroys $\langle 110\rangle$ in Families~1--3, 5 and generates non-zero hoop-stress splitting $|\sigma_{\vartheta\vartheta} - \sigma_{\phi\phi}|$ along $\langle 100\rangle$ in Family~4 (Fig.~\ref{fig:cubic_sphere}b), rendering $\mathcal{A}_2(\mathcal{L}_{10}) = \langle 100\rangle$ and $\mathcal{A}_{\ge 3}(\mathcal{L}_{10}) = \langle 111\rangle$ completely disjoint. Along any admissible axis $\pm\mathbf{d} \in \mathcal{A}_2$, an arbitrary through-thickness Bouligand twist $\psi(X)$ preserves $T_{r\theta} = T_{rz} \equiv 0$; as illustrated in Fig.~\ref{fig:bouligand_1d} for a $\langle 110\rangle$-normal $O_h$ block under finite Family~1 bending and shearing, modulating $\psi(X)$ smoothly tailors the hoop stress $\sigma_{\theta\theta}(X)$ while radial pressure integration in Eq.~\eqref{eq:radial_pressure_int} maintains exact equilibrium.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/fig1_cubic_selection_and_shell_en.png}
+  \caption{(a) Stereographic standard triangle $[001]$--$[101]$--$[111]$ displaying the scalar stress-deviator measure $\mathcal{D}_{\mathrm{sph}}(\mathbf{d}) := \big(\|\mathbf{P}\Stilde\mathbf{d}\|^2 + \|\mathbf{P}\Stilde\mathbf{P} - \tfrac{1}{2}\tr(\mathbf{P}\Stilde\mathbf{P})\mathbf{P}\|_F^2\big)^{1/2}$ ($\mathbf{P} = \mathbf{I} - \mathbf{d}\otimes\mathbf{d}$) evaluated for high-cubic $O_h$ with $\hat{W} = J_2$ at uniaxial strain $(\lambda_r^2, \lambda_t^2) = (1/4, 2)$, overlaid with the Family~4 admissibility poles across $\mathcal{L}_{11}\,(O_h)$ and $\mathcal{L}_{10}\,(T_h)$. (b) Normalized Cauchy stress profiles for an inflated cubic spherical shell ($r = (R^3 + A)^{1/3}$, $R_b/R_a = 2.0$, $A/R_a^3 = 1.5$, $\sigma_{rr}(R_b) = 0$) with $\hat{W}/\mu = \frac{1}{2}(I_1-3) + 0.15(J_2-3) + c_{K_1}K_1$ ($c_{K_1}=0$ in $O_h$; $c_{K_1}=0.08$ in $T_h$), alongside the hoop-stress splitting $|\sigma_{\vartheta\vartheta} - \sigma_{\phi\phi}|/\mu$ induced by $K_1$ along $\langle 100\rangle$ in $\mathcal{L}_{10}\,(T_h)$ that activates the Gaussian curvature obstruction in Eq.~\eqref{eq:curvature_obstruction}.}
+  \label{fig:cubic_sphere}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/fig2_bouligand_bending_en.png}
+  \caption{Through-thickness Cauchy stresses ($\sigma_{\theta\theta}/\mu$, $\sigma_{rr}/\mu$ with $\sigma_{rr}(H)=0$) and hydrostatic pressure drop $\Delta p(X)/\mu$ (left axis), together with the non-uniform Bouligand twist profile $\psi(X)/\pi = X/H + (0.35/\pi)\sin(2\pi X/H)$ (right axis), for finite Family~1 bending and shearing ($(A,B,C,D,E,F) = (1.0, 1.44, 1.2, 0.3, 0.2, 53/60)$) of an incompressible $\mathcal{L}_{11}\,(O_h)$ $\langle 110\rangle$-normal cubic block with $\hat{W}/\mu = \frac{1}{2}(I_1-3) + \frac{1}{4}(J_2-3)$ (Theorem~\ref{thm:incomp_grand}(1)).}
+  \label{fig:bouligand_1d}
+\end{figure}
+
+\emph{Curvature inversion and axis mutual exclusion in trigonal and hexagonal crystals.} In low-trigonal $\mathcal{L}_6 = \{C_3, C_{3i}\}$ (dolomite, ilmenite), absence of two-fold axes ($|\mathcal{A}_2|=0$) eliminates all cylindrical and planar Families~1, 2, 3, and~5, yet three-fold symmetry along $[0001]$ restores exact spherical shell universality ($|\mathcal{A}_{\ge 3}|=1$; boxed row in Fig.~\ref{fig:grand_taxonomy}a)---inverting the orthorhombic pattern where cylinders are admissible and spheres fail. In high-trigonal $\mathcal{L}_7 = \{D_3, C_{3v}, D_{3d}\}$ ($\alpha$-quartz, calcite, sapphire), the quadratic coupling $I_{D_{3d}}^{(2)} = \ImPt(\eta_1\eta_2) = \tilde{C}_{23}(\tilde{C}_{11}-\tilde{C}_{22}) + 2\tilde{C}_{31}\tilde{C}_{12}$ prevents $[0001]$ from acting as a two-fold axis, restricting spherical Family~4 exclusively to $[0001]$ and cylindrical/planar Families~1--3, 5 exclusively to the three basal $C_2$ axes ($\mathcal{A}_2 \cap \mathcal{A}_{\ge 3} = \varnothing$). Meanwhile, in hexagonal solids, whereas linear elasticity predicts continuous basal transverse isotropy, the degree-3 invariant $\RePt(\eta_2^3)$ collapses basal admissibility in $D_{6h}$ onto six discrete $C_2$ roots separated by $30^\circ$ ($\phi_0 = k\pi/6$ in Fig.~\ref{fig:grand_taxonomy}b) and eliminates all basal axes in $C_{6h}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/fig3_grand_taxonomy_and_resonance_en.png}
+  \caption{(a) Admissible universal orientation counts across the 11 crystallographic Laue classes $\mathcal{L}_1$--$\mathcal{L}_{11}$ and continuous reference groups $D_{\infty h}, \OO$; the boxed row highlights the low-trigonal class $\mathcal{L}_6\,(C_{3i})$ ($|\mathcal{A}_2|=0$, $|\mathcal{A}_{\ge 3}|=1$). (b) Logarithmic compatibility residual $\log_{10}\|\curlg(\divg\mathbf{T})\|$ (floored at $10^{-16}$ for display) versus basal orientation angle $\phi_0 \in [0^\circ, 180^\circ]$ in Family~5 ($(k,A,B,C)=(2,3,\frac{1}{2},\frac{1}{2})$, $r=2$), evaluated for $\hat{W}=\RePt(\eta_2^3)$ in $D_{6h}$ (six $C_2$ roots at $30^\circ$ intervals), $\hat{W}=\ImPt(\eta_1\eta_2)$ in $D_{3d}$ (three $C_2$ roots at $60^\circ$ intervals), and the combined two-invariant norm $(\|\mathcal{R}[\RePt(\eta_2^3)]\|^2 + \|\mathcal{R}[\ImPt(\eta_2^3)]\|^2)^{1/2}$ in $C_{6h}$ (no roots), compared with the identically vanishing transversely isotropic $D_{\infty h}$ baseline.}
+  \label{fig:grand_taxonomy}
+\end{figure}
+
+When a specimen is instead machined with a spatially constant Cartesian lattice orientation $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0 \in \SO$, curvilinear deformation gradients sweep steadily across the fixed crystal axes around the circumference or sphere, leading to a severe collapse of universality:
+
+\begin{corollary}[Monolithic Cartesian single crystals]
+\label{cor:monolithic}
+Suppose the body is a homogeneous monolithic single crystal with spatially constant Cartesian orientation $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0 \in \SO$ and crystallographic point group $G \in \mathcal{P}_{32}$. Among Ericksen's five inhomogeneous families in Eqs.~\eqref{eq:fam1}--\eqref{eq:fam5}:
+\begin{enumerate}
+  \item \emph{Family~1} is monolithic-crystal universal if and only if $\pm\mathbf{Q}_0^T\hat{\mathbf{E}}_X \in \mathcal{A}_2(G_{\mathrm{Laue}})$ (yielding $|\mathcal{A}_2|$ admissible cutting orientations).
+  \item \emph{Families~2, 3, 4, and~5} are inadmissible for every $\mathbf{Q}_0 \in \SO$ across all 32 crystallographic point groups. In particular, a monolithic hexagonal $D_{6h}$ circular tube cut with $[0001] \parallel \hat{\mathbf{E}}_Z$---which behaves identically to a transversely isotropic tube in linear elasticity---fails stretched or inflated Family~3 and Family~5 universality at degree~3 via $\RePt(\eta_2^3)$, and fails even unstretched pure torsion ($r = R$, $\theta = \Theta + DZ$, $z = Z$, where $\eta_2 \equiv 0$) at degree~6 via $\RePt(\eta_1^6)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In Family~1, $(X,Y,Z)$ are Cartesian coordinates, so setting $\psi(X) \equiv 0$ in Eq.~\eqref{eq:bouligand_frames} defines a constant orientation $\mathbf{Q}_0 = \mathbf{Q}_{\mathbf{d}}$ to which Theorem~\ref{thm:incomp_grand}(1) applies directly. In Families~2--5, by contrast, a fixed Cartesian triad $\mathbf{Q}_0$ causes the principal stretch directions of $\mathbf{C}$ to sweep continuously across a circle $\Theta \in [0,\pi)$ or sphere $S^2$ relative to $G_0 := \mathbf{Q}_0 G_{\mathrm{Laue}}\mathbf{Q}_0^T$. Because every crystallographic Laue group is finite ($|\rho_{\Sym}(G_0)| \le 24$), finite-group invariant polynomials separate disjoint $G_0$-orbits and necessarily acquire non-zero angular derivatives along that continuous locus. As proved in Appendix~\ref{app:monolithic_proof} by combining vanishing-jet potentials $\frac{1}{2}(I_1 - I_1(\xi_0))^2\hat{W}_0$ with the rotational Doyle--Ericksen identity, these angular derivatives directly generate non-vanishing $\curlg(\divg\mathbf{T})$ residuals across all $\mathbf{Q}_0 \in \SO$ (explicit rational residuals for $O_h$ and $D_{6h}$ covering all 11 Laue subgroup chains are tabulated in Table~\ref{tab:counterexamples}).
+\end{proof}
+
+\begin{remark}[Relation to helically reinforced tubes and shear-free subfamilies]
+\label{rem:helical_subfamilies}
+Aligning a basal two-fold axis $\mathbf{d} \in \mathcal{A}_2$ of an orthorhombic or axial crystal ($D_{2h}, D_{4h}, D_{3d}, D_{6h}$) with $\hat{\mathbf{E}}_R$ in Eq.~\eqref{eq:bouligand_frames} places the principal or optic axis $\mathbf{Q}(R,\Theta)\mathbf{e}_3 = \cos\psi(R)\hat{\mathbf{E}}_\Theta + \sin\psi(R)\hat{\mathbf{E}}_Z$ tangent to concentric cylinders with radially varying pitch $\psi(R)$, generalizing helically fiber-reinforced tube models \citep{HolzapfelGasserOgden2000,MerodioOgden2005,YavariGoriely2021Aniso} to discrete crystal symmetries while preserving $(\Theta,Z)$ translational invariance (in contrast to the fully three-dimensional fields $\mathbf{Q}(\mathbf{X})$ and $\psi(R,\Theta,\Phi)$ in Theorems~\ref{thm:compressible_poly} and~\ref{thm:incomp_grand}(3)). Note also that even on the shear-free Family~3 inflation--extension subfamily $D = E = 0$, an axial optic axis ($\mathbf{e}_3 \parallel \hat{\mathbf{E}}_Z$) requires $\hat{\mathbf{E}}_R$ to align with a basal $C_2$ axis, so $C_{3i}$ ($|\mathcal{A}_2|=0$) and non-$C_2$ basal orientations in $D_{3d}$ still fail via $\ImPt(\eta_1\eta_2)$.
+\end{remark}
+
+\begin{remark}[Physical strain regimes in elastomeric lattices, cholesteric LCEs, and anharmonic crystals]
+\label{rem:physical_magnitudes}
+The finite-strain selection laws above operate across two distinct physical material classes. First, reversible strains of $\varepsilon \sim 10\%\text{--}100\%$ with tailored point-group or helicoidal symmetry occur directly in elastomeric 3D-printed architected metamaterials spanning any of the 32 point groups \citep{Frenzel2017} as well as cholesteric liquid-crystal elastomers and Bouligand composites \citep{Bouligand1972,WarnerTerentjev2003}. Second, in inorganic single crystals---which sustain multi-percent elastic strains under hydrostatic confinement or at sub-micron scales---the degree-3 invariants responsible for nonlinear Laue splitting carry substantial Brugger third-order elastic constants $C_{IJK} = \partial^3 W/\partial E_I\partial E_J\partial E_K\big|_{\mathbf{E}=\mathbf{0}}$ ($\mathbf{E} = \frac{1}{2}(\mathbf{C}-\mathbf{I})$). Expanding $W = c_\eta\RePt(\eta_2^3)$ in $D_{6h}$ and $W = c_{K_1}K_1$ in $T_h$ yields the exact relations $C_{111} - C_{222} = 96\,c_\eta$ and $C_{112} - C_{113} = -32\,c_{K_1}$ \citep{HaussuhlPreu1978}. Substituting ultrasonic measurements for single-crystal hcp magnesium \citep[$C_{111} = -663\,\mathrm{GPa}$, $C_{222} = -864\,\mathrm{GPa}$, basal shear modulus $C_{66} = 16.8\,\mathrm{GPa}$;][]{Naimon1971} gives $c_\eta/C_{66} = (C_{111}-C_{222})/(96\,C_{66}) \approx 0.125$, demonstrating that degree-3 departure from transverse isotropy is an $\mathcal{O}(10^{-1})$ effect relative to the shear modulus rather than a negligible perturbation.
+\end{remark}
+
+% ============================================================================
+\section{Toupin--Mindlin Grade-2 Elasticity and Chiral Effects (\texorpdfstring{$32 \to 32$}{32 to 32})}
+\label{sec:chiral}
+% ============================================================================
+
+\subsection{Variational formulation, lifting of Laue degeneracy, and piezoelectric dilation splitting}
+
+Because $\Ctilde$ is invariant under spatial inversion $-\mathbf{I}$, grade-1 elasticity cannot distinguish right- from left-handed chiral solids ($O, D_3, D_6$) or polar piezoelectric crystals ($T_d, C_{4v}, C_{6v}$) from their centrosymmetric Laue closures. When deformation gradients vary across a characteristic unit-cell or microstructural scale $\ell > 0$, cell-wall bending introduces odd-parity strain gradients within Toupin--Mindlin grade-2 hyperelasticity \citep{Toupin1962,Toupin1964,Mindlin1965,FriedGurtin2006}:
+\begin{equation}
+  W = \hat{W}\big(\Ctilde,\, \ell\Gtilde\big), \qquad
+  \tilde{G}_{abc} := Q_{ia} Q_{jb} Q_{kc}\,\frac{\partial C_{ij}}{\partial X_k} \in \mathcal{G}_3 \cong \mathbb{R}^{18},
+  \label{eq:grade2_W}
+\end{equation}
+where $\tilde{G}_{abc} = \tilde{G}_{bac}$. Under $\mathbf{H} \in \OO$, $\Ctilde$ remains even under $-\mathbf{I}$, whereas $\Gtilde$ transforms as a third-order polar tensor ($\tilde{G}'_{abc} = H_{ap}H_{bq}H_{cr}\tilde{G}_{pqr}$) and reverses sign under inversion: $\rho_{\mathcal{G}_3}(-\mathbf{I})\Gtilde = -\Gtilde$.
+
+Denoting the first Piola--Kirchhoff stress and symmetric third-order hyperstress by $P_{iA} = \partial W / \partial F_{iA}$ and $H_{iAB} = H_{iBA} = \partial W / \partial F_{iA,B}$ ($F_{iA,B} = \partial^2\chi_i/\partial X_A\partial X_B$), two integrations by parts of the constrained action $\mathcal{I}[\boldsymbol{\chi}, p] = \int_{\mathcal{B}_0} [W(\mathbf{F}, \nabla_{\mathbf{X}}\mathbf{F}) - p(\det\mathbf{F} - 1)]\,\mathrm{d}V_0$ (\ref{app:toupin}) yield the fourth-order interior Euler--Lagrange equation and pressure compatibility condition on simply connected domains:
+\begin{equation}
+  \Divg_{\mathbf{X}}\!\Big(\mathbf{P} - \Divg_{\mathbf{X}}\mathbf{H}\Big) - \mathbf{F}^{-T}\nabla_{\mathbf{X}} p = \mathbf{0}
+  \quad \Longleftrightarrow \quad
+  \curlg_{\mathbf{X}}\,\mathbf{q}(\mathbf{X}) = \mathbf{0},
+  \label{eq:toupin_compat}
+\end{equation}
+where $\mathbf{q}(\mathbf{X}) := \mathbf{F}^T\Divg_{\mathbf{X}}(\mathbf{P} - \Divg_{\mathbf{X}}\mathbf{H}) = \nabla_{\mathbf{X}} p$. On $\partial\mathcal{B}_0$, incompressibility links the normal part of $D_N\delta\boldsymbol{\chi}$ to tangential surface derivatives of $\delta\boldsymbol{\chi}$ \citep{FriedGurtin2006}: only the tangential hypertraction $\mathbf{m}_0^\parallel = (\mathbf{I}-\mathbf{n}\otimes\mathbf{n})\mathbf{m}_0$ is constitutively independent, while $\mathbf{m}_0\cdot\mathbf{n}$ generates a singular boundary reaction $\pi_S$ that modifies the effective surface traction $\tilde{\mathbf{t}}_0$ and edge line forces (Eqs.~\eqref{eq:app_t0_mod}--\eqref{eq:app_m0_tan}). A pair $(\boldsymbol{\chi}, \mathbf{Q})$ with $\det\mathbf{F} \equiv 1$ is \emph{grade-2 universal} for $G$ if Eq.~\eqref{eq:toupin_compat} holds for every smooth $G$-invariant $\hat{W}(\Ctilde, \ell\Gtilde)$.
+
+\begin{remark}[Euclidean strain-gradient pullback versus material-connection wryness]
+\label{rem:grade2_constitutive}
+In Eq.~\eqref{eq:grade2_W}, $\tilde{G}_{abc} = Q_{ia}(\mathbf{X})Q_{jb}(\mathbf{X})Q_{kc}(\mathbf{X})\partial_k C_{ij}$ projects the Euclidean strain gradient $\nabla_{\mathbf{X}}\mathbf{C}$ onto the local lattice triad without differentiating $\mathbf{Q}(\mathbf{X})$ inside $\Gtilde$, modeling stress-free architected or grown microstructures in which homogeneous deformations ($\nabla_{\mathbf{X}}\mathbf{F} = \mathbf{0}$) store zero higher-order cell-bending energy. Continuous-defect theories based on the Weitzenb{\"o}ck material connection \citep{EpsteinElzanowski2007} instead differentiate $\tilde{C}_{ab}$ directly, coupling $\Ctilde$ to lattice wryness $\mathbf{Q}^T\nabla_{\mathbf{X}}\mathbf{Q}$, whereas liquid-crystal networks add explicit Frank director-gradient penalties $\frac{1}{2}K_{\mathrm{F}}|\nabla_{\mathbf{X}}\mathbf{Q}|^2$ \citep{WarnerTerentjev2003}. We focus here on variational grade-2 hyperelasticity because non-conservative grade-2 Cauchy models lack a canonical boundary reduction without extra virtual-power axioms.
+\end{remark}
+
+\begin{proposition}[Distinctness of the 32 crystallographic grade-2 invariant rings]
+\label{prop:grade2_32}
+On the 24-dimensional space $V = \Sym \oplus \mathcal{G}_3$, the direct-sum representation $\rho_2 = \rho_{\Sym} \oplus \rho_{\mathcal{G}_3}$ is faithful on $\OO$ ($\ker\rho_2 = \{\mathbf{I}\}$), and the 32 crystallographic point groups $G \in \mathcal{P}_{32}$ generate 32 pairwise non-conjugate polynomial invariant rings $\mathbb{R}[V]^G$ under $\SO$.
+\end{proposition}
+
+\begin{proof}
+If $\rho_2(\mathbf{H}) = \mathbf{I}_{24}$, then $\rho_{\Sym}(\mathbf{H}) = \mathbf{I}_6$ forces $\mathbf{H} \in \{\pm\mathbf{I}\}$, and $\rho_{\mathcal{G}_3}(-\mathbf{I}) = -\mathbf{I}_{18} \neq \mathbf{I}_{18}$ forces $\mathbf{H} = \mathbf{I}$. For any finite group $\Gamma := \rho_2(G) \subset \mathrm{O}(24)$, $\Gamma$ acts faithfully by field automorphisms on $\mathbb{R}(V)$. Clearing denominators of any $f = p/q \in \mathbb{R}(V)^\Gamma$ via $Q := \prod_{\gamma\in\Gamma}(\gamma\cdot q) \in \mathbb{R}[V]^\Gamma$ writes $f = P/Q$ with $P = fQ \in \mathbb{R}[V]^\Gamma$, proving $\operatorname{Frac}(\mathbb{R}[V]^\Gamma) = \mathbb{R}(V)^\Gamma$. By Artin's theorem \citep[Chapter~II]{Artin1942}, $\mathrm{Aut}(\mathbb{R}(V)/\mathbb{R}(V)^\Gamma) = \Gamma$; hence equality of fraction fields under $\mathbf{Q}_0 \in \SO$ implies $\rho_2(G_1) = \rho_2(\mathbf{Q}_0 G_2 \mathbf{Q}_0^T)$ and $G_1 = \mathbf{Q}_0 G_2 \mathbf{Q}_0^T$. Unlike linear strain-gradient elasticity, where fifth- and sixth-order harmonic tensors retain partial coalescences \citep{Papanicolopulos2011,AuffrayHeLeQuang2019,SfyrisYavari2026}, nonlinear grade-2 invariants separate all 32 crystal classes completely (Fig.~\ref{fig:chiral_rect}a).
+\end{proof}
+
+Even under uniform compressible dilation where $\Gtilde \equiv \mathbf{0}$, spontaneous strain-polarized hyperstresses split the five cubic groups along Voigt's piezoelectric boundary:
+
+\begin{proposition}[Compressible grade-2 polycrystalline dilation splitting]
+\label{prop:grade2_comp_dilation}
+Under equitriaxial dilation $\boldsymbol{\chi}(\mathbf{X}) = \lambda\mathbf{R}_0\mathbf{X} + \mathbf{c}$ ($\lambda > 0$, $\lambda \neq 1$, $\mathbf{R}_0 \in \SO$) of a compressible grade-2 hyperelastic solid $W = \hat{W}(\Ctilde, \ell\Gtilde)$, $\boldsymbol{\chi}$ is polycrystal-universal for arbitrary smooth orientation fields $\mathbf{Q}(\mathbf{X}) \in \SO$ if and only if $G$ belongs to the three non-piezoelectric cubic point groups $\{T_h, O, O_h\}$ (or chiral/achiral isotropy $\SO, \OO$), whereas the two piezoelectric cubic groups $\{T, T_d\}$ fail equilibrium.
+\end{proposition}
+
+\begin{proof}
+Along $\mathbf{F} = \lambda\mathbf{R}_0$, $\Ctilde \equiv \lambda^2\mathbf{I}$ and $\Gtilde \equiv \mathbf{0}$, so compressible equilibrium $\Divg_{\mathbf{X}}(\mathbf{P} - \Divg_{\mathbf{X}}\mathbf{H}) = \mathbf{0}$ is governed by $\boldsymbol{\Phi}(\lambda^2\mathbf{I},\mathbf{0}) \in \Sym^G$ and the spontaneous hyperstress $\tilde{\boldsymbol{\Psi}}(\lambda^2\mathbf{I},\mathbf{0}) = \partial\hat{W}/\partial(\ell\Gtilde)\big|_{(\lambda^2\mathbf{I},\mathbf{0})} \in \mathcal{G}_3^G$. Because $\mathcal{G}_3 \cong \mathrm{Sym}_2(\mathbb{R}^3)\otimes\mathbb{R}^3$ is isomorphic to the space of third-order piezoelectric tensors, $\mathcal{G}_3^G = \{\mathbf{0}\}$ holds exclusively in the 11 centrosymmetric Laue groups plus chiral octahedral $O$ (and $\SO, \OO$), whereas $\dim\mathcal{G}_3^G \ge 1$ across Voigt's 20 piezoelectric crystal classes. Intersecting $\mathcal{G}_3^G = \{\mathbf{0}\}$ with cubic irreducibility on $\Sym$ (Theorem~\ref{thm:compressible_poly}(1)) leaves $\{T_h, O, O_h\}$, where $\mathbf{H} \equiv \mathbf{0}$ and $\mathbf{P} = \lambda^{-1}s_0(\lambda)\mathbf{R}_0$ is constant. In $\{T, T_d\}$, $\mathcal{G}_3^G$ is spanned by $\tilde{G}_{123}+\tilde{G}_{231}+\tilde{G}_{312}$; the stress-free potential $\hat{W}_{\mathrm{piezo}} = \ell(I_1 - 3)(\tilde{G}_{123} + \tilde{G}_{231} + \tilde{G}_{312})$ gives $\mathbf{P} \equiv \mathbf{0}$ and, under a 1D cholesteric twist $\mathbf{Q}(X_1) = \mathbf{R}_{\mathbf{e}_3}(\psi(X_1))$ ($\mathbf{R}_0 = \mathbf{I}$), produces $H_{311}(X_1) = -3\ell\lambda(\lambda^2 - 1)\sin(2\psi(X_1))$ and a non-zero body-force residual $\Divg_{\mathbf{X}}(\mathbf{P} - \Divg_{\mathbf{X}}\mathbf{H}) = [0,\; 0,\; 3\ell\lambda(\lambda^2 - 1)\partial_{X_1}^2\sin(2\psi(X_1))]^T$ (equaling $[0, 0, 36]^T$ at $\lambda = 2$, $\ell = 1$, $\mathbf{X}_0 = (1,0,0)$ for $\sin\psi = 2X_1/(1+X_1^2)$).
+\end{proof}
+
+\subsection{Grade-2 selection rules across Families 1--5 and chiral Poynting rectification}
+
+In incompressible inhomogeneous deformations, passing from grade-1 stress $\Stilde \in \Sym$ to grade-2 hyperstress $\boldsymbol{\Psi} = \partial\hat{W}/\partial(\ell\Gtilde) \in \mathcal{G}_3$ introduces two sharper crystallographic filters. First, because $-\mathbf{I}$ flips the sign of $\Gtilde$, a mirror reflection $\mathbf{M}_{\mathbf{d}} = -\mathbf{R}_{\mathbf{d}}(\pi)$ no longer mimics a proper two-fold rotation $\mathbf{R}_{\mathbf{d}}(\pi)$: mirror-only axes permit odd-in-$\Gtilde$ normal--tangential hyperstresses that spoil cylindrical and planar equilibrium. Second, on spherical shells, a third-order tensor supports tangential circular harmonics up to spin $s = 3$ (octupolar modes $e^{\pm 3i\alpha}$); three-fold rotations ($n=3$) satisfy $e^{3i(2\pi/3)} = +1$ and fail to annihilate spin-3 hyperstresses, leaving only proper four- and six-fold axes ($n \in \{4,6\}$). We therefore define the proper rotation-axis sets in $\mathbb{RP}^2$:
+\begin{align}
+  \mathcal{A}_2^+(G) &:= \big\{\pm\mathbf{d} \in S^2 : \mathbf{R}_{\mathbf{d}}(\pi) \in G \cap \SO\big\}, \label{eq:A2_plus_def}\\
+  \mathcal{A}_{4,6}^+(G) &:= \big\{\pm\mathbf{d} \in S^2 : \exists\, n \in \{4, 6\}\;\text{such that}\; \mathbf{R}_{\mathbf{d}}(2\pi/n) \in G \cap \SO\big\}. \label{eq:A46_plus_def}
+\end{align}
+Relative to Eqs.~\eqref{eq:A2_def}--\eqref{eq:Age3_def}, $\mathcal{A}_2^-(G) := \mathcal{A}_2(G_{\mathrm{Laue}}) \setminus \mathcal{A}_2^+(G)$ comprises mirror-normal-only axes across the nine point groups $\{C_s, C_{2v}, C_{4v}, D_{2d}, C_{3v}, C_{3h}, C_{6v}, D_{3h}, T_d\}$, while $\mathcal{A}_{\ge 3}(G_{\mathrm{Laue}}) \setminus \mathcal{A}_{4,6}^+(G)$ comprises improper $S_4$ axes ($\{S_4, D_{2d}, T_d\}$) and all three-fold axes ($[0001]$ in trigonal/hexagonal $C_3$-type groups and $\langle 111\rangle$ in all five cubic groups).
+
+\begin{theorem}[Complete grade-2 admissibility within Families 1--5 across all 32 point groups]
+\label{thm:grade2_32_complete}
+Let $G \in \mathcal{P}_{32}$ be any crystallographic point group and consider general incompressible grade-2 strain-gradient hyperelasticity $W = \hat{W}(\Ctilde, \ell\Gtilde)$ admitting both even- and odd-in-$\Gtilde$ couplings:
+\begin{enumerate}
+  \item \emph{Cylindrical and planar Families 1, 2, and 3 (full parameter space):} Under Eq.~\eqref{eq:bouligand_frames}, $(\boldsymbol{\chi}, \mathbf{Q})$ is grade-2 universal across Eq.~\eqref{eq:fam1}, \eqref{eq:fam2}, or~\eqref{eq:fam3} (for every smooth 1D twist $\psi(X)$ or $\psi(R)$) if and only if $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$. Polar principal axes ($[001]$ in $C_{2v}, C_{4v}$; $[0001]$ in $C_{6v}$) and improper four-fold axes ($\mathbf{S}_4^2 = \mathbf{R}_{\mathbf{d}}(\pi) \in G \cap \SO$ in $S_4, D_{2d}, T_d$) remain universal, whereas every mirror-only axis $\pm\mathbf{d} \in \mathcal{A}_2^-(G)$ fails via odd-in-$\Gtilde$ couplings (restored only if $\hat{W}$ is restricted \emph{a priori} to be even in $\Gtilde$).
+  \item \emph{Singh--Pipkin Family 5 ($A \neq 0$):} Across Eq.~\eqref{eq:fam5}, general nonlinear grade-2 universality fails for all 32 crystallographic point groups and even for centrosymmetric isotropy $\OO$ via $\hat{W} = |\Gtilde|^4$ (Table~\ref{tab:counterexamples}). For energies at most quadratic in $\Gtilde$ ($\deg_{\Gtilde}\hat{W} \le 2$, with arbitrary smooth dependence on $\Ctilde$), Family~5 with constant $\psi_0$ remains universal if and only if $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$.
+  \item \emph{Spherical Family 4:} With $\mathbf{d} \in S^2$ aligned along $\hat{\mathbf{E}}_R(\Theta,\Phi)$ and smooth tangent-plane rotation $\psi(R,\Theta,\Phi)$, $(\boldsymbol{\chi}, \mathbf{Q})$ is grade-2 universal across Eq.~\eqref{eq:fam4} if and only if $\pm\mathbf{d} \in \mathcal{A}_{4,6}^+(G)$ (realized in the 12 point groups $\{C_4, C_{4h}, D_4, C_{4v}, D_{4h}, C_6, C_{6h}, D_6, C_{6v}, D_{6h}, O, O_h\}$, for every smooth 3D gauge $\psi(R,\Theta,\Phi)$). Both improper $S_4$ axes and all three-fold axes fail grade-2 universality.
+  \item Across all $G \in \mathcal{P}_{32}$, the exact cardinalities $|\mathcal{A}_2^+(G)|$ and $|\mathcal{A}_{4,6}^+(G)|$ are given in Table~\ref{tab:grade2_32}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish sufficiency and the governing physical scaling mechanisms here; complete technical necessity proofs excluding arbitrary 1D twists $\psi(\xi)$ on $\mathcal{A}_2^-(G)$, arbitrary constant angles $\psi_0 \in [0,2\pi)$ in Family~5, and arbitrary local 3D tangent gauges $\psi(R,\Theta,\Phi)$ on $S^2$ are presented in~\ref{app:grade2_necessity}.
+
+\emph{Families 1--3.} Under Eqs.~\eqref{eq:fam1}--\eqref{eq:fam3} and~\eqref{eq:bouligand_frames}, both $\Ctilde(\xi)$ and $\Gtilde(\xi)$ depend solely on $\xi \in \{X, R\}$, and every non-zero entry (including the cylindrical Christoffel terms $G_{R\Theta\Theta} = (C_{RR}-C_{\Theta\Theta})/R$ and $G_{RZ\Theta} = -C_{\Theta Z}/R$) carries an even number of tangential indices in $\mathbf{d}^\perp$. When $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$, the proper rotation $\mathbf{H}_\pi = \mathbf{R}_{\mathbf{d}}(\pi) \in G \cap \SO$ acts as $+1$ on $\mathbf{d}$ and $-1$ on $\mathbf{d}^\perp$ without inversion sign flip on $\mathcal{G}_3$, fixing $(\Ctilde(\xi), \Gtilde(\xi))$ for any $\psi(\xi)$. Because the global proper rotation $\mathbf{R}_{\hat{\mathbf{E}}_\xi}(\pi) \in \SO$ preserves $\boldsymbol{\chi}$ while conjugating $\mathbf{Q}$ by $\mathbf{H}_\pi \in G$, $\mathbf{q}(\mathbf{X})$ is equivariant under $\mathbf{R}_{\hat{\mathbf{E}}_\xi}(\pi)$ and independent of tangential coordinates, forcing $\mathbf{q}(\mathbf{X}) = q_\xi(\xi)\nabla_{\mathbf{X}}\xi$ and $\curlg_{\mathbf{X}}\mathbf{q} \equiv \mathbf{0}$. On mirror-only axes $\pm\mathbf{d} \in \mathcal{A}_2^-(G)$, $\mathbf{M}_{\mathbf{d}} = -\mathbf{R}_{\mathbf{d}}(\pi)$ instead leaves $G_{\alpha\xi\xi}$ ($\alpha \in \{2,3\}$) even, generating non-zero hyperstress components $\Psi_{\alpha,\xi\xi}$ isolated pointwise via $f'''(\xi)$ multipliers (Appendix~\ref{app:grade2_mirror}).
+
+\emph{Family 5.} Under Eq.~\eqref{eq:fam5}, cylindrical components of $\mathbf{C}$ scale as $R^0$ while $\nabla_{\mathbf{X}}\mathbf{C} \propto R^{-1}$, so any homogeneous degree-$m$ gradient energy $W^{(m)} \propto R^{-m}$ ($m \ge 1$) produces $\mathbf{q}^{(m)}(R) = (c_R^{(m)}\hat{\mathbf{E}}_R + c_\Theta^{(m)}\hat{\mathbf{E}}_\Theta + c_Z^{(m)}\hat{\mathbf{E}}_Z)R^{-(m+1)}$, whose curl vanishes for $m \ge 1$ if and only if $c_\Theta^{(m)} = c_Z^{(m)} = 0$. Embedding Eq.~\eqref{eq:fam5} into the volume-preserving radial perturbation family $r = kR$, $\theta = \Phi(R) + B\Theta$, $z = CZ + \zeta(R)$ ($k^2 BC = 1$, decoupling $p$) writes $W^{(m)}(R) = R^{-m}\mathcal{U}_m(R\Phi', R^2\Phi'', \zeta', R\zeta'')$; two radial integrations by parts yield the exact Noether angular-momentum and axial-shear identities
+\begin{align}
+  r b_\theta^{(m)}(R) &= (2 - m)\alpha_m R^{-m}, & q_{\langle\Theta\rangle}^{(m)}(R) &= kB\,b_\theta^{(m)} = (2 - m)B\alpha_m R^{-(m+1)}, \nonumber\\
+  b_z^{(m)}(R) &= (1 - m)\beta_m R^{-(m+1)}, & q_{\langle Z\rangle}^{(m)}(R) &= C\,b_z^{(m)} = (1 - m)C\beta_m R^{-(m+1)},
+  \label{eq:fam5_grade2_scaling}
+\end{align}
+with $\alpha_m := u_1 - (3 - m)u_2$ and $\beta_m := v_1 - (2 - m)v_2$, where $(u_1,u_2,v_1,v_2)$ denote the partial derivatives of $\mathcal{U}_m$ at $(A,-A,0,0)$. At $m=4$, $(2-m) = -2 \neq 0$, and isotropic $\hat{W} = |\Gtilde|^4$ yields $\curlg_{\mathbf{X}}\mathbf{q} = [0, 0, 3840]^T$ at $(k,A,B,C)=(1,1,1,1)$, $\mathbf{X}_0=(1,0,0)$. When $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$ lies along $\hat{\mathbf{E}}_Z$, $\mathbf{H}_\pi$-parity forces $\alpha_m = 0$ for odd $m$ (while $(1-m)=0$ kills $q_{\langle Z\rangle}^{(1)}$ at $m=1$) and forces $\beta_m = 0$ for even $m$ (while $(2-m)=0$ kills $q_{\langle\Theta\rangle}^{(2)}$ at $m=2$), guaranteeing universality whenever $\deg_{\Gtilde}\hat{W} \le 2$; mirror-only axes $\mathcal{A}_2^-(G)$ have even in-plane parity at $m=1$ and fail for every $\psi_0 \in [0,2\pi)$ (Appendix~\ref{app:grade2_mirror}).
+
+\emph{Spherical Family 4.} Under Eq.~\eqref{eq:fam4}, $\Ctilde(R)$ and $\Gtilde(R)$ are $\mathrm{O}(2)$-isotropic on $\hat{\mathbf{E}}_R^\perp$ and independent of $\psi(R,\Theta,\Phi)$, while $\boldsymbol{\Psi}$ decomposes on $\hat{\mathbf{E}}_R^\perp$ into circular harmonics of spin $s \in \{0, 1, 2, 3\}$. For $\pm\mathbf{d} \in \mathcal{A}_{4,6}^+(G)$, $e^{2\pi i s/n} \neq 1$ ($n \in \{4,6\}$) annihilates all $s \in \{1,2,3\}$ harmonics of $\boldsymbol{\Psi}(R)$ and $s \in \{1,2\}$ harmonics of $\boldsymbol{\Phi}(R)$, rendering $(\boldsymbol{\Phi}(R),\boldsymbol{\Psi}(R))$ $\mathrm{SO}(2)$-hemitropic and constructed solely from $R$, $\hat{\mathbf{E}}_R$, $\mathbf{I}-\hat{\mathbf{E}}_R\otimes\hat{\mathbf{E}}_R$, and the oriented $S^2$ area form. Global $\SO$-equivariance ($\mathbf{q}(\mathbf{Q}_{\mathrm{glob}}\mathbf{X}) = \mathbf{Q}_{\mathrm{glob}}\mathbf{q}(\mathbf{X})$) then forces $\mathbf{q}(\mathbf{X}) = q_R(R)\hat{\mathbf{E}}_R$ and $\curlg_{\mathbf{X}}\mathbf{q} \equiv \mathbf{0}$ for arbitrary 3D $\psi(R,\Theta,\Phi)$. Conversely, improper $S_4$ axes excite a spin-2 radial--tangential hyperstress blocked by Gaussian curvature, whereas three-fold axes ($n=3$) admit a spin-3 tangential octupole hyperstress $\mathbf{H}_0^{\mathrm{oct}} = a(R)\mathbf{M}(\psi)$ whose double surface divergence $\divg_{S^2}^2\mathbf{M}(\psi) = \mathbf{0}$ is proved via Cartan moving-frame prolongation in Appendix~\ref{app:grade2_octupole} to admit no local smooth solution on spheres of curvature $K = R^{-2} > 0$.
+\end{proof}
+
+\input{table2_grade2_32groups.tex}
+
+\begin{corollary}[Monolithic Cartesian single crystals at grade~2]
+\label{cor:monolithic_grade2}
+For a homogeneous monolithic single crystal with constant Cartesian orientation $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0 \in \SO$ and point group $G \in \mathcal{P}_{32}$ in incompressible grade-2 strain-gradient elasticity $W = \hat{W}(\Ctilde, \ell\Gtilde)$:
+\begin{enumerate}
+  \item \emph{Family~1} is grade-2 universal if and only if $\pm\mathbf{Q}_0^T\hat{\mathbf{E}}_X \in \mathcal{A}_2^+(G)$, eliminating all mirror-normal-only orientations $\mathcal{A}_2^-(G)$ across the nine mirror-bearing groups for every constant basal angle $\psi_0 \in [0,2\pi)$ (Appendix~\ref{app:grade2_mirror}; Table~\ref{tab:counterexamples}).
+  \item \emph{Families~2, 3, 4, and~5} are inadmissible for every $\mathbf{Q}_0 \in \SO$ across all 32 point groups (already failing in the $\ell = 0$ grade-1 limit by Corollary~\ref{cor:monolithic}(2)).
+\end{enumerate}
+\end{corollary}
+
+Within admissible cylindrical microstructures, lifting the Laue degeneracy unlocks closed-form chiral stress and force asymmetries between right- and left-handed twists:
+
+\begin{theorem}[Chiral pseudoscalar in general inhomogeneous Family 3 and torsion asymmetry]
+\label{thm:grade2_chiral}
+In incompressible grade-2 strain-gradient hyperelasticity $W = \hat{W}(\Ctilde, \ell\Gtilde)$:
+\begin{enumerate}
+  \item \emph{Chiral pseudoscalar across all 32 point groups:} The bilinear scalar
+  \begin{equation}
+    \mathcal{J}_{\mathrm{chir}}(\Ctilde, \Gtilde) := \epsilon_{abd}\,\tilde{C}_{bc}\,\tilde{G}_{cda}
+    \label{eq:J_chir}
+  \end{equation}
+  satisfies $\mathcal{J}_{\mathrm{chir}}(\mathbf{H}\Ctilde, \mathbf{H}\Gtilde) = (\det\mathbf{H})\mathcal{J}_{\mathrm{chir}}(\Ctilde,\Gtilde)$ for all $\mathbf{H} \in \OO$; it is invariant across all 11 enantiomorphic point groups $\{C_1, C_2, D_2, C_4, D_4, C_3, D_3, C_6, D_6, T, O\}$ (and $\SO$) and vanishes by symmetry in the 21 achiral point groups.
+  \item \emph{General inhomogeneous Family 3 profile and closed-form Poynting rectification:} Under the five-parameter Family~3 deformation in Eq.~\eqref{eq:fam3} ($r = \sqrt{AR^2+B}$, $\theta = C\Theta + DZ$, $z = E\Theta + FZ$, $A(CF-DE)=1$) with any $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$ aligned radially via Eq.~\eqref{eq:bouligand_frames} (realized in the nine chiral groups $\{C_2, D_2, C_4, D_4, D_3, C_6, D_6, T, O\}$ with $\mathcal{A}_2^+(G)\neq\varnothing$, plus $\SO$), $\mathcal{J}_{\mathrm{chir}}$ evaluates to
+  \begin{equation}
+    \mathcal{J}_{\mathrm{chir}}(R) = \frac{2AD(A^2 C - F)R^4 + 2\big[BD(A^2 C - F) + AE(AF - C)\big]R^2 - 2BCE}{R^2\big(AR^2 + B\big)},
+    \label{eq:J_chir_fam3_general}
+  \end{equation}
+  while preserving exact grade-2 equilibrium ($\curlg_{\mathbf{X}}\mathbf{q} \equiv \mathbf{0}$). In the circular-cylinder torsion--extension limit ($B = 0$, $C = 1$, $E = 0$, $A = \lambda_z^{-1}$, $F = \lambda_z$), Eq.~\eqref{eq:J_chir_fam3_general} reduces to the constant
+  \begin{equation}
+    \mathcal{J}_{\mathrm{chir}} = \frac{2D\big(1 - \lambda_z^3\big)}{\lambda_z^2},
+    \label{eq:J_chir_fam3}
+  \end{equation}
+  generating linear-in-$D$ stretch--twist Poynting coupling \citep{Poynting1909,Frenzel2017} and, for $W_{\mathrm{chir}} = \chi\ell I_1\mathcal{J}_{\mathrm{chir}}$, an odd-in-$D$ radial pressure-gradient asymmetry:
+  \begin{equation}
+    \mathbf{q}(+D) - \mathbf{q}(-D) = \frac{8\chi\ell D^3}{\lambda_z^3}\,\big(X_1\,\mathbf{e}_1 + X_2\,\mathbf{e}_2\big).
+    \label{eq:chiral_pressure_rect}
+  \end{equation}
+  For the minimal chiral model $W = \frac{\mu}{2}(I_1-3) + \frac{\gamma}{2}\ell^2|\Gtilde|^2 + \chi\ell I_1\mathcal{J}_{\mathrm{chir}}$ on a traction-free cylinder of radius $R_0$ ($\kappa := DR_0$, $\hat{\gamma} := \gamma\ell^2/(\mu R_0^2)$, $\hat{\chi} := \chi\ell/(\mu R_0)$), radial pressure integration yields the center-to-rim pressure drop $\Delta p := p(0)-p(R_0)$ and twist-induced axial Poynting clamping force $\Delta N_z := N_z(\lambda_z, D) - N_z(\lambda_z, 0)$ in closed form (Fig.~\ref{fig:chiral_rect}b):
+  \begin{equation}
+    \frac{\Delta p}{\mu} = \frac{\kappa^2}{2\lambda_z} - \frac{4\hat{\gamma}\kappa^4}{\lambda_z^2} - \frac{2\hat{\chi}\kappa^3}{\lambda_z^3}, \qquad
+    -\frac{\Delta N_z}{\mu\pi R_0^2} = \frac{\kappa^2}{4\lambda_z^2} + \frac{2\hat{\gamma}\kappa^2(\kappa^2 + 2)}{\lambda_z^3} + \frac{3\hat{\chi}\kappa\big(\kappa^2 + 2\lambda_z^6 + 4\big)}{\lambda_z^4}.
+    \label{eq:exact_poynting_force}
+  \end{equation}
+  \item \emph{Intra-Laue splitting of $\mathcal{L}_{11} = \{T_d, O, O_h\}$:} Whereas $O$ and $O_h$ share identical universal axis sets ($|\mathcal{A}_2^+|=9$, $|\mathcal{A}_{4,6}^+|=3$) distinguished mechanically by Eqs.~\eqref{eq:chiral_pressure_rect}--\eqref{eq:exact_poynting_force}, acentric tetrahedral $T_d$ excludes $\mathcal{J}_{\mathrm{chir}}$ while admitting the polar coupling
+  \begin{equation}
+    W_{T_d}(\Ctilde, \Gtilde) = \tilde{C}_{23}\tilde{G}_{111} + \tilde{C}_{31}\tilde{G}_{222} + \tilde{C}_{12}\tilde{G}_{333},
+    \label{eq:W_Td}
+  \end{equation}
+  which eliminates all six $\langle 110\rangle$ axes in Families~1--3 and all spherical Family~4 universality ($|\mathcal{A}_{4,6}^+(T_d)| = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\epsilon_{pqw}H_{pa}H_{qb}H_{wd} = (\det\mathbf{H})\epsilon_{abd}$, $\SO$-invariance of Eq.~\eqref{eq:J_chir} makes $\mathcal{J}_{\mathrm{chir}}(\Ctilde,\Gtilde) = \epsilon_{ABC}C_{BD}G_{DCA}$ independent of the proper orthogonal triad $\mathbf{Q}(\mathbf{X}) \in \SO$. Direct substitution of Eq.~\eqref{eq:fam3} with $A(CF-DE)=1$ yields Eqs.~\eqref{eq:J_chir_fam3_general}--\eqref{eq:J_chir_fam3}. Equilibrium along $\pm\mathbf{d} \in \mathcal{A}_2^+(G)$ holds by Theorem~\ref{thm:grade2_32_complete}(1), and evaluating Eq.~\eqref{eq:toupin_compat} on $W_{\mathrm{chir}} = \chi\ell I_1\mathcal{J}_{\mathrm{chir}}$ gives $\mathbf{q}(\mathbf{X};D) = (4\chi\ell D^3/\lambda_z^3)(X_1,X_2,0)^T$, establishing Eq.~\eqref{eq:chiral_pressure_rect}. Integrating $p'(R) = q_R(R)$ over $[0, R_0]$ and differentiating the cross-sectional energy per unit length $\int_0^{R_0} 2\pi R\,W\,\mathrm{d}R$ with respect to $\lambda_z$ yield Eq.~\eqref{eq:exact_poynting_force}. Part~3 follows from Theorem~\ref{thm:grade2_32_complete}(1,3) and $T_d$-invariance of Eq.~\eqref{eq:W_Td}.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/fig4_chiral_grade2_rectification_en.png}
+  \caption{(a) Crystallographic symmetry hierarchy across the seven crystal systems: 7 distinct crystal classes in linear grade-1 elasticity (8 including isotropic $\OO$), 11 Laue classes in nonlinear grade-1 elasticity (14 including $C_{\infty h}, D_{\infty h}, \OO$), and all 32 point-group classes in nonlinear grade-2 strain-gradient elasticity. (b) Exact twist-induced axial Poynting clamping force $-\Delta N_z/(\mu\pi R_0^2)$ from Eq.~\eqref{eq:exact_poynting_force} versus dimensionless twist $\kappa = DR_0$ at $\lambda_z = 1.20$ and $\hat{\gamma} = \gamma\ell^2/(\mu R_0^2) = 0.02$ for centrosymmetric $O_h$ ($\hat{\chi} = 0$) and right-/left-handed chiral gyroid $O$ ($\hat{\chi} = \chi\ell/(\mu R_0) = \pm 0.03$).}
+  \label{fig:chiral_rect}
+\end{figure}
+
+\subsection{Two-scale Saint-Venant boundary-layer structure of Toupin hypertractions}
+\label{sec:hypertraction_physics}
+
+Realizing a grade-2 universal state cleanly up to $\partial\mathcal{B}_0$ formally requires supplying both the modified effective traction $\tilde{\mathbf{t}}_0$ in Eq.~\eqref{eq:app_t0_mod} and the independent tangential hypertraction $\mathbf{m}_0^\parallel$ in Eq.~\eqref{eq:app_m0_tan} \citep{FriedGurtin2006}, which represents self-equilibrated microscopic double-forces and cell-wall bending moments across a cut unit cell of size $\ell$ \citep{Mindlin1964,Mindlin1965,DellIsolaSciarraVidoli2009}. Standard mechanical testing grips---such as lubricated torsion platens or epoxy-potted collars \citep{Frenzel2017}---control macroscopic displacements or forces without actuating $\mathbf{m}_0^\parallel$ to match its bulk universal value $\mathbf{m}_0^{\mathrm{univ}}$. On the traction-free lateral wall $R = R_0$ of a strictly incompressible twisted tube, radial-invariant gradient energies generate purely normal lateral hypertractions ($\mathbf{m}_0^\parallel = \mathbf{0}$), which are absorbed directly into the singular boundary reaction $\pi_S$ and pressure offset $p_0$ without exciting a lateral skin layer (whereas weakly compressible specimens of finite bulk modulus develop a separate $\mathcal{O}(\ell)$ lateral layer).
+
+At the end caps $Z = \pm L/2$ of an incompressible cylinder or hollow tube of outer radius $R_0$ and length $L$, grip perturbations decay according to a \emph{two-scale} Saint-Venant spectrum \citep{Toupin1962,Toupin1965,Mindlin1965}:
+\begin{equation}
+  \delta_{\mathrm{fast}} \sim \ell\sqrt{\gamma/\mu} = \mathcal{O}(\ell), \qquad
+  \delta_{\mathrm{slow}} = \kappa_{\mathrm{slow}}^{-1} = \mathcal{O}(R_0).
+  \label{eq:toupin_BL_scale}
+\end{equation}
+Here $\delta_{\mathrm{fast}} = \mathcal{O}(\ell)$ is the fourth-order Toupin screening length balancing $\Divg_{\mathbf{X}}\Divg_{\mathbf{X}}\mathbf{H} \sim \gamma\ell^2\nabla^4\boldsymbol{\chi}$ against $\Divg_{\mathbf{X}}\mathbf{P} \sim \mu\nabla^2\boldsymbol{\chi}$, whereas $\delta_{\mathrm{slow}} = \mathcal{O}(R_0)$ is the classical macroscopic radial-Poisson and cross-sectional warping decay scale of incompressible cylinders. For centrosymmetric $O_h$ ($\chi = 0$), uniform Family~3 torsion has $\partial_Z\mathbf{C} = \mathbf{0}$ and $\mathbf{m}_0^{\mathrm{univ}}(\pm L/2) \equiv \mathbf{0}$, so lubricated platens ($\mathbf{m}_0^\parallel = \mathbf{0}$) induce \emph{zero} boundary layer. When $\chi \neq 0$, chirality generates a non-zero end-cap couple $\mathbf{m}_0^{\mathrm{univ}} \propto \chi\ell D_0$, and the two practical grip conditions excite Eq.~\eqref{eq:toupin_BL_scale} with contrasting scalings as $\ell/R_0 \to 0$:
+\begin{enumerate}
+  \item \emph{Lubricated zero-hypertraction platens ($\mathbf{m}_0^\parallel = \mathbf{0}$):} Free radial slip and unconstrained normal slopes accommodate the grip stretch mismatch $|\Delta\lambda_{\mathrm{grip}}| = \mathcal{O}(\ell/R_0)$ primarily across the microscopic $\mathcal{O}(\ell)$ fast layer. Relative coupling into the slow $\mathcal{O}(R_0)$ mode is suppressed to first order $|\Delta\lambda|/|\Delta\lambda_{\mathrm{grip}}| = \mathcal{O}(\ell/R_0)$, leaving a quadratically small unnormalized slow tail $|\Delta\lambda| = \mathcal{O}((\ell/R_0)^2)$ at distance $\mathcal{O}(R_0)$ from the platen, so the integral layer thickness $\delta_{\mathrm{int}} := |\Delta\lambda_{\mathrm{grip}}|^{-1}\int_0^{L/2}|\lambda(Z) - \lambda_{\mathrm{bulk}}|\,\mathrm{d}Z$ contracts linearly as $\mathcal{O}(\ell)$.
+  \item \emph{Rigidly potted collars ($r(\pm L/2) = R$, $\partial_Z r = \partial_Z\theta = 0$, $\partial_Z z = 1$):} Arresting radial Poisson contraction and normal slopes relative to the rotated sleeve ($D_N(\boldsymbol{\chi} - \mathbf{R}_z(\pm\frac{1}{2}D_0 L)\mathbf{X}) = \mathbf{0}$) directly excites the macroscopic $\mathcal{O}(R_0)$ mode at $\mathcal{O}(1)$ amplitude, causing $\delta_{\mathrm{int}}$ to saturate at a finite fraction of $R_0$ as $\ell/R_0 \to 0$.
+\end{enumerate}
+
+Consequently, for slender specimens satisfying $L \gg \max(\ell, R_0)$, global grip-to-grip measurements incur a deterministic $\mathcal{O}(\delta_{\mathrm{eff}}/L)$ end error decaying as $1/L$, whereas non-contact optical extensometry across the mid-span gauge section recovers the exact analytical Family~3 response exponentially closely:
+\begin{equation}
+  \big|\lambda(0) - \lambda_{\mathrm{bulk}}\big(\phi'_0(0)\big)\big| = \mathcal{O}\!\Big(\exp\!\big(-L/(2\delta_{\mathrm{slow}})\big)\Big), \qquad L \gg \max(\ell, R_0).
+  \label{eq:midspan_exp_scaling}
+\end{equation}
+Because the bulk chiral coupling $\chi\ell I_1\mathcal{J}_{\mathrm{chir}} \propto \chi(\ell R_0 D)$ depends on $\ell/R_0$ independently of $L$, increasing $L/R_0$ at fixed unit-cell count $2R_0/\ell$---as in the chiral metamaterial towers of \citet{Frenzel2017}, where $\ell \sim 100\text{--}500\,\mu\mathrm{m}$ at $\ell/R_0 \sim 0.05\text{--}0.25$ yields twist-to-extension ratios above $2^\circ/\%$---retains an $\mathcal{O}(1)$ chiral Poynting signal while suppressing end artifacts exponentially in the gauge section.
+
+% ============================================================================
+\section{Exact Non-Admissibility Benchmarks and Finite-Strain Boundary-Value Problems}
+\label{sec:benchmarks}
+% ============================================================================
+
+\subsection{Exact non-admissibility vectors and multiprecision cross-verification}
+\label{sec:counterexamples}
+
+Complementing the continuous necessity proofs of Sections~\ref{sec:incompressible}--\ref{sec:chiral}, \ref{app:groebner}, and~\ref{app:grade2_necessity}, Table~\ref{tab:counterexamples} catalogs 29 standalone exact compatibility residuals $\curlg(\divg\mathbf{T})$ (grade~1) and $\curlg_{\mathbf{X}}\mathbf{q}$ (grade~2, $\ell = 1$) evaluated directly from individual polynomial invariants without Reynolds re-projection. Rows~1--10 document inadmissible curvilinear and gauge-field grade-1 branches across cubic, tetragonal, triclinic, trigonal, and hexagonal solids; rows~11--15 document monolithic Cartesian single crystals ($\mathbf{Q}(\mathbf{X}) \equiv \mathbf{I}$) in $O_h$ and $D_{6h}$, exhausting all 11 Laue classes across Families~2--5 (including degree-6 breakdown of unstretched pure torsion in $D_{6h}$ via $\RePt(\eta_1^6)$); and rows~16--29 document grade-2 mirror-normal exclusions in Families~1, 3, and~5, quartic-gradient isotropic breakdown in Family~5 ($|\Gtilde|^4$), and improper-$S_4$ and spin-3 octupolar breakdowns in spherical Family~4. All canonical unimodular deformation parameters, rational evaluation points $\mathbf{X}_0$, orthonormal reporting bases, and baseline crystal frames $\mathbf{Q}_{\mathbf{d}} \in \SO$ required for independent verification are archived in~\ref{app:table4_params}.
+
+\input{table4_counterexamples.tex}
+
+To guard against coordinate-transformation or symbolic-implementation errors, all analytical classifications and Table~\ref{tab:counterexamples} entries were independently cross-checked in global Cartesian coordinates using 115--175-digit multiprecision arithmetic (\texttt{mpmath}) across 114 test configurations (71 grade-1 checks at 115--125 digits and 43 grade-2 checks at 175 digits spanning 14 representative point groups $\{C_2, C_s, C_{2v}, S_4, C_4, C_{4v}, D_{3d}, D_{3h}, C_{6v}, T, T_h, T_d, O, O_h\}$ plus $\SO$ and $\OO$). Across all 74 admissible universal configurations, exact identities (including $3.95\times 10^{-177}$ rotational invariance of the trigonal octupolar polynomials and $3.08\times 10^{-117}$ grade-2 polycrystalline dilation equilibrium in $\{T_h,O,O_h\}$), and direct Cartesian matches against the 29 exact vectors of Table~\ref{tab:counterexamples} (and the $[0,0,36]^T$ piezoelectric $\{T,T_d\}$ residual), numerical discrepancies lie between $3.95\times 10^{-177}$ and $5.21\times 10^{-46}$ (strictly $< 10^{-45}$). Conversely, across all 40 inadmissible and chirality-splitting configurations, compatibility residuals span $4.01\times 10^{-5}$ (monolithic $O_h$ in Family~4; $\ge 2.20\times 10^{-3}$ across all excluded curvilinear branches) up to $2.66\times 10^4$, establishing more than 40 orders of magnitude of numerical separation.
+
+\subsection{Volume-preserving finite inflation of anisotropic spherical shell zones}
+\label{sec:grade1_bvp}
+
+To demonstrate how universal versus non-universal lattice alignments govern finite-body equilibrium under traction-free outer boundaries, we solve an axisymmetric volume-preserving grade-1 inflation BVP on a polar-capped thick hollow spherical shell zone ($R \in [R_a, R_b] = [1.0, 1.65]$, $\Theta \in [\Theta_0, \pi - \Theta_0]$ with $\Theta_0 = 20^\circ$ and $v_0 := \cos\Theta_0$). Confining the shell between frictionless rigid conical walls at $\Theta = \Theta_0, \pi-\Theta_0$ under prescribed cavity volume $V_{\mathrm{cav}} = \frac{4\pi v_0}{3}(R_a^3 + A)$ ($A = 1.6$) and traction-free outer surface $R = R_b$ removes the coordinate singularity of the spherical triad $[\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_\Phi]$ at the poles $\Theta \in \{0,\pi\}$, ensuring a globally smooth director field $\mathbf{Q}(\Theta,\Phi)$ across $\mathcal{B}_0$.
+
+Pointwise incompressibility ($\det\mathbf{F} \equiv 1$) is enforced identically without volumetric penalty drift via canonical coordinates $(\tau = R^3,\; U = -\cos\Theta)$ and $(g = r^3,\; v = -\cos\vartheta)$ generated by a Type-2 mixed potential $\mathcal{G}(\tau, v)$ with $U(\tau, v) = \partial_\tau\mathcal{G}$ and $g(\tau, v) = \partial_v\mathcal{G}$ ($U_v > 0$), so that $\partial_\tau g \equiv \partial_v U$ guarantees $\det\mathbf{F} = \partial(g,v)/\partial(\tau,U) \equiv 1$ and $\mathrm{d}V_0 = \frac{2\pi}{3}U_v\,\mathrm{d}\tau\,\mathrm{d}v$. Setting $\tilde{v} := v/v_0 \in [-1,1]$ and invoking the Legendre identity $\frac{\mathrm{d}}{\mathrm{d}\tilde{v}}[(1-\tilde{v}^2)P'_{2\ell}(\tilde{v})] = -2\ell(2\ell+1)P_{2\ell}(\tilde{v})$, we expand
+\begin{align}
+  U(\tau, v) &= v + \sum_{m=0}^{M-1}\sum_{\ell=1}^{L} c_{m,\ell}\,T_m\big(\xi(\tau)\big)\,v_0(1 - \tilde{v}^2)P'_{2\ell}(\tilde{v}), \label{eq:symp_U}\\
+  g(\tau, v) &= \tau + A + \sum_{\ell=1}^{L} a_\ell P_{2\ell}(\tilde{v}) - \sum_{m=0}^{M-1}\sum_{\ell=1}^{L} 2\ell(2\ell+1)\,c_{m,\ell}\,I_m(\tau)\,P_{2\ell}(\tilde{v}), \label{eq:symp_g}
+\end{align}
+where $T_m$ denote Chebyshev polynomials on $[\tau_a, \tau_b]$ and $I_m(\tau) = \int_{\tau_a}^{\tau} T_m(\xi(s))\,\mathrm{d}s$. Every trial state satisfies exact conical-wall slip $U(\tau, \pm v_0) = \pm v_0$, exact cavity volume, and $\max|\det\mathbf{F} - 1| \le 8.9\times 10^{-16}$. Starting from a non-spherical initial perturbation, minimizing $\mathcal{E} = \int_{\mathcal{B}_0} \hat{W}(\mathbf{Q}^T\mathbf{F}^T\mathbf{F}\mathbf{Q})\,\mathrm{d}V_0$ via complex-step-verified analytical gradients ($< 10^{-14}$), diagonal $H^1$-preconditioned BFGS, and Newton--Raphson polishing converges to machine precision across all runs (scaled $\|\nabla\mathcal{E}\|_\infty \le 2.0\times 10^{-15}$, strictly positive Hessian minimum eigenvalue $\lambda_{\min}(\mathbf{H}) \ge 3.52\times 10^{-3} > 0$). Mesh refinement across $M = L \in \{4, 6, 8, 10\}$ confirms rapid spectral convergence: for the non-universal $\langle 100\rangle$-radial Pyrite $T_h$ shell, total energy decreases monotonically ($5.719466 \to 5.719185 \to 5.719109 \to 5.719083$) while $\max|r - r_{\mathrm{sph}}|/R_a$ converges as $0.051630 \to 0.051228 \to 0.051055 \to 0.051056$ (a $10^{-6}\,R_a$ change from $M=L=8$ to $10$); for the monolithic transversely isotropic shell, $\max|r - r_{\mathrm{sph}}|/R_a$ converges as $0.226348 \to 0.225968 \to 0.223601 \to 0.222360$.
+
+In the spherical material triad $[\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_\Phi]$ ($\psi \equiv 0$), $\langle 100\rangle$-radial shells use $\mathbf{Q}_{\mathbf{d}} = \mathbf{I}$, whereas $\langle 111\rangle$-radial shells use $\mathbf{Q}_{\mathbf{d}} = \big[\frac{[111]}{\sqrt{3}}\;\frac{[1\bar{1}0]}{\sqrt{2}}\;\frac{[11\bar{2}]}{\sqrt{6}}\big]^T$. Crucially, the five benchmark configurations achieve exact three-dimensional equilibrium through two distinct crystallographic symmetry mechanisms. For the $\langle 100\rangle$-radial Pyrite $T_h$ shell and the monolithic $Z$-axis transversely isotropic $D_{\infty h}$ shell, both meridional reflection ($\hat{\mathbf{E}}_\Phi \mapsto -\hat{\mathbf{E}}_\Phi$) and equatorial reflection ($\Theta \mapsto \pi - \Theta$, $\hat{\mathbf{E}}_\Theta \mapsto -\hat{\mathbf{E}}_\Theta$) belong \emph{a priori} to the material point group ($\operatorname{diag}(1,1,-1),\operatorname{diag}(1,-1,1) \in T_h, D_{\infty h}$), enforcing $\sigma_{r\phi} = \sigma_{\vartheta\phi} \equiv 0$ and vanishing odd-$P_{2\ell-1}$ moments on arbitrary warped trial states so that their non-spherical minimizers are exact 3D equilibria. For the three $\langle 111\rangle$-radial cubic shells, Pyrite $T_h$ lacks $\{1\bar{1}0\}$ mirrors ($\partial K_1/\partial C_{\Theta\Phi} = -\frac{1}{2\sqrt{3}}(C_{\Theta\Theta}-C_{\Phi\Phi})^2 \neq 0$ whenever $C_{\Theta\Theta} \neq C_{\Phi\Phi}$) while $O_h$ places its $[1\bar{1}0]/\sqrt{2}$ mirror along $\hat{\mathbf{E}}_\Theta$ rather than $\hat{\mathbf{E}}_\Phi$; Eqs.~\eqref{eq:symp_U}--\eqref{eq:symp_g} thus constrain trial states to the twist-free even-mode axisymmetric subspace away from sphericity, yet all three minimizers relax back to $a_\ell = c_{m,\ell} = 0$ ($C_{\Theta\Theta} = C_{\Phi\Phi}$), where three-fold $C_3$ symmetry about $[111]\parallel\hat{\mathbf{E}}_R$ annihilates all shear stresses \emph{a posteriori} (Theorem~\ref{thm:incomp_grand}(3)) and recovers exact 3D spherical equilibrium.
+
+At the production resolution $M = L = 8$ (72 spectral degrees of freedom, with cubic invariants $J_2 = a_1 a_2 + a_2 a_3 + a_3 a_1$, $J_3 = \tilde{C}_{23}^2 + \tilde{C}_{31}^2 + \tilde{C}_{12}^2$, and $J_4 = a_1 a_2 a_3$), Fig.~\ref{fig:3d_bvp} highlights three physical outcomes:
+\begin{enumerate}
+  \item All three $\langle 111\rangle$-radial cubic shells---high-cubic $O_h$ Model~M1 ($\hat{W} = \frac{1}{2}(I_1-3) + 0.45(J_2-3)$), Model~M2 ($\hat{W} = \frac{1}{2}(I_1-3) + 0.65 J_3 + 0.30(J_4-1)^2$), and strictly coercive Pyrite $T_h$ Model~M3 ($\hat{W} = \frac{1}{2}(I_1-3) + 0.35\sum_{k=1}^{3}(a_k - 1)^2 + 0.12\sum_{k=1}^{3}(a_k - 1)^4 + 0.30 J_3 + 0.18 K_1$)---relax from warped initial states to the exact Family~4 sphere $r_{\mathrm{sph}}(R_b) = (R_b^3 + A)^{1/3} = 1.82637\,R_a$, with full-domain deviations $\max|r - r_{\mathrm{sph}}| = 1.75\times 10^{-14}$, $1.22\times 10^{-14}$, and $1.44\times 10^{-14}$ (Fig.~\ref{fig:3d_bvp}a,c).
+  \item Reorienting the identical Pyrite $T_h$ Model~M3 from $\langle 111\rangle$-radial to $\langle 100\rangle$-radial activates the $K_1$-driven hoop-stress splitting $\tau_{\vartheta\vartheta} \neq \tau_{\phi\phi}$, inducing spontaneous non-spherical warping of amplitude $\max|r - r_{\mathrm{sph}}| = 0.05105\,R_a$ (purple dotted profile in Fig.~\ref{fig:3d_bvp}c), confirming Theorem~\ref{thm:incomp_grand}(3).
+  \item A monolithic $Z$-axis single-crystal shell ($\mathbf{c} \equiv \mathbf{E}_3$, $\hat{W} = \frac{1}{2}(I_1-3) + 1.45(\tilde{C}_{33}-1)^2 + 0.25|\eta_2|^2$, belonging simultaneously to $D_{\infty h}$ and all axial crystal classes $\mathcal{L}_4$--$\mathcal{L}_9$) undergoes pronounced polar elongation of $\max|r - r_{\mathrm{sph}}| = 0.2236\,R_a$ ($0.1664\,R_a$ on the outer wall; Fig.~\ref{fig:3d_bvp}b,c), confirming Corollary~\ref{cor:monolithic}, while Fig.~\ref{fig:3d_bvp}d renders the exact 3D deformed configuration of a Bouligand-twisted cubic block under Family~1 bending and shearing.
+\end{enumerate}
+While universality governs first-order static equilibrium across $\mathcal{W}_G$, incremental stability against non-axisymmetric azimuthal bifurcations at extreme inflation or eversion \citep{HaughtonOgden1978,Goriely2017} depends on the second variation of individual potentials; the positive Hessian spectrum above certifies strict stability within Eqs.~\eqref{eq:symp_U}--\eqref{eq:symp_g} at moderate inflation $A/R_a^3 = 1.6$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/fig5_3d_solid_bvp_benchmarks_en.png}
+  \caption{Axisymmetric volume-preserving grade-1 BVP benchmarks on the polar-capped spherical shell zone ($\Theta \in [20^\circ, 160^\circ]$, $M=L=8$, $\max|\det\mathbf{F}-1| \le 8.9\times 10^{-16}$) and 3D deformed solid renders. (a) Cutaway deformed configuration of the $\langle 111\rangle$-radial Pyrite $T_h$ shell (Model~M3), relaxing from a non-spherical perturbation to the analytical sphere ($\max|r - r_{\mathrm{sph}}| = 1.44\times 10^{-14}$). (b) Cutaway deformed configuration of the monolithic $Z$-axis transversely isotropic single-crystal shell exhibiting polar warping ($\max|r - r_{\mathrm{sph}}| = 0.2236\,R_a$). (c) Outer-wall radius $r(R_b,\vartheta)/R_a$ across all five converged axisymmetric BVP solutions, contrasting the three $\langle 111\rangle$-radial cubic models with the $\langle 100\rangle$-radial Pyrite $T_h$ shell ($\max|r - r_{\mathrm{sph}}| = 0.05105\,R_a$) and monolithic $Z$-axis shell ($0.1664\,R_a$ on the outer wall). (d) Deformed 3D geometry and surface lattice director twist (blue bars) of a Bouligand cubic block under Family~1 bending and shearing.}
+  \label{fig:3d_bvp}
+\end{figure}
+
+\subsection{Fourth-order enriched-rod torsion of finite chiral hollow tubes}
+\label{sec:grade2_bvp}
+
+To test Theorem~\ref{thm:grade2_chiral} and the two-scale Saint-Venant predictions of Section~\ref{sec:hypertraction_physics} under realistic grips without prescribed end-cap hypertractions, we solve a one-dimensional enriched-rod fourth-order variational model for the finite torsion and free axial extension ($N_z = 0$) of an incompressible thick-walled hollow circular tube ($R \in [R_i, R_0]$ with $R_i = 0.40 R_0$, avoiding any $R=0$ singularity of $\mathbf{Q}_{\mathrm{cyl}}(\Theta) = [\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_Z]$, over $Z \in [-L/2, L/2]$) governed by
+\begin{equation}
+  \hat{W}(\Ctilde, \ell\Gtilde) = \frac{\mu}{2}\big(I_1 - 3\big) + \frac{\mu_4}{4}\Big[\big(I_1 - 3\big)^2 + \big(J_2 - 3\big)^2\Big] + \frac{\gamma}{2}\ell^2\,\big|\Gtilde\big|^2 + \chi\ell\,I_1\,\mathcal{J}_{\mathrm{chir}}.
+  \label{eq:W_bvp_grade2}
+\end{equation}
+We compare a right-handed chiral gyroid $O$ solid ($\chi = 0.12\mu$, $\mu_4/\mu = 0.50$, $\gamma/\mu = 1.0$) against its centrosymmetric $O_h$ counterpart ($\chi = 0$) under reversed end twists $\Delta\Phi = \pm D_0 L$ ($D_0 R_0 = 0.60$), sweeping both the aspect ratio $L/R_0 \in [2, 16]$ (at $\ell/R_0 = 0.25$, $\chi\ell/(\mu R_0) = +0.03$) and the length-scale ratio $\ell/R_0 \in \{0.015, 0.03, 0.06, 0.12, 0.24\}$ (at fixed $L/R_0 = 8$). Because the odd chiral energy $\chi\ell I_1\mathcal{J}_{\mathrm{chir}}$ is indefinite at extreme strains, every converged state below is verified to be a strict local energy minimizer ($\lambda_{\min}(\mathbf{H}) \ge 3.18\times 10^{-9} > 0$).
+
+Pointwise incompressibility ($\det\mathbf{F} \equiv 1$ to $< 10^{-15}$) is enforced identically through the three-field volume-preserving kinematics
+\begin{equation}
+  r(R, Z) = R\,e^{-u(Z)/2}, \qquad \theta(R, \Theta, Z) = \Theta + \phi_0(Z) + \frac{R^2}{R_0^2}\,\phi_2(Z), \qquad z(Z) = \int_0^Z e^{u(s)}\,\mathrm{d}s,
+  \label{eq:tube_symplectic}
+\end{equation}
+which captures axial stretch variation $\lambda(Z) = e^{u(Z)}$, nonuniform twist rate $\phi'_0(Z)$, cross-sectional azimuthal warping $\phi_2(Z)$, cylindrical $1/R$ strain gradients across $[R_i, R_0]$, and the second derivatives $(u'', \phi''_0, \phi''_2)$ entering the fourth-order Toupin equations. Augmenting Eq.~\eqref{eq:tube_symplectic} with a fourth quartic radial-warping field $(R^4/R_0^4)\phi_4(Z)$ at $L/R_0 = 8$, $\ell/R_0 \in \{0.24, 0.03\}$ alters $\lambda(Z)$ by at most $4.05\times 10^{-5}$ and $\delta_{\mathrm{int}}$ by $< 0.18\%$, confirming radial convergence. Expanding $(u, \phi_0, \phi_2)$ in $H^2$-orthonormalized Chebyshev bases ($K = 28$--$68$ modes per field) and minimizing via BFGS plus Newton--Raphson polishing ($\|\nabla\mathcal{E}\|_2 \le 9.50\times 10^{-14}$), we contrast two hypertraction-uncontrolled grip conditions at $Z = \pm L/2$: (i) \emph{lubricated zero-hypertraction platens} ($\phi_0(\pm L/2) = \pm\frac{1}{2}D_0 L$ and $\phi_2(\pm L/2) = 0$, leaving $u, u', \phi'_0, \phi'_2$ natural with $\mathbf{m}_0^\parallel(\pm L/2) = \mathbf{0}$), and (ii) \emph{rigidly potted collars} clamping $u = u' = \phi'_0 = \phi_2 = \phi'_2 = 0$.
+
+Fig.~\ref{fig:grade2_bvp} confirms all three analytical predictions of Sections~\ref{sec:chiral}--\ref{sec:hypertraction_physics}:
+\begin{enumerate}
+  \item \emph{Sign-reversing chiral Poynting rectification and zero-layer $O_h$ baseline:} At $\ell/R_0 = 0.25$, centrosymmetric $O_h$ ($\chi = 0$) elongates identically under $\pm D_0$ ($\lambda_{\mathrm{bulk}}^{O_h} = 1.07361$) with \emph{zero} boundary layer under lubricated platens ($\max|\lambda(Z) - \lambda_{\mathrm{bulk}}^{O_h}| < 10^{-15}$), whereas chiral gyroid $O$ elongates to $\lambda_{\mathrm{bulk}}(+D_0) = 1.14834$ ($+14.83\%$) under $+D_0$ and contracts to $\lambda_{\mathrm{bulk}}(-D_0) = 0.99580$ ($-0.42\%$) under $-D_0$ (Fig.~\ref{fig:grade2_bvp}a,e). Under potted collars, clamping $\phi'_0(\pm L/2) = 0$ concentrates twist slightly toward mid-span ($\phi'_0(0) > D_0$) while still tracking $\lambda_{\mathrm{bulk}}(\phi'_0(0))$ exponentially closely.
+  \item \emph{Separation of $\mathcal{O}(\ell)$ fast hypertraction and $\mathcal{O}(R_0)$ collar layers:} Sweeping $\ell/R_0$ from $0.24$ down to $0.015$ at $L/R_0 = 8$ cleanly separates the two scales of Eq.~\eqref{eq:toupin_BL_scale} (Fig.~\ref{fig:grade2_bvp}b,c, where downward cusps mark sign-reversal zero crossings between opposing fast and slow modes). Under lubricated platens ($\mathbf{m}_0^\parallel = \mathbf{0}$), $\delta_{\mathrm{int}}/R_0$ contracts linearly with $\ell$ from $0.167$ to $0.0256 \approx 1.71\,\ell/R_0$, the grip-normalized slow shoulder at $(L/2 - |Z|)/R_0 = 1$ drops as $\mathcal{O}(\ell/R_0)$ from $5.01\times 10^{-2}$ to $9.52\times 10^{-4}$, and the unnormalized slow tail $|\Delta\lambda(1R_0)|$ decays quadratically as $\mathcal{O}((\ell/R_0)^2)$ from $8.37\times 10^{-4}$ to $4.05\times 10^{-6}$, whereas rigid collars saturate at the macroscopic plateau $\delta_{\mathrm{int}} \approx 0.241\,R_0$.
+  \item \emph{Global $\mathcal{O}(1/L)$ versus mid-span exponential convergence:} Across $L/R_0 \in [2, 16]$ ($\ell/R_0 = 0.25$), global grip-to-grip error $|\bar{\lambda} - \lambda_{\mathrm{bulk}}(D_0)|$ decays as $\mathcal{O}(1/L)$ ($6.05\times 10^{-4} \to 7.57\times 10^{-5}$ for $\mathbf{m}_0^\parallel = \mathbf{0}$; $5.51\times 10^{-2} \to 4.57\times 10^{-3}$ for collars), whereas mid-span gauge discrepancy $|\lambda(0) - \lambda_{\mathrm{bulk}}(\phi'_0(0))|$ plunges exponentially to $2.84\times 10^{-10}$ and $9.59\times 10^{-9}$ at $L/R_0 = 16$ (Fig.~\ref{fig:grade2_bvp}d), validating Eq.~\eqref{eq:midspan_exp_scaling}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.87\textwidth]{figures/fig6_grade2_chiral_bvp_en.png}
+  \caption{One-dimensional enriched-rod fourth-order Toupin--Mindlin BVP benchmark for finite incompressible chiral hollow tubes ($R_i/R_0 = 0.40$, $\chi = 0.12\mu$, $D_0 R_0 = \pm 0.60$, $\max|\det\mathbf{F}-1| < 10^{-15}$). (a) Axial stretch $\lambda(Z)$ ($L/R_0 = 5$, $\ell/R_0 = 0.25$) for chiral gyroid $O$ ($\pm D_0$, $\mathbf{m}_0^\parallel = \mathbf{0}$ platens and collars) versus centrosymmetric $O_h$ ($\chi = 0$, zero layer); dotted lines mark $\lambda_{\mathrm{bulk}}$. (b) Grip-normalized decay $|\Delta\lambda(Z)|/|\Delta\lambda_{\mathrm{grip}}|$ versus $(L/2 - |Z|)/R_0$ across $\ell/R_0 \in \{0.24, 0.12, 0.06, 0.03\}$ ($L/R_0 = 8$; cusps mark overshoot zero crossings). (c) Log-log scaling with $\ell/R_0 \in [0.015, 0.24]$ ($L/R_0 = 8$) of $\delta_{\mathrm{int}}/R_0$, $|\Delta\lambda(1R_0)|/|\Delta\lambda_{\mathrm{grip}}| = \mathcal{O}(\ell/R_0)$, and $|\Delta\lambda(1R_0)| = \mathcal{O}(\ell^2/R_0^2)$. (d) Global $\mathcal{O}(1/L)$ versus mid-span exponential convergence across $L/R_0 \in [2, 16]$ ($\ell/R_0 = 0.25$). (e) Deformed 3D hollow tubes ($L/R_0 = 5$, $\mathbf{m}_0^\parallel = \mathbf{0}$) under $\pm D_0$.}
+  \label{fig:grade2_bvp}
+\end{figure}
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusion}
+% ============================================================================
+
+Within Ericksen's universal deformation families (Families~0--5), we have established necessary and sufficient admissibility laws across all 32 crystallographic point groups in grade-1 hyperelasticity, grade-1 Cauchy elasticity, and Toupin--Mindlin grade-2 strain-gradient hyperelasticity. Across $\mathcal{P}_{32}$, elastic constitutive symmetry obeys a $7 \to 11 \to 32$ resolution hierarchy: quadratic strain energies in linear elasticity distinguish 7 crystallographic classes (8 including isotropic $\OO$), degree-3 strain invariants in grade-1 finite elasticity separate all 11 crystallographic Laue classes (14 including continuous $C_{\infty h}, D_{\infty h}, \OO$, detaching hexagonal $C_{6h}, D_{6h}$ from transverse isotropy and splitting pyrite-type $T_h$ from $O_h$), and odd-parity strain gradients in nonlinear grade-2 elasticity resolve all 32 crystallographic point groups completely.
+
+At the microstructural level, sharp geometric selection rules govern which crystal orientations sustain equilibrium without body forces. Under compressible equitriaxial dilation, arbitrary three-dimensional polycrystalline textures $\mathbf{Q}(\mathbf{X})$ are grade-1 universal exclusively across the five cubic point groups and contract at grade~2 to the three non-piezoelectric cubic groups $\{T_h, O, O_h\}$. In incompressible grade-1 media with curvilinear or 1D Bouligand microstructures, admissibility in cylindrical and planar Families~1--3 and~5 is in bijection with two-fold Laue axes $\mathcal{A}_2(G_{\mathrm{Laue}})$, whereas spherical shell inflation/eversion (Family~4) selects higher-order Laue axes $\mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})$ and tolerates arbitrary three-dimensional tangent gauges $\psi(R,\Theta,\Phi)$. Positive Gaussian curvature on $S^2$ prevents local orientation gauges from rescuing inadmissible spherical axes, while homogeneous monolithic single crystals ($\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_0$) lose all curvilinear Families~2--5. At grade~2, odd-parity hyperstresses narrow full-parameter Families~1--3 (and monolithic Family~1) to proper two-fold axes $\mathcal{A}_2^+(G)$, contract spherical Family~4 via spin-3 octupolar curvature obstructions to proper four- and six-fold axes $\mathcal{A}_{4,6}^+(G)$ across 12 point groups, and break general nonlinear Family~5 at $|\Gtilde|^4$ while preserving quadratic-gradient models along $\mathcal{A}_2^+(G)$.
+
+Mechanically, these selection rules yield falsifiable, model-independent finite-strain signatures of crystal and metamaterial symmetry---including curvature inversion in low-trigonal $C_{3i}$ solids, mutually exclusive cylindrical and spherical axes in $D_{3d}$, $30^\circ$ basal selectivity in hcp $D_{6h}$ crystals (anchored by an $\mathcal{O}(10^{-1})$ Brugger third-order constant ratio $c_\eta/C_{66} \approx 0.125$ in magnesium), and odd-in-twist radial pressure and axial Poynting force asymmetries across the nine chiral point groups with $\mathcal{A}_2^+(G) \neq \varnothing$. Under realistic testing grips without independent hypertraction actuation, two-scale Saint-Venant analysis and fourth-order enriched-rod benchmarks demonstrate that lubricated platens ($\mathbf{m}_0^\parallel = \mathbf{0}$) confine end mismatches primarily to a microscopic $\mathcal{O}(\ell)$ layer with $\mathcal{O}((\ell/R_0)^2)$ slow-mode leakage, whereas rigid collars excite a macroscopic $\mathcal{O}(R_0)$ radial-Poisson layer, both enabling exponential recovery of exact bulk universal responses across the mid-span gauge section when $L \gg \max(\ell, R_0)$.
+
+The present grade-2 theory adopts Euclidean strain-gradient pullbacks tailored to stress-free architected or grown microstructures and focuses on static equilibrium admissibility. Extending these crystallographic selection laws to continuous-defect solids carrying Weitzenb{\"o}ck lattice wryness or Frank director-gradient stiffness, quantifying non-axisymmetric incremental bifurcation thresholds on admissible spherical and tubular branches, and resolving whether constant-invariant universal deformations exist outside Ericksen's Family~5 remain compelling directions for future study.
+
+\ifarxiv
+\section*{Data and code availability}
+All symbolic derivation scripts (\texttt{SymPy}), projective Gröbner elimination proofs, automated LaTeX table generators, 115--175-digit multiprecision verification routines (\texttt{mpmath}), and volume-preserving symplectic/enriched-rod BVP solvers reproducing every theorem check, table, and figure in this article are openly available in the accompanying repository (\texttt{src\_symbolic/} and \texttt{verification/}).
+
+\section*{Acknowledgments}
+Computational symbolic algebra, projective Gröbner basis elimination, multiprecision verification, and numerical benchmarks were performed using \texttt{SymPy}, \texttt{NumPy}, \texttt{SciPy}, and \texttt{mpmath}.
+\else
+\section*{CRediT authorship contribution statement}
+\textbf{Jinchang Liu:} Conceptualization, Methodology, Formal analysis, Software, Validation, Investigation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data and code availability}
+All symbolic derivation scripts (\texttt{SymPy}), projective Gröbner elimination proofs, automated LaTeX table generators, 115--175-digit multiprecision verification routines (\texttt{mpmath}), and volume-preserving symplectic/enriched-rod BVP solvers reproducing every theorem check, table, and figure in this article are openly available in the accompanying repository (\texttt{src\_symbolic/} and \texttt{verification/}).
+
+\section*{Acknowledgments}
+Computational symbolic algebra, projective Gröbner basis elimination, multiprecision verification, and numerical benchmarks were performed using \texttt{SymPy}, \texttt{NumPy}, \texttt{SciPy}, and \texttt{mpmath}.
+\fi
+
+% ============================================================================
+\appendix
+\makeatletter
+\@addtoreset{theorem}{section}
+\@addtoreset{equation}{section}
+\makeatother
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\renewcommand{\thetheorem}{\Alph{section}.\arabic{theorem}}
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+% ============================================================================
+
+% ============================================================================
+\section{Grade-1 Necessity Proofs Across \texorpdfstring{$S^2$}{S2}, Monolithic Crystals, and Projective Gr\"obner Elimination}
+\label{app:groebner}
+% ============================================================================
+
+This appendix provides the complete analytical proofs establishing grade-1 necessity across the continuous sphere $S^2$ without Lie-symmetry assumptions on $\mathbf{Q}(\mathbf{X})$, completing Theorem~\ref{thm:incomp_grand} and Corollary~\ref{cor:monolithic}.
+
+\subsection{Radial-multiplier and spherical Gaussian curvature obstruction lemmas}
+
+\begin{lemma}[Radial-multiplier and constant-stress necessity]
+\label{lem:multiplier_necessity}
+Let $G \subset \OO$ be any subgroup and let $(\boldsymbol{\chi}, \mathbf{Q})$ be a curvilinear framing in which $\Ctilde$ depends solely on the inhomogeneity coordinate (or is constant in Family~5). Suppose $(\boldsymbol{\chi}, \mathbf{Q})$ is universal for $\mathcal{W}_G$ (and hence for $\mathcal{S}_G$):
+\begin{enumerate}
+  \item In Families~1, 2, 3, and~4, for generic deformation parameters where $I_1 = \tr\mathbf{C}$ has non-vanishing normal/radial gradient ($I'_1 \neq 0$), every potential $\hat{W}_0 \in \mathcal{W}_G$ must produce vanishing normal--tangential extra Cauchy shear stresses: $T_{0,r\theta} = T_{0,rz} \equiv 0$ in Families~1 and~3, $T_{0,xy} = T_{0,xz} \equiv 0$ in Family~2, and $T_{0,r\vartheta} = T_{0,r\phi} \equiv 0$ in Family~4.
+  \item In Family~5 with spatially constant cylindrical stress components $\mathbf{T}$, the compatibility vector evaluates identically to
+  \begin{equation}
+    \curlg\big(\divg\mathbf{T}\big) = \frac{T_{rz}}{r^2}\,\hat{\mathbf{e}}_\theta,
+    \label{eq:fam5_curldiv}
+  \end{equation}
+  so universality requires $T_{rz} \equiv 0$ for every $\hat{W}_0 \in \mathcal{W}_G$ and all admissible $(k, A, B, C)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $I_1 = \tr\Ctilde$ is $\OO$-invariant, for any $\hat{W}_0 \in \mathcal{W}_G$ and any smooth scalar function $h\colon \mathbb{R} \to \mathbb{R}$, the product $\hat{W}_h(\Ctilde) := h(I_1)\hat{W}_0(\Ctilde)$ belongs to $\mathcal{W}_G$, with extra Cauchy stress
+\begin{equation}
+  \mathbf{T}_h = 2h'(I_1)\hat{W}_0(\Ctilde)\,\mathbf{B} + h(I_1)\,\mathbf{T}_0, \qquad \mathbf{B} = \mathbf{F}\mathbf{F}^T.
+  \label{eq:Th_split}
+\end{equation}
+When $\Ctilde = \Ctilde(\xi)$ depends solely on $\xi \in \{r, x\}$ (holding for arbitrary $\psi(X)$ in Family~1, arbitrary $\psi(R)$ in Families~2--3, and arbitrary 3D $\psi(R,\Theta,\Phi)$ in Family~4 because $\mathbf{C}(r)$ is isotropic on $\hat{\mathbf{E}}_R^\perp$), $\alpha(\xi) := 2h'(I_1(\xi))\hat{W}_0(\Ctilde(\xi))$ depends solely on $\xi$. Because $\mathbf{B}(\xi)$ has zero normal--tangential shears (and equal tangential eigenvalues in Family~4), $\divg(\alpha(\xi)\mathbf{B}(\xi))$ is parallel to $\nabla\xi$ with $\xi$-dependent magnitude and is identically curl-free. Setting $f(\xi) := h(I_1(\xi))$, non-vanishing $I'_1(\xi) \neq 0$ allows arbitrary local jets $(f(\xi_0), f'(\xi_0), f''(\xi_0))$. Direct expansion of $\curlg\divg(f(\xi)\mathbf{T}_0)$ isolates the $f''(\xi)$ coefficient as $(0, -T_{0,rz}, T_{0,r\theta})^T$ in cylindrical coordinates, $(0, -T_{0,xz}, T_{0,xy})^T$ in Cartesian coordinates, and $(0, -T_{0,r\phi}, T_{0,r\vartheta})^T$ in spherical coordinates, independent of derivatives of $\mathbf{T}_0$; vanishing for all smooth $h$ forces these shear components to vanish pointwise.
+
+(2) For spatially constant cylindrical components $T_{ij}$, $\divg\mathbf{T} = r^{-1}(T_{rr}-T_{\theta\theta})\hat{\mathbf{e}}_r + 2r^{-1}T_{r\theta}\hat{\mathbf{e}}_\theta + r^{-1}T_{rz}\hat{\mathbf{e}}_z$. Since $\nabla\ln r = r^{-1}\hat{\mathbf{e}}_r$ and $\nabla\theta = r^{-1}\hat{\mathbf{e}}_\theta$ are locally curl-free while $\curlg(r^{-1}\hat{\mathbf{e}}_z) = -\partial_r(r^{-1})\hat{\mathbf{e}}_\theta = r^{-2}\hat{\mathbf{e}}_\theta$, Eq.~\eqref{eq:fam5_curldiv} holds identically.
+\end{proof}
+
+\begin{lemma}[Spherical Gaussian curvature obstruction]
+\label{lem:gaussian_obstruction}
+Under Family~4 in Eq.~\eqref{eq:fam4} with $I'_1(r) \neq 0$, suppose $\mathbf{d} \in S^2$ is aligned with $\hat{\mathbf{E}}_R(\Theta,\Phi)$ with an arbitrary smooth tangent-plane rotation $\psi(r,\vartheta,\phi)$, and suppose $(\boldsymbol{\chi}, \mathbf{Q})$ is universal for $\mathcal{W}_G$. If some $\hat{W}_0 \in \mathcal{W}_G$ satisfies $T_{0,r\vartheta} = T_{0,r\phi} \equiv 0$, so that its extra Cauchy stress takes the form
+\begin{equation}
+  \mathbf{T}_0(r,\vartheta,\phi) = \tau_1(r)\,\hat{\mathbf{e}}_r\otimes\hat{\mathbf{e}}_r + \mathbf{R}_{\hat{\mathbf{e}}_r}\!\big(\psi(r,\vartheta,\phi)\big)\Big[\tau_2(r)\,\hat{\mathbf{e}}_\vartheta\otimes\hat{\mathbf{e}}_\vartheta + \tau_3(r)\,\hat{\mathbf{e}}_\phi\otimes\hat{\mathbf{e}}_\phi\Big]\mathbf{R}_{\hat{\mathbf{e}}_r}\!\big(\psi(r,\vartheta,\phi)\big)^T,
+  \label{eq:T_sph_gauge}
+\end{equation}
+with $\Delta\tau(r) := \tau_2(r) - \tau_3(r) \not\equiv 0$, then there exists $h(I_1)$ such that $\curlg(\divg\mathbf{T}_h) \neq \mathbf{0}$ on every non-empty open subset $U \subset (r_a, r_b)\times S^2$; no local smooth angle $\psi(r,\vartheta,\phi)$ can restore universal equilibrium across $\mathcal{W}_G$.
+\end{lemma}
+
+\begin{proof}
+Replacing $\hat{W}_0$ by $\hat{W}_h = h(I_1)\hat{W}_0 \in \mathcal{W}_G$ via Eq.~\eqref{eq:Th_split} scales the tangential components of $\divg\mathbf{T}_0$ by the arbitrary radial multiplier $f(r) := h(I_1(r))$, whereas the radial divergence component of Eq.~\eqref{eq:T_sph_gauge},
+\begin{equation}
+  (\divg\mathbf{T}_0)_r = \frac{\mathrm{d}\tau_1}{\mathrm{d}r} + \frac{2\tau_1(r) - \big[\tau_2(r) + \tau_3(r)\big]}{r},
+  \label{eq:divT_r_sph}
+\end{equation}
+depends solely on the trace $\tau_2(r)+\tau_3(r)$ and renders $(\divg\mathbf{T}_h)_r$ independent of $(\vartheta,\phi)$ for any $\psi(r,\vartheta,\phi)$. Compatibility $\curlg\divg\mathbf{T}_h = \mathbf{0}$ requires $\partial_r[r f(r)(\divg\mathbf{T}_0)_\vartheta] = \partial_\vartheta(\divg\mathbf{T}_h)_r = 0$ and $\partial_r[r f(r)(\divg\mathbf{T}_0)_\phi] = (\sin\vartheta)^{-1}\partial_\phi(\divg\mathbf{T}_h)_r = 0$ for every smooth $f(r)$, forcing $(\divg\mathbf{T}_0)_\vartheta = (\divg\mathbf{T}_0)_\phi = 0$ wherever $\Delta\tau(r) \neq 0$. Dividing by $\Delta\tau(r)/r$ yields the non-singular linear system (determinant $-(\sin\vartheta)^{-1} \neq 0$ on $(0,\pi)$)
+\begin{equation}
+  \begin{pmatrix} -\sin 2\psi & (\sin\vartheta)^{-1}\cos 2\psi \\[0.3em] \cos 2\psi & (\sin\vartheta)^{-1}\sin 2\psi \end{pmatrix}
+  \begin{pmatrix} \partial_\vartheta\psi \\[0.3em] \partial_\phi\psi \end{pmatrix}
+  = \begin{pmatrix} -\cot\vartheta\cos 2\psi \\[0.3em] -\cot\vartheta\sin 2\psi \end{pmatrix},
+  \label{eq:psi_pde_S2}
+\end{equation}
+whose unique inversion violates equality of mixed partials on $S^2$:
+\begin{equation}
+  \frac{\partial \psi}{\partial \vartheta} = 0, \qquad \frac{\partial \psi}{\partial \phi} = -\cos\vartheta
+  \quad \Longrightarrow \quad
+  \frac{\partial^2\psi}{\partial\vartheta\,\partial\phi} - \frac{\partial^2\psi}{\partial\phi\,\partial\vartheta} = \sin\vartheta = K_{S^2}\sqrt{g_{S^2}} \neq 0.
+  \label{eq:curvature_obstruction}
+\end{equation}
+Because $K_{S^2} = +1 \neq 0$, Eq.~\eqref{eq:psi_pde_S2} admits no $C^2$ solution on any open subset of $S^2$.
+\end{proof}
+
+\subsection{Family 5 three-dimensional gauge exclusion and single-shear orbit separation}
+\label{app:fam5_necessity}
+
+To complete Theorem~\ref{thm:incomp_grand}(2) for an arbitrary smooth angle $\psi(R,\Theta,Z)$ in Family~5, suppose $\nabla_{\mathbf{X}}\psi(\mathbf{X}_0) \neq \mathbf{0}$ at some $\mathbf{X}_0 = (R_0,\Theta_0,Z_0)$ ($\mathbf{x}_0 = \boldsymbol{\chi}(\mathbf{X}_0)$, $r_0 = kR_0$). Because $A \neq 0$ produces distinct in-plane principal stretches of $\mathbf{C}_{\mathrm{Fam\,5}}$ while $G_{\mathrm{Laue}}$ is finite, finite-group orbit separation (Appendix~\ref{app:monolithic_proof}) yields $\hat{W}_0 \in \mathbb{R}[\Sym]^{G_{\mathrm{Laue}}}$ with $\partial_\psi\hat{W}_0\big|_{\mathbf{X}_0} \neq 0$. Setting $w(\mathbf{x}) := \hat{W}_0(\Ctilde(\mathbf{X}(\mathbf{x})))$ and $I_{1,0} := k^2(1+A^2+B^2)+C^2$ so that $I_1 \equiv I_{1,0}$ along Eq.~\eqref{eq:fam5}, testing $\hat{W}(\Ctilde) := \frac{1}{2}\big(\hat{W}_0(\Ctilde) - w(\mathbf{x}_0)\big)^2\big(I_1(\Ctilde) - I_{1,0}\big) \in \mathcal{W}_G$ gives $\mathbf{T} = \big(w(\mathbf{x}) - w(\mathbf{x}_0)\big)^2\mathbf{B}$ and
+\[
+  (\curlg\divg\mathbf{T})_z\big|_{\mathbf{x}_0} = \frac{2(\partial_\psi\hat{W}_0)^2}{R_0^2 B^2}\Big[-A^2 B R_0\psi_R\psi_\Theta + A B^2\big(R_0^2\psi_R^2 - \psi_\Theta^2\big) + B(B^2-1)R_0\psi_R\psi_\Theta\Big],
+\]
+whose $A^2$ and $A^1$ coefficients vanish across $(A,B)$ if and only if $\psi_R = \psi_\Theta \equiv 0$. With $\psi = \psi(Z)$, testing $\hat{W}(\Ctilde) := \big(\hat{W}_0(\Ctilde) - w(z_0)\big)\big(I_1(\Ctilde) - I_{1,0}\big) \in \mathcal{W}_G$ gives $\mathbf{T}(z) = 2\big(w(z) - w(z_0)\big)\mathbf{B}$ and $(\curlg\divg\mathbf{T})\big|_{z_0} = 2w'(z_0)k^2 r^{-1}\big[-2A\hat{\mathbf{e}}_r + (1 - A^2 - B^2)\hat{\mathbf{e}}_\theta\big]$, forcing $w'(z_0) = C^{-1}(\partial_\psi\hat{W}_0)\psi'(Z_0) = 0$ and $\psi(R,\Theta,Z) \equiv \psi_0$.
+
+Once $\psi \equiv \psi_0$ is constant, Lemma~\ref{lem:multiplier_necessity}(2) yields the single shear condition $T_{rz} = k C S_{RZ} = k C\,\mathbf{e}_1(\psi_0)\cdot(\Stilde(\Ctilde)\mathbf{d}) \equiv 0$, where $\mathbf{e}_1(\psi_0) := (\mathbf{Q}_{\mathbf{d}}^{(3)})^T\mathbf{R}_{\mathbf{e}_3}(\psi_0)^T\hat{\mathbf{E}}_R \perp \mathbf{d}$. Because any symmetric positive-definite in-plane block $\bigl(\begin{smallmatrix}c_{11} & c_{12}\\ c_{12} & c_{22}\end{smallmatrix}\bigr)$ with $c_{12} \neq 0$ and $d_\perp := c_{11}c_{22}-c_{12}^2 > 0$ is realized by Eq.~\eqref{eq:fam5} via $k = \sqrt{d_\perp/c_{22}}$, $B = \sqrt{c_{22}}/k$, $A = c_{12}/(k^2 B)$, and $C = d_\perp^{-1/2}$, Family~5 sweeps out an open dense subset of the unimodular $\mathbf{d}$-preserving manifold $\mathcal{M}_{\mathbf{d}} := \{\Ctilde \in \Symp : \det\Ctilde = 1,\; \Ctilde\mathbf{d}\parallel\mathbf{d}\}$. If $\mathbf{R}_{\mathbf{d}}(\pi) \notin G_{\mathrm{Laue}}$, choosing $\Ctilde_0 \in \mathcal{M}_{\mathbf{d}}$ in Eq.~\eqref{eq:fam5} with three distinct eigenvalues whose in-plane principal axes avoid the finitely many two-fold axes of $G_{\mathrm{Laue}}$ ensures trivial stabilizer in $\Gamma := \rho_{\Sym}(G_{\mathrm{Laue}})$. Setting $L(\Ctilde) := \mathbf{e}_1(\psi_0)\cdot(\Ctilde\mathbf{d})$ and $Q(\Ctilde) := \prod_{\gamma\in\Gamma\setminus\{\mathrm{id}\}}\|\Ctilde - \gamma^{-1}(\Ctilde_0)\|_F^2$, the invariant polynomial $\hat{W}(\Ctilde) := \sum_{\gamma\in\Gamma} L(\gamma(\Ctilde))\,Q(\gamma(\Ctilde))^2 \in \mathcal{W}_G$ satisfies
+\[
+  S_{RZ}(\Ctilde_0) = \left.\frac{\mathrm{d}}{\mathrm{d}\varepsilon}\right|_{\varepsilon=0}\hat{W}\Big(\Ctilde_0 + \varepsilon\big(\mathbf{e}_1(\psi_0)\otimes\mathbf{d}+\mathbf{d}\otimes\mathbf{e}_1(\psi_0)\big)\Big) = Q(\Ctilde_0)^2 > 0,
+\]
+since $\tr[\Ctilde_0^{-1}(\mathbf{e}_1(\psi_0)\otimes\mathbf{d}+\mathbf{d}\otimes\mathbf{e}_1(\psi_0))] = 0$, contradicting $T_{rz} \equiv 0$ and forcing $\pm\mathbf{d} \in \mathcal{A}_2(G_{\mathrm{Laue}})$.
+
+\subsection{Rotational Doyle--Ericksen angular-derivative isolation for monolithic crystals}
+\label{app:monolithic_proof}
+
+To complete Corollary~\ref{cor:monolithic}(2) across Families~2--5 for any constant $\mathbf{Q}_0 \in \SO$, set $G_0 := \mathbf{Q}_0 G_{\mathrm{Laue}} \mathbf{Q}_0^T \subset \OO$ ($|\rho_{\Sym}(G_0)| \le 24$) and let $\hat{W}_0 \in \mathbb{R}[\Sym]^{G_0}$ be any $G_0$-invariant polynomial. On the canonical unimodular subfamilies $x = \frac{1}{2}R^2, y = \Theta, z = Z$ of Family~2 (at $x_0 = 2$, $I_1(2) = 21/4$), $r = \sqrt{R^2 + 3}, \theta = \Theta, z = Z$ of Family~3 (at $r_0 = 2$, $I_1(2) = 21/4$), and $r = (R^3 + 7)^{1/3}, \vartheta = \Theta, \phi = \Phi$ of Family~4 (at $r_0 = 2$, $I_1(2) = 129/16$), test $\hat{W}(\mathbf{C}) := \frac{1}{2}\big(I_1(\mathbf{C}) - I_1(\xi_0)\big)^2\hat{W}_0(\mathbf{C}) \in \mathcal{W}_{G_0}$. Writing $\delta(\xi) := I_1(\xi) - I_1(\xi_0)$ gives $\mathbf{T} = 2\delta(\xi)\hat{W}_0\mathbf{B}(\xi) + \frac{1}{2}\delta(\xi)^2\mathbf{T}_0$. Evaluating $\curlg(\divg\mathbf{T})$ at $\xi = \xi_0$ ($\delta(\xi_0) = 0$) and eliminating the normal--tangential shears of $\mathbf{T}_0$ via the rotational Doyle--Ericksen identity $\partial_\theta\hat{W}_0 = \frac{1}{2}\mathbf{S}_0 : (\mathbf{J}_z\mathbf{C} - \mathbf{C}\mathbf{J}_z) = \frac{B_{rr} - B_{\theta\theta}}{\sqrt{B_{rr}B_{\theta\theta}}}T_{0,r\theta}$ ($\sqrt{B_{rr}B_{\theta\theta}} = 1$ in Families~2--3, and analogously $\partial_\vartheta\hat{W}_0 = \frac{B_{rr}-B_{\vartheta\vartheta}}{\sqrt{B_{rr}B_{\vartheta\vartheta}}}T_{0,r\vartheta}$, $(\sin\vartheta)^{-1}\partial_\phi\hat{W}_0 = \frac{B_{rr}-B_{\vartheta\vartheta}}{\sqrt{B_{rr}B_{\vartheta\vartheta}}}T_{0,r\phi}$ in Family~4) isolates the angular derivatives of $\hat{W}_0$:
+\begin{align}
+  (\curlg\divg\mathbf{T})_z\big|_{x=2}^{\mathrm{Fam\,2}} &= -\frac{105}{8}\frac{\partial\hat{W}_0}{\partial y}, \qquad
+  (\curlg\divg\mathbf{T})_z\big|_{r=2}^{\mathrm{Fam\,3}} = -\frac{1215}{16}\frac{\partial\hat{W}_0}{\partial\theta}, \nonumber\\
+  \big[(\curlg\divg\mathbf{T})_\vartheta,\; (\curlg\divg\mathbf{T})_\phi\big]\big|_{r=2}^{\mathrm{Fam\,4}} &= \frac{77175}{128}\!\left[\frac{1}{\sin\vartheta}\frac{\partial\hat{W}_0}{\partial\phi},\; -\frac{\partial\hat{W}_0}{\partial\vartheta}\right].
+  \label{eq:monolithic_isolation}
+\end{align}
+In Family~5 ($A \neq 0$), where $I_1 \equiv I_{1,0}$ and $\mathbf{C}$ depends on $\Theta = (\theta - A\ln(r/k))/B$, testing $\hat{W}(\mathbf{C}) := \frac{1}{2}\big(\hat{W}_0(\mathbf{C}) - \hat{W}_0(\Theta_0)\big)^2\big(I_1(\mathbf{C}) - I_{1,0}\big) \in \mathcal{W}_{G_0}$ yields $(\curlg\divg\mathbf{T})\big|_{\Theta=\Theta_0} = -(2Ak^2/r^2)\big(\hat{W}'_0(\Theta_0)\big)^2\hat{\mathbf{e}}_z$. Because $\mathbf{C}$ has distinct principal stretches in $(R,\Theta)$ or on $S^2$ versus $\hat{\mathbf{e}}_r$, the continuous circle $\Theta \mapsto \mathbf{R}_z(\Theta)\mathbf{C}_{\mathrm{cyl}}\mathbf{R}_z(\Theta)^T$ and sphere $(\vartheta,\phi) \mapsto \mathbf{C}_{\mathrm{sph}}(2,\vartheta,\phi)$ traverse infinitely many distinct symmetric tensors, whereas every $G_0$-orbit has cardinality at most $24$. Averaging an interpolating polynomial over $G_0$ separates any two disjoint $G_0$-orbits \citep[Section~1.3]{Benson1993}, guaranteeing a non-vanishing angular derivative of $\hat{W}_0$ and violating compatibility across $\mathcal{W}_G \subset \mathcal{S}_G$. Furthermore, because all 11 Laue classes embed in standard frames into either $O_h$ ($\mathcal{L}_1$--$\mathcal{L}_5,\mathcal{L}_{10},\mathcal{L}_{11} \subseteq O_h$) or $D_{6h}$ ($\mathcal{L}_1$--$\mathcal{L}_3,\mathcal{L}_6$--$\mathcal{L}_9 \subseteq D_{6h}$), rows~11--15 of Table~\ref{tab:counterexamples} provide explicit rational counterexamples covering all 11 classes.
+
+\subsection{Projective Gr\"obner elimination on \texorpdfstring{$\mathbb{RP}^2$}{RP2}}
+\label{app:groebner_elim}
+
+Parameterize an undirected lattice direction homogeneously by $\mathbf{d} = (d_1, d_2, d_3)^T \in \mathbb{R}^3\setminus\{\mathbf{0}\}$ with $N := d_1^2 + d_2^2 + d_3^2 > 0$ and scaled projector $\mathbf{P} := N\mathbf{I} - \mathbf{d}\otimes\mathbf{d}$ ($\mathbf{P}\mathbf{d} = \mathbf{0}$, $\mathbf{P}^2 = N\mathbf{P}$). For each Laue class $\mathcal{L}_k$ ($k=1,\dots,11$), let $\{\hat{W}_1,\dots,\hat{W}_{r_k}\}$ be the Reynolds-projected homogeneous basis of degree $d \le 3$ on $\Sym$ ($r_k = \sum_{d=1}^3 \dim(\mathbb{R}[\Sym]_d^{\mathcal{L}_k})$ from Table~\ref{tab:molien}), and set $\mathbf{G}_m(\Ctilde) := 2\,\partial\hat{W}_m/\partial\Ctilde$:
+\begin{enumerate}
+  \item \emph{Spherical Family~4 ideal $\mathcal{I}_{\mathrm{sph}}(\mathcal{L}_k)$:} At $\Ctilde_{\mathrm{sph}}(\mathbf{d}) = N\mathbf{I} + 2\,\mathbf{d}\otimes\mathbf{d}$ ($\det\Ctilde_{\mathrm{sph}} = 3N^3 > 0$), Lemmas~\ref{lem:multiplier_necessity}(1) and~\ref{lem:gaussian_obstruction} require $(\mathbf{G}_m(\Ctilde_{\mathrm{sph}})\mathbf{d})\times\mathbf{d} = \mathbf{0}$ together with vanishing tangential deviator on $\mathbf{d}^\perp$:
+  \begin{equation}
+    2N\,\mathbf{M}_m(\mathbf{d}) - \tr\!\big(\mathbf{M}_m(\mathbf{d})\big)\,\mathbf{P} = \mathbf{0}, \qquad \mathbf{M}_m(\mathbf{d}) := \mathbf{P}\,\mathbf{G}_m\big(\Ctilde_{\mathrm{sph}}(\mathbf{d})\big)\,\mathbf{P}.
+    \label{eq:app_sph_ideal}
+  \end{equation}
+  \item \emph{Cylindrical/planar Families~1--3 and~5 ideal $\mathcal{I}_{\mathrm{cyl}}(\mathcal{L}_k)$:} Setting $\mathbf{u}(\mathbf{d};\mathbf{v}) = \mathbf{P}\mathbf{v} \in \mathbf{d}^\perp$ and $\Ctilde_{\mathrm{cyl}}(\mathbf{d};\mathbf{v}) = N^2\mathbf{I} + \mathbf{u}\otimes\mathbf{u}$ ($\det\Ctilde_{\mathrm{cyl}} = N^4(N^2 + |\mathbf{u}|^2) > 0$, $\Ctilde_{\mathrm{cyl}}\mathbf{d} = N^2\mathbf{d}$), Lemma~\ref{lem:multiplier_necessity}(1) and Appendix~\ref{app:fam5_necessity} require
+  \begin{equation}
+    \Big(\mathbf{G}_m\big(\Ctilde_{\mathrm{sph}}(\mathbf{d})\big)\,\mathbf{d}\Big)\times\mathbf{d} = \mathbf{0} \quad\text{and}\quad
+    \Big(\mathbf{G}_m\big(\Ctilde_{\mathrm{cyl}}(\mathbf{d};\mathbf{v}_\alpha)\big)\,\mathbf{d}\Big)\times\mathbf{d} = \mathbf{0}
+    \label{eq:app_cyl_ideal}
+  \end{equation}
+  across $m=1,\dots,r_k$ and $\mathbf{v}_\alpha \in \{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3, \mathbf{e}_1 + 2\mathbf{e}_2 - \mathbf{e}_3\}$.
+\end{enumerate}
+
+Rescaling to the unimodular tensors $\bar{\Ctilde}_{\mathrm{sph}} := (\det\Ctilde_{\mathrm{sph}})^{-1/3}\Ctilde_{\mathrm{sph}}$ and $\bar{\Ctilde}_{\mathrm{cyl}} := (\det\Ctilde_{\mathrm{cyl}})^{-1/3}\Ctilde_{\mathrm{cyl}}$ ($\det\bar{\Ctilde} = 1$) multiplies each homogeneous gradient $\mathbf{G}_m$ of degree $d-1$ by a strictly positive scalar, while adding any multiple of $\det\Ctilde - 1$ shifts $\Stilde$ by $\alpha\,\bar{\Ctilde}^{-1}$, whose shear and tangential deviator vanish identically on both test families. Computing exact lexicographic Gröbner bases over $\mathbb{Q}(\sqrt{3})$ across the three affine charts $\{d_3 = 1\}$, $\{d_3 = 0, d_2 = 1\}$, and $\{d_3 = d_2 = 0, d_1 = 1\}$ of $\mathbb{RP}^2$ proves that both ideals are zero-dimensional for all $k \in \{1,\dots,11\}$ with real zero loci $V_{\mathbb{R}}(\mathcal{I}_{\mathrm{cyl}}(\mathcal{L}_k)) = \mathcal{A}_2(\mathcal{L}_k)$ and $V_{\mathbb{R}}(\mathcal{I}_{\mathrm{sph}}(\mathcal{L}_k)) = \mathcal{A}_{\ge 3}(\mathcal{L}_k)$.
+
+% ============================================================================
+\section{Grade-2 Necessity and Cartan Moving-Frame Curvature-Obstruction Proofs}
+\label{app:grade2_necessity}
+% ============================================================================
+
+This appendix completes the necessity proofs of Theorem~\ref{thm:grade2_32_complete} and Corollary~\ref{cor:monolithic_grade2} across arbitrary 1D twists $\psi(\xi)$, constant Family~5 angles $\psi_0$, and arbitrary three-dimensional spherical gauges $\psi(R,\Theta,\Phi)$.
+
+\subsection{Exclusion of mirror-normal-only axes \texorpdfstring{$\mathcal{A}_2^-(G)$}{A2-(G)} in Families 1--3 and Family 5}
+\label{app:grade2_mirror}
+
+Suppose $\pm\mathbf{d} \in \mathcal{A}_2^-(G)$ in Families~1--3 with any smooth 1D twist $\psi(\xi)$ (including constant $\psi_0 \in [0,2\pi)$ for monolithic Family~1). Because $I_1 = \tr\Ctilde(\xi)$ depends solely on $\xi \in \{X,R\}$ ($I'_1(\xi) \neq 0$) and is independent of $\nabla_{\mathbf{X}}\mathbf{F}$, testing $\hat{W}_h(\Ctilde,\ell\Gtilde) := h(I_1(\Ctilde))\hat{W}_0(\Ctilde,\ell\Gtilde)$ ($f(\xi) := h(I_1(\xi))$) gives $\mathbf{P}_h = 2h'(I_1)\hat{W}_0(\xi)\mathbf{F} + f(\xi)\mathbf{P}_0$ and $\mathbf{H}_h = f(\xi)\mathbf{H}_0$, where $\mathbf{F}^T\Divg_{\mathbf{X}}(2h'(I_1)\hat{W}_0(\xi)\mathbf{F})$ is purely normal/radial and curl-free. In $\curlg_{\mathbf{X}}\mathbf{q}_h$, the highest derivative $f'''(\xi)$ enters solely through $-\mathbf{F}^T\partial_\xi\Divg_{\mathbf{X}}\Divg_{\mathbf{X}}(f(\xi)\mathbf{H}_0)$ with coefficient $[0,\; (\mathbf{F}^T\mathbf{H}_{0,\cdot\xi\xi})_3,\; -(\mathbf{F}^T\mathbf{H}_{0,\cdot\xi\xi})_2]^T$ in $(\hat{\mathbf{E}}_\xi,\hat{\mathbf{E}}_2,\hat{\mathbf{E}}_3)$. Since $H_{0,i\xi\xi} = 2F_{iB}\Psi_{B\xi\xi}$ and the tangential block of $\mathbf{F}$ has non-zero determinant ($r/A$ in Families~1 and~3; $1/A$ in Family~2), vanishing for arbitrary smooth $h$ forces $\Psi_{2,\xi\xi}(\xi_0) = \Psi_{3,\xi\xi}(\xi_0) = 0$ algebraically at every $\xi_0$ without differentiating $\psi(\xi)$. Yet $\mathbf{M}_{\mathbf{d}} = -\mathbf{R}_{\mathbf{d}}(\pi) \in G$ leaves $G_{\alpha\xi\xi}$ ($\alpha \in \{2,3\}$) even across all nine mirror-bearing groups:
+\begin{enumerate}
+  \item In $\{C_s, C_{3h}, D_{3h}\}$ along $[0001]$, $\hat{W}_{D_{3h}}^{(1)} = (\tilde{C}_{11}-\tilde{C}_{22})\tilde{G}_{133} - 2\tilde{C}_{12}\tilde{G}_{233}$ yields $|(\tilde{\Psi}_{133},\tilde{\Psi}_{233})| = \frac{1}{2}|\lambda_{t,1}^2 - \lambda_{t,2}^2| > 0$ independently of $\psi(\xi_0)$ whenever tangential stretches are distinct;
+  \item In $\{C_{2v}, C_{4v}, C_{3v}, C_{6v}\}$ along basal mirror normals $\mathbf{e}_1$, $\hat{W}_{C_{\infty v}}^{(1)} = I_1(\tilde{G}_{311} + \tilde{G}_{322})$ yields $(\tilde{\Psi}_{211},\tilde{\Psi}_{311}) = (0, \frac{1}{2}I_1) \neq (0,0)$ for all deformations and all $\psi(\xi_0)$;
+  \item In $\{D_{2d}, T_d\}$ along $[1\bar{1}0]/\sqrt{2}$, $W_{T_d}$ in Eq.~\eqref{eq:W_Td} yields $(\tilde{\Psi}_{2,\xi\xi},\tilde{\Psi}_{3,\xi\xi}) = (\frac{1}{2}\tilde{C}_{23}^{\mathrm{rot}}(\xi_0), 0)$, which is non-zero for any given $\psi(\xi_0) \in [0,2\pi)$ upon steering the tangential principal axes via $(C,D,E,F)$.
+\end{enumerate}
+
+Similarly, in Family~5 under $\deg_{\Gtilde}\hat{W} \le 2$, any mirror-only axis $\pm\mathbf{d} \in \mathcal{A}_2^-(G)$ aligned with $\hat{\mathbf{E}}_Z$ acts as $+1$ on $\{R,\Theta\}$, leaving $\Gtilde\big|_{\zeta=0}$ even under $\mathbf{M}_{\mathbf{d}}$ so that $m=1$ invariants produce non-zero $q_{\langle\Theta\rangle}^{(1)} = B\alpha_1(\psi_0) R^{-2}$ in Eq.~\eqref{eq:fam5_grade2_scaling}: testing $I_1(\tilde{G}_{111}-2\tilde{G}_{122}-\tilde{G}_{221})$ for $\{C_s, C_{3h}, D_{3h}\}$, $I_1\tilde{G}_{333}$ for $\{C_{2v}, C_{4v}, C_{3v}, C_{6v}\}$, and $W_{T_d}$ for $\{D_{2d}, T_d\}$ expands $\alpha_1(\psi_0)$ as a polynomial in $(A,B)$ whose $A^3$ and $A^2$/$A^1$ coefficients---namely $6k^4\cos 3\psi_0$ and $14Bk^4\sin 3\psi_0$ for $D_{3h}$; $2k^4\cos\psi_0(3\cos^2\psi_0-4)$ and $\pm 6Bk^4$ at $\cos\psi_0=0$ for $C_{nv}$; and $5k^4\sin\psi_0\cos^2\psi_0$ paired with non-zero $A^2$/$A^1$ terms at $\psi_0\in\{0,\pi,\pm\pi/2\}$ for $T_d$---never vanish simultaneously for any $\psi_0 \in [0,2\pi)$ (rows~16--24 of Table~\ref{tab:counterexamples}).
+
+\subsection{Cartan moving-frame exclusion of 3D spherical gauges on \texorpdfstring{$S_4$}{S4} and \texorpdfstring{$C_3$}{C3} axes}
+\label{app:grade2_octupole}
+
+In spherical Family~4 ($A \neq 0$, $I'_1(R) \neq 0$), consider any $\pm\mathbf{d} \in \mathcal{A}_{\ge 3}(G_{\mathrm{Laue}})\setminus\mathcal{A}_{4,6}^+(G)$ with an arbitrary smooth 3D gauge $\psi(R,\Theta,\Phi)$ on an open set $U \subset (R_a,R_b)\times S^2$. Testing $\hat{W}_h = h(I_1(R))\hat{W}_0$ ($f(R) := h(I_1(R))$) gives $\mathbf{P}_h = 2h'(I_1)\hat{W}_0(R)\mathbf{F} + f(R)\mathbf{P}_0$ and $\mathbf{H}_h = f(R)\mathbf{H}_0$, where the $h'(I_1)$ term contributes a purely radial curl-free vector to $\mathbf{q}_h$:
+
+(i) \emph{Improper $S_4$ axes ($S_4 \subset D_{2d} \subset T_d$ along $[001]$):} Radial inversion oddness of $W_{T_d}$ in Eq.~\eqref{eq:W_Td} generates a spin-2 radial--tangential hyperstress whose $f'(R)$ coefficient in $\curlg_{\mathbf{X}}\mathbf{q}_h = \mathbf{0}$ yields $(\cos\Theta + \partial_\Phi\psi)\cos 2\psi - \sin\Theta\sin 2\psi\,\partial_\Theta\psi = 0$ and $(\cos\Theta + \partial_\Phi\psi)\sin 2\psi + \sin\Theta\cos 2\psi\,\partial_\Theta\psi = 0$, forcing $\partial_\Theta\psi = 0$ and $\partial_\Phi\psi = -\cos\Theta$ against the Gaussian curvature obstruction $\psi_{\Theta\Phi} - \psi_{\Phi\Theta} = \sin\Theta \neq 0$.
+
+(ii) \emph{Three-fold $C_3$ axes:} Three-fold symmetry eliminates all spin-1 and spin-2 harmonics while preserving the purely tangential, symmetric, traceless spin-3 octupole hyperstress $\mathbf{H}_0^{\mathrm{oct}} = a(R)\mathbf{M}(\psi(R,\Theta,\Phi))$ ($a(R) \neq 0$, indices in $\{\Theta,\Phi\}^3$) generated by the strictly $C_3$-invariant potentials $\hat{W}_{D_{3d}} = (\tilde{G}_{222}-2\tilde{G}_{211}-\tilde{G}_{112})\tilde{G}_{333}$ for $\{C_3,\allowbreak C_{3i},\allowbreak D_3,\allowbreak C_{3v},\allowbreak D_{3d}\}$, $\hat{W}_{D_{3h}} = I_1(\tilde{G}_{111}-2\tilde{G}_{122}-\tilde{G}_{221})$ for $\{C_3,\allowbreak D_3,\allowbreak C_{3h},\allowbreak D_{3h}\}$, and $\hat{W}_{O_h} = \tilde{G}_{111}^2+\tilde{G}_{222}^2+\tilde{G}_{333}^2$ along $\langle 111\rangle$ for $\{T,\allowbreak T_h,\allowbreak T_d,\allowbreak O,\allowbreak O_h\}$. Because $\mathbf{H}_0^{\mathrm{oct}}$ carries no radial index, $\Divg_{\mathbf{X}}\Divg_{\mathbf{X}}(f(R)\mathbf{H}_0^{\mathrm{oct}}) = f(R)a(R)\divg_{S^2}^2\mathbf{M}(\psi)$, so isolating the $f'(R)$ coefficient in $\curlg_{\mathbf{X}}\mathbf{q}_h = \mathbf{0}$ requires the second-order double surface divergence $\divg_{S^2}^2\mathbf{M}(\psi) = \mathbf{0}$ to vanish on each sphere $R = \text{const}$ of Gaussian curvature $K = R^{-2} > 0$.
+
+In the crystal-rotated orthonormal tangent frame $(\tilde{\mathbf{e}}_0,\tilde{\mathbf{e}}_1)$ on $S^2(R)$, the octupole components $M_{000} = -M_{011} = -M_{101} = -M_{110} = 1$ are constant, and the Levi-Civita connection $1$-form $\boldsymbol{\omega} = \omega_0\tilde{\boldsymbol{\theta}}^0 + \omega_1\tilde{\boldsymbol{\theta}}^1$ satisfies $[D_0,D_1] = -\omega_0 D_0 - \omega_1 D_1$. Direct expansion of $\frac{1}{3}\divg_{S^2}^2\mathbf{M} = \mathbf{0}$ alongside Gauss's curvature equation yields the first-order system
+\begin{equation}
+  \omega_{0,1} + \omega_{1,0} - 2\omega_0^2 + 2\omega_1^2 = 0, \qquad
+  \omega_{0,0} - \omega_{1,1} + 4\omega_0\omega_1 = 0, \qquad
+  \omega_{1,0} - \omega_{0,1} + \omega_0^2 + \omega_1^2 = K.
+  \label{eq:app_octupole_first}
+\end{equation}
+Solving Eq.~\eqref{eq:app_octupole_first} for $\omega_{0,1}, \omega_{1,0}$ and $\omega_{0,0} = s - 4\omega_0\omega_1$ ($s := \omega_{1,1}$) and applying the commutator $[D_0,D_1]$ to $(\omega_0,\omega_1)$ determines all directional derivatives of $s$:
+\begin{equation}
+  D_0 s = -K\omega_0 + \omega_0(\omega_0^2+\omega_1^2) - 4\omega_1 s, \qquad
+  D_1 s = -3K\omega_1 - 9\omega_0^2\omega_1 - \omega_1^3 + 8\omega_0 s.
+  \label{eq:app_octupole_prolong}
+\end{equation}
+Applying $[D_0,D_1]$ once more to $s$ produces the purely algebraic integrability constraint $\mathcal{I}_{\mathrm{oct}} := 6\tau^2 - 6K(\omega_0^2+\omega_1^2) - K^2 = 0$ ($\tau := s - 2\omega_0\omega_1$). Forming the first-order combinations
+\begin{align*}
+  \frac{-D_0\mathcal{I}_{\mathrm{oct}} - 12\omega_1\mathcal{I}_{\mathrm{oct}}}{18} &= K\Big[2\omega_0\tau + \omega_1\big(K+3\omega_0^2+3\omega_1^2\big)\Big] = 0, \\
+  \frac{D_1\mathcal{I}_{\mathrm{oct}} - 12\omega_0\mathcal{I}_{\mathrm{oct}}}{18} &= -K\Big[2\omega_1\tau - \omega_0\big(K+3\omega_0^2+3\omega_1^2\big)\Big] = 0
+\end{align*}
+eliminates $\tau$ to yield $K(\omega_0^2+\omega_1^2)(K+3\omega_0^2+3\omega_1^2) = 0$. Since $K = R^{-2} > 0$, this forces $\omega_0 = \omega_1 \equiv 0$, contradicting Gauss's equation $0 = K \neq 0$ on $U$ (standalone $\psi \equiv 0$ residuals are listed in rows~26--29 of Table~\ref{tab:counterexamples}).
+
+% ============================================================================
+\section{Variational Derivation of Incompressible Toupin Equations}
+\label{app:toupin}
+% ============================================================================
+
+Consider a smooth bounded reference domain $\mathcal{B}_0 \subset \mathbb{R}^3$ with piecewise-smooth boundary $\partial\mathcal{B}_0$ (unit outward normal $\mathbf{N}$) and constrained action functional
+\begin{equation}
+  \mathcal{I}[\boldsymbol{\chi}, p] = \int_{\mathcal{B}_0} \Big[W(\mathbf{F}, \nabla_{\mathbf{X}}\mathbf{F}) - p(\mathbf{X})\big(\det\mathbf{F} - 1\big)\Big]\,\mathrm{d}V_0.
+  \label{eq:app_action}
+\end{equation}
+Under a smooth variation $\delta\chi_i$, with $P_{iA} = \partial W/\partial F_{iA}$, symmetric hyperstress $H_{iAB} = H_{iBA} = \partial W/\partial F_{iA,B}$, and $\delta(\det\mathbf{F}) = (\det\mathbf{F})F^{-1}_{Ai}\delta\chi_{i,A}$, integrating by parts twice via Piola's identity $\partial_A[(\det\mathbf{F})F^{-1}_{Ai}] = 0$ and decomposing $\delta\chi_{i,B} = D_B\delta\chi_i + N_B D_N\delta\chi_i$ (where $D_B = (\delta_{BC} - N_B N_C)\partial_C$ and $D_N = N_C\partial_C$; \citealt{Toupin1962,Toupin1964,Mindlin1965}) yields at $\det\mathbf{F} = 1$:
+\begin{align}
+  \delta\mathcal{I} &= -\int_{\mathcal{B}_0} \left[\frac{\partial}{\partial X_A}\!\left(P_{iA} - \frac{\partial H_{iAB}}{\partial X_B}\right) - F^{-1}_{Ai}\frac{\partial p}{\partial X_A}\right]\delta\chi_i\,\mathrm{d}V_0 \nonumber\\
+  &\quad + \int_{\partial\mathcal{B}_0} \Big[t_{0,i}\,\delta\chi_i + m_{0,i}\,D_N\delta\chi_i\Big]\,\mathrm{d}A_0 + \oint_\Gamma [\![ H_{iAB} N_A \nu_B ]\!]\,\delta\chi_i\,\mathrm{d}S_0,
+  \label{eq:app_first_var}
+\end{align}
+where $\Gamma$ denotes any edge curves on $\partial\mathcal{B}_0$ with unit binormal $\boldsymbol{\nu}$, and the unconstrained surface traction $\mathbf{t}_0$ and normal hypertraction $\mathbf{m}_0$ are
+\begin{align}
+  t_{0,i} &= \left(P_{iA} - \frac{\partial H_{iAB}}{\partial X_B} - p\,F^{-1}_{Ai}\right)N_A - D_B\!\big(H_{iAB}N_A\big) + \big(D_C N_C\big)H_{iAB}N_A N_B, \label{eq:app_t0}\\
+  m_{0,i} &= H_{iAB} N_A N_B. \label{eq:app_m0}
+\end{align}
+
+In a strictly incompressible solid, $\delta\boldsymbol{\chi}$ and $D_N\delta\boldsymbol{\chi}$ are coupled on $\partial\mathcal{B}_0$ \citep{FriedGurtin2006}. Writing the deformed unit outward normal as $\mathbf{n} := \lambda_N\mathbf{F}^{-T}\mathbf{N}$ with $\lambda_N := |\mathbf{F}^{-T}\mathbf{N}|^{-1} > 0$ ($F^{-1}_{Ai}N_A = \lambda_N^{-1} n_i$), linearized incompressibility $F^{-1}_{Ai}\delta\chi_{i,A} = 0$ on $\partial\mathcal{B}_0$ enforces
+\begin{equation}
+  n_i\,D_N\delta\chi_i = -\lambda_N\,F^{-1}_{Bi}\,D_B\delta\chi_i.
+  \label{eq:app_bdry_incomp}
+\end{equation}
+Splitting $\mathbf{m}_0 = \mathbf{m}_0^\parallel + (\mathbf{m}_0\cdot\mathbf{n})\mathbf{n}$ with $\mathbf{m}_0^\parallel := (\mathbf{I} - \mathbf{n}\otimes\mathbf{n})\mathbf{m}_0$, substituting Eq.~\eqref{eq:app_bdry_incomp}, defining the singular boundary constraint reaction $\pi_S := \lambda_N(\mathbf{m}_0\cdot\mathbf{n}) = \lambda_N H_{jAB}N_A N_B n_j$, and integrating $-\pi_S F^{-1}_{Bi}D_B\delta\chi_i$ by parts over $\partial\mathcal{B}_0$ reduce the boundary work in Eq.~\eqref{eq:app_first_var} to independent variations:
+\begin{equation}
+  \delta\mathcal{I}_{\partial\mathcal{B}_0} = \int_{\partial\mathcal{B}_0} \Big[\tilde{t}_{0,i}\,\delta\chi_i + m_{0,i}^\parallel\,D_N\delta\chi_i\Big]\,\mathrm{d}A_0 + \oint_\Gamma \big[\!\big[ \big(H_{iAB}N_A - \pi_S F^{-1}_{Bi}\big)\nu_B \big]\!\big]\,\delta\chi_i\,\mathrm{d}S_0,
+  \label{eq:app_bdry_red}
+\end{equation}
+where the modified effective surface traction $\tilde{\mathbf{t}}_0$ and independent tangential hypertraction $\mathbf{m}_0^\parallel$ are given by
+\begin{align}
+  \tilde{t}_{0,i} &= t_{0,i} + D_B\!\big(\pi_S F^{-1}_{Bi}\big) - \big(D_C N_C\big)\pi_S F^{-1}_{Bi}N_B \nonumber\\
+  &= \left(P_{iA} - \frac{\partial H_{iAB}}{\partial X_B} - p\,F^{-1}_{Ai}\right)N_A - D_B\!\big(H_{iAB}N_A - \pi_S F^{-1}_{Bi}\big) + \big(D_C N_C\big)m_{0,i}^\parallel, \label{eq:app_t0_mod}\\
+  m_{0,i}^\parallel &= \big(\delta_{ij} - n_i n_j\big)H_{jAB}N_A N_B. \label{eq:app_m0_tan}
+\end{align}
+Interior stationarity across divergence-free variations $\delta\boldsymbol{\chi} \in C_c^\infty(\mathcal{B}_0;\mathbb{R}^3)$ yields Eq.~\eqref{eq:toupin_compat}, while Eqs.~\eqref{eq:app_t0_mod}--\eqref{eq:app_m0_tan} specify the boundary loads sustaining $\boldsymbol{\chi}$ without body forces.
+
+% ============================================================================
+\section{Exact Evaluation Parameters and Crystal Frames for Table~\ref{tab:counterexamples}}
+\label{app:table4_params}
+% ============================================================================
+
+Every vector in Table~\ref{tab:counterexamples} is evaluated directly from the listed polynomial invariant $\hat{W}$ without Reynolds re-projection at the canonical unimodular deformation parameters, rational reference points $\mathbf{X}_0$, orthonormal reporting bases, and baseline proper orthogonal crystal rotations $\mathbf{Q}_{\mathbf{d}} \in \SO$ specified below:
+\begin{enumerate}
+  \item \emph{Curvilinear and gauge-field grade-1 branches (rows~1--10):} Row~1 (Family~0) uses $\mathbf{F} = \operatorname{diag}(4, \frac{1}{2}, \frac{1}{2})$ and $\mathbf{Q}(\mathbf{X}) = \mathbf{R}_{\mathbf{e}_1}(X_1 X_2 + X_3^2)$ in global Cartesian coordinates at $\mathbf{X}_0 = (0, 1, 0)$ ($\mathbf{x}_0 = (0, \frac{1}{2}, 0)$). Rows~2--4 (Family~1) use $(A,B,C,D,E,F) = (1, 3, 2, 1, 1, 1)$ in orthonormal cylindrical components $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_z)$ at $r = 2$ ($\theta = z = 0$, $\psi \equiv 0$). Rows~5--6 (Family~3) use $(A,B,C,D,E,F) = (1, 3, 2, 1, 1, 1)$ in $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_z)$ at $r = 2$ ($R = 1$, $\theta = z = 0$, $\psi \equiv 0$). Rows~7--8 (Family~4) use $r = (R^3 + 7)^{1/3}$ in orthonormal spherical components $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\vartheta, \hat{\mathbf{e}}_\phi)$ at $r = 2$ ($R = 1$, $\cos\vartheta = 4/5$, $\sin\vartheta = 3/5$, $\phi = 0$, $\psi \equiv 0$). Rows~9--10 (Family~5) use $(k,A,B,C) = (2, 3, \frac{1}{2}, \frac{1}{2})$ in $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_z)$ at $r = 2$ ($\psi_0 = 0$). In the local material triad $(\hat{\mathbf{E}}_1,\hat{\mathbf{E}}_2,\hat{\mathbf{E}}_3)$---namely $(\hat{\mathbf{E}}_X,\hat{\mathbf{E}}_Y,\hat{\mathbf{E}}_Z)$ for Family~1, $(\hat{\mathbf{E}}_R,\hat{\mathbf{E}}_\Theta,\hat{\mathbf{E}}_Z)$ for Families~3 and~5, and $(\hat{\mathbf{E}}_R,\hat{\mathbf{E}}_\Theta,\hat{\mathbf{E}}_\Phi)$ for Family~4---the baseline crystal matrix $\mathbf{Q}_{\mathbf{d}}$ is $\mathbf{I}$ for $\mathbf{e}_1$/$\langle 100\rangle$, $\mathbf{R}_{\mathbf{e}_3}(-\pi/4)$ (mapping $[110]/\sqrt{2}\mapsto\hat{\mathbf{E}}_1$, $[\bar{1}10]/\sqrt{2}\mapsto\hat{\mathbf{E}}_2$) for $\langle 110\rangle$ and basal $[110]$, cyclic $\mathbf{P}_{31} := [\mathbf{e}_2\;\mathbf{e}_3\;\mathbf{e}_1]$ (mapping $\mathbf{e}_3\mapsto\hat{\mathbf{E}}_R$, $\mathbf{e}_1\mapsto\hat{\mathbf{E}}_\Theta$, $\mathbf{e}_2\mapsto\hat{\mathbf{E}}_Z$) for $[0001]$-radial in Family~3, and $\mathbf{P}_{31}^T\mathbf{R}_{\mathbf{e}_3}(-\phi_0)$ (mapping $\cos\phi_0\,\mathbf{e}_1+\sin\phi_0\,\mathbf{e}_2 \mapsto \hat{\mathbf{E}}_Z$ and $\mathbf{e}_3\mapsto\hat{\mathbf{E}}_\Theta$, with $\sin\phi_0 = +4/5$ at $\cos\phi_0 = 3/5$) in Family~5.
+  \item \emph{Monolithic Cartesian single-crystal branches ($\mathbf{Q}(\mathbf{X}) \equiv \mathbf{I}$, rows~11--15):} Reported in global Cartesian coordinates for $O_h$ ($\mathcal{L}_1$--$\mathcal{L}_5,\mathcal{L}_{10},\mathcal{L}_{11} \subseteq O_h$) and $D_{6h}$ ($\mathcal{L}_1$--$\mathcal{L}_3,\mathcal{L}_6$--$\mathcal{L}_9 \subseteq D_{6h}$). At $\mathbf{X}_0 = (3/5, 4/5, 0)$ ($R = 1$), Family~2 ($x = \frac{1}{2}R^2, y = \Theta, z = Z$), inflated Family~3 ($r = \sqrt{R^2+3}, \theta = \Theta, z = Z$), unstretched pure-torsion Family~3 ($r = R, \theta = \Theta + Z, z = Z$), and Family~5 ($r = R, \theta = \ln R + \Theta, z = Z$) yield rows~11--13 and~15, while Family~4 ($r = (R^3+7)^{1/3}$) at $\mathbf{X}_0 = (9/25, 12/25, 4/5)$ yields row~14; complementary monolithic residuals for the remaining subgroup chains are $[0, 0, 1976832/15625]^T$ ($D_{6h}$, $\RePt(\eta_2^3)$ in Family~2), $[0, 0, 88641/1250]^T$ ($O_h$, $J_2$ in inflated Family~3), $[3189312/15625,\allowbreak -47690181/250000,\allowbreak 28255311/1250000]^T$ ($O_h$, $J_2$ in Family~4), and $[0, 0, -1060776/625]^T$ ($D_{6h}$, $\RePt(\eta_2^3)$ in Family~5).
+  \item \emph{Grade-2 branches (rows~16--29):} Reported in global Cartesian coordinates with $\ell = 1$. Rows~16--18 (monolithic Cartesian Family~1) use $r = \sqrt{2X_1+2}$, $\theta = 2X_2 + X_3$, $z = X_2 + X_3$ at $\mathbf{X}_0 = (1, 0, 0)$ with constant $\mathbf{Q}(\mathbf{X}) \equiv \mathbf{Q}_{\mathbf{d}}$ ($\mathbf{Q}_{\mathbf{d}} = \mathbf{P}_{31}$ for $[0001]$, $\mathbf{I}$ for $\mathbf{e}_1$ with $\hat{W}_{C_{\infty v}} = \tilde{C}_{13}(\tilde{G}_{111}+\tilde{G}_{122}) + \tilde{C}_{23}(\tilde{G}_{211}+\tilde{G}_{222})$, and $\mathbf{R}_{\mathbf{e}_3}(+\pi/4)$ mapping $[1\bar{1}0]/\sqrt{2}\mapsto\hat{\mathbf{E}}_X$ for $[1\bar{1}0]$). Rows~19--21 (Family~3) use $r = \sqrt{2R^2+2}$, $\theta = 2\Theta + Z$, $z = \frac{1}{2}\Theta + \frac{1}{2}Z$ at $\mathbf{X}_0 = (1, 0, 0)$ ($\psi \equiv 0$, $\mathbf{Q}(\mathbf{X}) = [\hat{\mathbf{E}}_R\;\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_Z]\mathbf{Q}_{\mathbf{d}}$ with the same $\mathbf{Q}_{\mathbf{d}}$). Rows~22--25 (Family~5) use $(k,A,B,C) = (1,1,1,1)$ at $\mathbf{X}_0 = (1,0,0)$ ($\psi_0 = 0$, $\mathbf{Q}_{\mathbf{d}} = \mathbf{I}$ for $[0001]$ and $|\Gtilde|^4$, $\mathbf{P}_{31}^T$ mapping $\mathbf{e}_1\mapsto\hat{\mathbf{E}}_Z$ for $\mathbf{e}_1$, and $[\frac{\mathbf{e}_1+\mathbf{e}_2}{\sqrt{2}}\;\mathbf{e}_3\;\frac{\mathbf{e}_1-\mathbf{e}_2}{\sqrt{2}}]^T$ mapping $[1\bar{1}0]/\sqrt{2}\mapsto\hat{\mathbf{E}}_Z$, $[110]/\sqrt{2}\mapsto\hat{\mathbf{E}}_R$ for $[1\bar{1}0]$). Rows~26--29 (Family~4) use $r = (R^3 + 7)^{1/3}$ at $\mathbf{X}_0 = (9/25, 12/25, 4/5)$ ($\psi \equiv 0$) in $\mathbf{Q}_{\mathrm{sph}}(\Theta,\Phi) = [\hat{\mathbf{E}}_\Theta\;\hat{\mathbf{E}}_\Phi\;\hat{\mathbf{E}}_R]$ for $[001]$/$[0001]$ and $\mathbf{Q}_{\mathrm{sph}}(\Theta,\Phi)\mathbf{Q}_{111}^T$ (mapping $[1\bar{1}0]/\sqrt{2}\mapsto\hat{\mathbf{E}}_\Theta$, $[11\bar{2}]/\sqrt{6}\mapsto\hat{\mathbf{E}}_\Phi$, $[111]/\sqrt{3}\mapsto\hat{\mathbf{E}}_R$) for cubic $\langle 111\rangle$.
+\end{enumerate}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

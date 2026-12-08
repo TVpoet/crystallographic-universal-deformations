@@ -1,0 +1,33 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Scratch & internal local state files
+scratch_drafts/
+AGENTS.md
+RESEARCH_LOG.md
+
+# LaTeX build intermediates & submission zip bundles
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.blg
+manuscript/*.spl
+manuscript/*.toc
+manuscript/*.lof
+manuscript/*.lot
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.zip
+manuscript/highlights.txt
+manuscript/main_JMPS.pdf
+manuscript/main_arXiv.pdf
+
+# OS files
+.DS_Store
+Thumbs.db

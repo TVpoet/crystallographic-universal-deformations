@@ -1,0 +1,21 @@
+{
+  "title": "Universal Deformations and Inhomogeneous Microstructures Across the 32 Crystallographic Point Groups Within Ericksen's Families",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Complete analytical classification, SymPy projective Groebner basis proofs, 29 exact counterexamples, 114 independent 115-175-digit mpmath verifications, volume-preserving finite-strain BVP solvers, and 37-page manuscript on universal deformations across all 32 crystallographic point groups in grade-1 hyperelasticity, grade-1 Cauchy elasticity, and Toupin-Mindlin grade-2 strain-gradient hyperelasticity.",
+  "creators": [
+    {
+      "name": "Liu, Jinchang",
+      "affiliation": "School of Aeronautic Science and Engineering, Beihang University"
+    }
+  ],
+  "keywords": [
+    "Nonlinear elasticity",
+    "Universal deformations",
+    "Crystallographic point groups",
+    "Inhomogeneous microstructures",
+    "Strain-gradient chirality",
+    "Cauchy elasticity"
+  ],
+  "license": "cc-by-4.0"
+}

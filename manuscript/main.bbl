@@ -1,0 +1,451 @@
+\begin{thebibliography}{59}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Book
+\bibitem[{Artin(1942)}]{Artin1942}
+\bibinfo{author}{Artin, E.}, \bibinfo{year}{1942}.
+\newblock \bibinfo{title}{Galois Theory}. volume~\bibinfo{volume}{2} of
+  \textit{\bibinfo{series}{Notre Dame Mathematical Lectures}}.
+\newblock \bibinfo{publisher}{University of Notre Dame Press},
+  \bibinfo{address}{Notre Dame, IN}.
+%Type = Article
+\bibitem[{Auffray et~al.(2015)Auffray, Dirrenberger and Rosi}]{Auffray2015}
+\bibinfo{author}{Auffray, N.}, \bibinfo{author}{Dirrenberger, J.},
+  \bibinfo{author}{Rosi, G.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{A complete description of bi-dimensional anisotropic
+  strain-gradient elasticity}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{69--70}, \bibinfo{pages}{195--206}.
+%Type = Article
+\bibitem[{Auffray et~al.(2019)Auffray, He and Le~Quang}]{AuffrayHeLeQuang2019}
+\bibinfo{author}{Auffray, N.}, \bibinfo{author}{He, Q.C.},
+  \bibinfo{author}{Le~Quang, H.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Complete symmetry classification and compact matrix
+  representations for {3D} strain gradient elasticity}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{159}, \bibinfo{pages}{197--210}.
+%Type = Article
+\bibitem[{Auffray et~al.(2014)Auffray, Kolev and
+  Petitot}]{AuffrayKolevPetitot2014}
+\bibinfo{author}{Auffray, N.}, \bibinfo{author}{Kolev, B.},
+  \bibinfo{author}{Petitot, M.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{On anisotropic polynomial relations for the
+  elasticity tensor}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{115},
+  \bibinfo{pages}{77--103}.
+%Type = Article
+\bibitem[{Beatty(1987)}]{Beatty1987}
+\bibinfo{author}{Beatty, M.F.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{Topics in finite elasticity: {H}yperelasticity of
+  rubber, elastomers, and biological tissues---with examples}.
+\newblock \bibinfo{journal}{Applied Mechanics Reviews} \bibinfo{volume}{40},
+  \bibinfo{pages}{1699--1734}.
+%Type = Book
+\bibitem[{Benson(1993)}]{Benson1993}
+\bibinfo{author}{Benson, D.J.}, \bibinfo{year}{1993}.
+\newblock \bibinfo{title}{Polynomial Invariants of Finite Groups}. volume
+  \bibinfo{volume}{190} of \textit{\bibinfo{series}{London Mathematical Society
+  Lecture Note Series}}.
+\newblock \bibinfo{publisher}{Cambridge University Press},
+  \bibinfo{address}{Cambridge}.
+%Type = Book
+\bibitem[{Boehler(1987)}]{Boehler1987}
+\bibinfo{editor}{Boehler, J.P.} (Ed.), \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{Applications of Tensor Functions in Solid Mechanics}.
+  volume \bibinfo{volume}{292} of \textit{\bibinfo{series}{CISM Courses and
+  Lectures}}.
+\newblock \bibinfo{publisher}{Springer}, \bibinfo{address}{Vienna}.
+%Type = Article
+\bibitem[{Bouligand(1972)}]{Bouligand1972}
+\bibinfo{author}{Bouligand, Y.}, \bibinfo{year}{1972}.
+\newblock \bibinfo{title}{Twisted fibrous arrangements in biological materials
+  and cholesteric mesophases}.
+\newblock \bibinfo{journal}{Tissue and Cell} \bibinfo{volume}{4},
+  \bibinfo{pages}{189--217}.
+%Type = Article
+\bibitem[{Carroll(1988)}]{Carroll1988}
+\bibinfo{author}{Carroll, M.M.}, \bibinfo{year}{1988}.
+\newblock \bibinfo{title}{Finite strain solutions in compressible isotropic
+  elasticity}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{20},
+  \bibinfo{pages}{65--92}.
+%Type = Article
+\bibitem[{Chadwick et~al.(2001)Chadwick, Vianello and
+  Cowin}]{ChadwickVianelloCowin2001}
+\bibinfo{author}{Chadwick, P.}, \bibinfo{author}{Vianello, M.},
+  \bibinfo{author}{Cowin, S.C.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{A new proof that the number of linear elastic
+  symmetries is eight}.
+\newblock \bibinfo{journal}{Journal of the Mechanics and Physics of Solids}
+  \bibinfo{volume}{49}, \bibinfo{pages}{2471--2492}.
+%Type = Article
+\bibitem[{dell'Isola et~al.(2009)dell'Isola, Sciarra and
+  Vidoli}]{DellIsolaSciarraVidoli2009}
+\bibinfo{author}{dell'Isola, F.}, \bibinfo{author}{Sciarra, G.},
+  \bibinfo{author}{Vidoli, S.}, \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{Generalized {H}ooke's law for isotropic second
+  gradient materials}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society A}
+  \bibinfo{volume}{465}, \bibinfo{pages}{2177--2196}.
+%Type = Article
+\bibitem[{Destrade et~al.(2010)Destrade, Gilchrist and
+  Murphy}]{DestradeGilchristMurphy2010}
+\bibinfo{author}{Destrade, M.}, \bibinfo{author}{Gilchrist, M.D.},
+  \bibinfo{author}{Murphy, J.G.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Onset of nonlinearity in the elastic bending of
+  blocks}.
+\newblock \bibinfo{journal}{ASME Journal of Applied Mechanics}
+  \bibinfo{volume}{77}, \bibinfo{pages}{061015}.
+%Type = Book
+\bibitem[{Epstein and El{\.z}anowski(2007)}]{EpsteinElzanowski2007}
+\bibinfo{author}{Epstein, M.}, \bibinfo{author}{El{\.z}anowski, M.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Material Inhomogeneities and their Evolution: {A}
+  Geometric Approach}.
+\newblock \bibinfo{publisher}{Springer}, \bibinfo{address}{Berlin}.
+%Type = Article
+\bibitem[{Ericksen(1954)}]{Ericksen1954}
+\bibinfo{author}{Ericksen, J.L.}, \bibinfo{year}{1954}.
+\newblock \bibinfo{title}{Deformations possible in every isotropic,
+  incompressible, perfectly elastic body}.
+\newblock \bibinfo{journal}{Zeitschrift f{\"u}r angewandte Mathematik und
+  Physik (ZAMP)} \bibinfo{volume}{5}, \bibinfo{pages}{466--489}.
+%Type = Article
+\bibitem[{Ericksen(1955)}]{Ericksen1955}
+\bibinfo{author}{Ericksen, J.L.}, \bibinfo{year}{1955}.
+\newblock \bibinfo{title}{Deformations possible in every compressible,
+  isotropic, perfectly elastic body}.
+\newblock \bibinfo{journal}{Journal of Mathematics and Physics}
+  \bibinfo{volume}{34}, \bibinfo{pages}{126--128}.
+%Type = Article
+\bibitem[{Forte and Vianello(1996)}]{ForteVianello1996}
+\bibinfo{author}{Forte, S.}, \bibinfo{author}{Vianello, M.},
+  \bibinfo{year}{1996}.
+\newblock \bibinfo{title}{Symmetry classes for elasticity tensors}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{43},
+  \bibinfo{pages}{81--108}.
+%Type = Article
+\bibitem[{Frenzel et~al.(2017)Frenzel, Kadic and Wegener}]{Frenzel2017}
+\bibinfo{author}{Frenzel, T.}, \bibinfo{author}{Kadic, M.},
+  \bibinfo{author}{Wegener, M.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Three-dimensional mechanical metamaterials with a
+  twist}.
+\newblock \bibinfo{journal}{Science} \bibinfo{volume}{358},
+  \bibinfo{pages}{1072--1074}.
+%Type = Article
+\bibitem[{Fried and Gurtin(2006)}]{FriedGurtin2006}
+\bibinfo{author}{Fried, E.}, \bibinfo{author}{Gurtin, M.E.},
+  \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Tractions, balances, and boundary conditions for
+  non-simple materials with application to liquid flow at small-length scales}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{182}, \bibinfo{pages}{513--554}.
+%Type = Article
+\bibitem[{Goodbrake et~al.(2020)Goodbrake, Yavari and
+  Goriely}]{GoodbrakeYavariGoriely2020}
+\bibinfo{author}{Goodbrake, C.}, \bibinfo{author}{Yavari, A.},
+  \bibinfo{author}{Goriely, A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The anelastic {E}ricksen problem: universal
+  deformations and universal eigenstrains in incompressible nonlinear
+  anelasticity}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{142},
+  \bibinfo{pages}{291--381}.
+%Type = Book
+\bibitem[{Goriely(2017)}]{Goriely2017}
+\bibinfo{author}{Goriely, A.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{The Mathematics and Mechanics of Biological Growth}.
+\newblock \bibinfo{publisher}{Springer}, \bibinfo{address}{New York}.
+%Type = Article
+\bibitem[{Haughton and Ogden(1978)}]{HaughtonOgden1978}
+\bibinfo{author}{Haughton, D.M.}, \bibinfo{author}{Ogden, R.W.},
+  \bibinfo{year}{1978}.
+\newblock \bibinfo{title}{On the incremental equations in non-linear
+  elasticity---{II}. {B}ifurcation of pressurized spherical shells}.
+\newblock \bibinfo{journal}{Journal of the Mechanics and Physics of Solids}
+  \bibinfo{volume}{26}, \bibinfo{pages}{111--138}.
+%Type = Article
+\bibitem[{Hauss{\"u}hl and Preu(1978)}]{HaussuhlPreu1978}
+\bibinfo{author}{Hauss{\"u}hl, S.}, \bibinfo{author}{Preu, P.},
+  \bibinfo{year}{1978}.
+\newblock \bibinfo{title}{Determination of third-order elastic constants from
+  stress-shifted resonance frequencies, observed by diffraction of light.
+  {E}xamples: aluminium alums of {K}, {NH}$_4$, {Cs} and {CH}$_3${NH}$_3$}.
+\newblock \bibinfo{journal}{Acta Crystallographica Section A}
+  \bibinfo{volume}{34}, \bibinfo{pages}{442--446}.
+%Type = Article
+\bibitem[{Holzapfel et~al.(2000)Holzapfel, Gasser and
+  Ogden}]{HolzapfelGasserOgden2000}
+\bibinfo{author}{Holzapfel, G.A.}, \bibinfo{author}{Gasser, T.C.},
+  \bibinfo{author}{Ogden, R.W.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{A new constitutive framework for arterial wall
+  mechanics and a comparative study of material models}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{61},
+  \bibinfo{pages}{1--48}.
+%Type = Article
+\bibitem[{Klingbeil and Shield(1966)}]{KlingbeilShield1966}
+\bibinfo{author}{Klingbeil, W.W.}, \bibinfo{author}{Shield, R.T.},
+  \bibinfo{year}{1966}.
+\newblock \bibinfo{title}{On a class of solutions in plane finite elasticity}.
+\newblock \bibinfo{journal}{Zeitschrift f{\"u}r angewandte Mathematik und
+  Physik (ZAMP)} \bibinfo{volume}{17}, \bibinfo{pages}{489--511}.
+%Type = Article
+\bibitem[{Lakes and Benedict(1982)}]{Lakes1982}
+\bibinfo{author}{Lakes, R.S.}, \bibinfo{author}{Benedict, R.L.},
+  \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{Noncentrosymmetry in micropolar elasticity}.
+\newblock \bibinfo{journal}{International Journal of Engineering Science}
+  \bibinfo{volume}{20}, \bibinfo{pages}{1161--1167}.
+%Type = Article
+\bibitem[{Marris(1982)}]{Marris1982}
+\bibinfo{author}{Marris, A.W.}, \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{Two new theorems on {E}ricksen's problem}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{79}, \bibinfo{pages}{131--173}.
+%Type = Article
+\bibitem[{Marris and Shiau(1970)}]{MarrisShiau1970}
+\bibinfo{author}{Marris, A.W.}, \bibinfo{author}{Shiau, J.F.},
+  \bibinfo{year}{1970}.
+\newblock \bibinfo{title}{Universal deformations in isotropic incompressible
+  hyperelastic materials when the deformation tensor has equal proper values}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{36}, \bibinfo{pages}{135--160}.
+%Type = Article
+\bibitem[{Merodio and Ogden(2005)}]{MerodioOgden2005}
+\bibinfo{author}{Merodio, J.}, \bibinfo{author}{Ogden, R.W.},
+  \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Mechanical response of fiber-reinforced
+  incompressible non-linearly elastic solids}.
+\newblock \bibinfo{journal}{International Journal of Non-Linear Mechanics}
+  \bibinfo{volume}{40}, \bibinfo{pages}{213--227}.
+%Type = Article
+\bibitem[{Mindlin(1964)}]{Mindlin1964}
+\bibinfo{author}{Mindlin, R.D.}, \bibinfo{year}{1964}.
+\newblock \bibinfo{title}{Micro-structure in linear elasticity}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{16}, \bibinfo{pages}{51--78}.
+%Type = Article
+\bibitem[{Mindlin(1965)}]{Mindlin1965}
+\bibinfo{author}{Mindlin, R.D.}, \bibinfo{year}{1965}.
+\newblock \bibinfo{title}{Second gradient of strain and surface-tension in
+  linear elasticity}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{1}, \bibinfo{pages}{417--438}.
+%Type = Article
+\bibitem[{Mindlin and Eshel(1968)}]{MindlinEshel1968}
+\bibinfo{author}{Mindlin, R.D.}, \bibinfo{author}{Eshel, N.N.},
+  \bibinfo{year}{1968}.
+\newblock \bibinfo{title}{On first strain-gradient theories in linear
+  elasticity}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{4}, \bibinfo{pages}{109--124}.
+%Type = Article
+\bibitem[{Motaghian(2025)}]{Motaghian2025}
+\bibinfo{author}{Motaghian, S.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{A note on the universal deformations of
+  incompressible isotropic bodies}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{157},
+  \bibinfo{pages}{51}.
+%Type = Article
+\bibitem[{Motaghian and Yavari(2026)}]{MotaghianYavari2025}
+\bibinfo{author}{Motaghian, S.}, \bibinfo{author}{Yavari, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{On universal deformations and material preferred
+  directions in anisotropic {C}auchy elasticity}.
+\newblock \bibinfo{journal}{Mathematics and Mechanics of Solids} ,
+  \bibinfo{pages}{10812865261420191}\DOIprefix\doi{10.1177/10812865261420191}.
+%Type = Article
+\bibitem[{Naimon(1971)}]{Naimon1971}
+\bibinfo{author}{Naimon, E.R.}, \bibinfo{year}{1971}.
+\newblock \bibinfo{title}{Third-order elastic constants of magnesium. {I}.
+  {E}xperimental}.
+\newblock \bibinfo{journal}{Physical Review B} \bibinfo{volume}{4},
+  \bibinfo{pages}{4291--4296}.
+%Type = Book
+\bibitem[{Ogden(1997)}]{Ogden1997}
+\bibinfo{author}{Ogden, R.W.}, \bibinfo{year}{1997}.
+\newblock \bibinfo{title}{Non-Linear Elastic Deformations}.
+\newblock \bibinfo{publisher}{Dover Publications}, \bibinfo{address}{Mineola,
+  NY}.
+%Type = Article
+\bibitem[{Olive et~al.(2017)Olive, Kolev and Auffray}]{OliveKolevAuffray2017}
+\bibinfo{author}{Olive, M.}, \bibinfo{author}{Kolev, B.},
+  \bibinfo{author}{Auffray, N.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{A minimal integrity basis for the elasticity tensor}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{226}, \bibinfo{pages}{1--31}.
+%Type = Article
+\bibitem[{Papanicolopulos(2011)}]{Papanicolopulos2011}
+\bibinfo{author}{Papanicolopulos, S.A.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Chirality in isotropic linear gradient elasticity}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{48}, \bibinfo{pages}{745--752}.
+%Type = Article
+\bibitem[{Poynting(1909)}]{Poynting1909}
+\bibinfo{author}{Poynting, J.H.}, \bibinfo{year}{1909}.
+\newblock \bibinfo{title}{On pressure perpendicular to the shear planes in
+  finite pure shears, and on the lengthening of loaded wires when twisted}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society of London. Series
+  A} \bibinfo{volume}{82}, \bibinfo{pages}{546--559}.
+%Type = Article
+\bibitem[{Rivlin(1948)}]{Rivlin1948}
+\bibinfo{author}{Rivlin, R.S.}, \bibinfo{year}{1948}.
+\newblock \bibinfo{title}{Large elastic deformations of isotropic materials.
+  {IV}. {F}urther developments of the general theory}.
+\newblock \bibinfo{journal}{Philosophical Transactions of the Royal Society of
+  London. Series A} \bibinfo{volume}{241}, \bibinfo{pages}{379--397}.
+%Type = Incollection
+\bibitem[{Saccomandi(2001)}]{Saccomandi2001}
+\bibinfo{author}{Saccomandi, G.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Universal solutions and relations in finite
+  elasticity}, in: \bibinfo{editor}{Fu, Y.B.}, \bibinfo{editor}{Ogden, R.W.}
+  (Eds.), \bibinfo{booktitle}{Nonlinear Elasticity: Theory and Applications}.
+  \bibinfo{publisher}{Cambridge University Press},
+  \bibinfo{address}{Cambridge}, pp. \bibinfo{pages}{97--134}.
+%Type = Article
+\bibitem[{Sfyris and Yavari(2026)}]{SfyrisYavari2026}
+\bibinfo{author}{Sfyris, D.}, \bibinfo{author}{Yavari, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Universal displacements in linear strain-gradient
+  elasticity}.
+\newblock \bibinfo{journal}{Mathematics and Mechanics of Solids} ,
+  \bibinfo{pages}{10812865261457357}\DOIprefix\doi{10.1177/10812865261457357}.
+%Type = Article
+\bibitem[{Singh and Pipkin(1965)}]{SinghPipkin1965}
+\bibinfo{author}{Singh, M.}, \bibinfo{author}{Pipkin, A.C.},
+  \bibinfo{year}{1965}.
+\newblock \bibinfo{title}{Note on {E}ricksen's problem}.
+\newblock \bibinfo{journal}{Zeitschrift f{\"u}r angewandte Mathematik und
+  Physik (ZAMP)} \bibinfo{volume}{16}, \bibinfo{pages}{706--709}.
+%Type = Article
+\bibitem[{Smith and Rivlin(1958)}]{SmithRivlin1958}
+\bibinfo{author}{Smith, G.F.}, \bibinfo{author}{Rivlin, R.S.},
+  \bibinfo{year}{1958}.
+\newblock \bibinfo{title}{The strain-energy function for anisotropic elastic
+  materials}.
+\newblock \bibinfo{journal}{Transactions of the American Mathematical Society}
+  \bibinfo{volume}{88}, \bibinfo{pages}{175--193}.
+%Type = Incollection
+\bibitem[{Spencer(1971)}]{Spencer1971}
+\bibinfo{author}{Spencer, A.J.M.}, \bibinfo{year}{1971}.
+\newblock \bibinfo{title}{Theory of invariants}, in: \bibinfo{editor}{Eringen,
+  A.C.} (Ed.), \bibinfo{booktitle}{Continuum Physics}.
+  \bibinfo{publisher}{Academic Press}, \bibinfo{address}{New York}.
+  volume~\bibinfo{volume}{1}, pp. \bibinfo{pages}{239--353}.
+%Type = Book
+\bibitem[{Spencer(1984)}]{Spencer1984}
+\bibinfo{editor}{Spencer, A.J.M.} (Ed.), \bibinfo{year}{1984}.
+\newblock \bibinfo{title}{Continuum Theory of the Mechanics of Fibre-Reinforced
+  Composites}. volume \bibinfo{volume}{282} of \textit{\bibinfo{series}{CISM
+  Courses and Lectures}}.
+\newblock \bibinfo{publisher}{Springer}, \bibinfo{address}{Vienna}.
+%Type = Article
+\bibitem[{Toupin(1962)}]{Toupin1962}
+\bibinfo{author}{Toupin, R.A.}, \bibinfo{year}{1962}.
+\newblock \bibinfo{title}{Elastic materials with couple-stresses}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{11}, \bibinfo{pages}{385--414}.
+%Type = Article
+\bibitem[{Toupin(1964)}]{Toupin1964}
+\bibinfo{author}{Toupin, R.A.}, \bibinfo{year}{1964}.
+\newblock \bibinfo{title}{Theories of elasticity with couple-stress}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{17}, \bibinfo{pages}{85--112}.
+%Type = Article
+\bibitem[{Toupin(1965)}]{Toupin1965}
+\bibinfo{author}{Toupin, R.A.}, \bibinfo{year}{1965}.
+\newblock \bibinfo{title}{Saint-{V}enant's principle}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{18}, \bibinfo{pages}{83--96}.
+%Type = Book
+\bibitem[{Truesdell and Noll(2004)}]{TruesdellNoll2004}
+\bibinfo{author}{Truesdell, C.}, \bibinfo{author}{Noll, W.},
+  \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{The Non-Linear Field Theories of Mechanics}.
+\newblock \bibinfo{edition}{3rd} ed., \bibinfo{publisher}{Springer},
+  \bibinfo{address}{Berlin}.
+%Type = Book
+\bibitem[{Warner and Terentjev(2003)}]{WarnerTerentjev2003}
+\bibinfo{author}{Warner, M.}, \bibinfo{author}{Terentjev, E.M.},
+  \bibinfo{year}{2003}.
+\newblock \bibinfo{title}{Liquid Crystal Elastomers}.
+\newblock \bibinfo{publisher}{Oxford University Press},
+  \bibinfo{address}{Oxford}.
+%Type = Article
+\bibitem[{Yavari(2021)}]{Yavari2021Iso}
+\bibinfo{author}{Yavari, A.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Universal deformations in inhomogeneous isotropic
+  nonlinear elastic solids}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society A}
+  \bibinfo{volume}{477}, \bibinfo{pages}{20210547}.
+%Type = Article
+\bibitem[{Yavari(2024)}]{Yavari2024}
+\bibinfo{author}{Yavari, A.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Universal deformations and inhomogeneities in
+  isotropic {C}auchy elasticity}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society A}
+  \bibinfo{volume}{480}, \bibinfo{pages}{20240229}.
+%Type = Article
+\bibitem[{Yavari et~al.(2020)Yavari, Goodbrake and
+  Goriely}]{YavariGoodbrakeGoriely2020}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Goodbrake, C.},
+  \bibinfo{author}{Goriely, A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Universal displacements in linear elasticity}.
+\newblock \bibinfo{journal}{Journal of the Mechanics and Physics of Solids}
+  \bibinfo{volume}{135}, \bibinfo{pages}{103782}.
+%Type = Article
+\bibitem[{Yavari and Goriely(2016)}]{YavariGoriely2016}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Goriely, A.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{The anelastic {E}ricksen problem: universal
+  eigenstrains and deformations in compressible isotropic elastic solids}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society A}
+  \bibinfo{volume}{472}, \bibinfo{pages}{20160690}.
+%Type = Article
+\bibitem[{Yavari and Goriely(2021)}]{YavariGoriely2021Aniso}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Goriely, A.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Universal deformations in anisotropic nonlinear
+  elastic solids}.
+\newblock \bibinfo{journal}{Journal of the Mechanics and Physics of Solids}
+  \bibinfo{volume}{156}, \bibinfo{pages}{104598}.
+%Type = Article
+\bibitem[{Yavari and Goriely(2023)}]{YavariGoriely2023}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Goriely, A.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{The universal program of nonlinear hyperelasticity}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{154},
+  \bibinfo{pages}{91--146}.
+%Type = Article
+\bibitem[{Yavari and Goriely(2025)}]{YavariGoriely2025ARMA}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Goriely, A.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Nonlinear {C}auchy elasticity}.
+\newblock \bibinfo{journal}{Archive for Rational Mechanics and Analysis}
+  \bibinfo{volume}{249}, \bibinfo{pages}{57}.
+%Type = Article
+\bibitem[{Yavari and Sfyris(2025)}]{YavariSfyris2025}
+\bibinfo{author}{Yavari, A.}, \bibinfo{author}{Sfyris, D.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Universal displacements in anisotropic linear
+  {C}auchy elasticity}.
+\newblock \bibinfo{journal}{Journal of Elasticity} \bibinfo{volume}{157},
+  \bibinfo{pages}{2}.
+%Type = Article
+\bibitem[{Zheng(1994)}]{Zheng1994}
+\bibinfo{author}{Zheng, Q.S.}, \bibinfo{year}{1994}.
+\newblock \bibinfo{title}{Theory of representations for tensor functions ---
+  {A} unified invariant approach to constitutive equations}.
+\newblock \bibinfo{journal}{Applied Mechanics Reviews} \bibinfo{volume}{47},
+  \bibinfo{pages}{545--587}.
+
+\end{thebibliography}

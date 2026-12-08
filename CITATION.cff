@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, symbolic proofs, or verification suite, please cite it as below."
+title: "Universal Deformations and Inhomogeneous Microstructures Across the 32 Crystallographic Point Groups Within Ericksen's Families"
+authors:
+  - family-names: "Liu"
+    given-names: "Jinchang"
+    affiliation: "School of Aeronautic Science and Engineering, Beihang University"
+    email: "1658378516@qq.com"
+version: "1.0.0"
+date-released: 2026-12-08
+license: "MIT"
+repository-code: "https://github.com/TVpoet/crystallographic-universal-deformations"
+keywords:
+  - nonlinear elasticity
+  - universal deformations
+  - crystallographic point groups
+  - inhomogeneous microstructures
+  - strain-gradient chirality
+  - Cauchy elasticity
