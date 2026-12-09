@@ -4,12 +4,14 @@ title: "Universal Deformations and Inhomogeneous Microstructures Across the 32 C
 authors:
   - family-names: "Liu"
     given-names: "Jinchang"
-    affiliation: "School of Aeronautic Science and Engineering, Beihang University"
+    affiliation: "Institute of Solid Mechanics, School of Aeronautic Science and Engineering, Beihang University"
     email: "1658378516@qq.com"
-version: "1.0.0"
-date-released: 2026-12-08
-license: "MIT"
+doi: "10.6084/m9.figshare.35259847.v1"
+url: "https://doi.org/10.6084/m9.figshare.35259847.v1"
 repository-code: "https://github.com/TVpoet/crystallographic-universal-deformations"
+version: "1.0.0"
+date-released: 2026-12-09
+license: "MIT"
 keywords:
   - nonlinear elasticity
   - universal deformations
